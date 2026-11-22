@@ -77,7 +77,7 @@ export async function render(container, ctx) {
 
         <div class="hero-art"><img src="./assets/hero-island.svg" alt=""></div>
         <div class="christmas-hero" aria-hidden="true">
-          <img class="xmas-tree" src="./assets/christmas/tree.svg" alt="">
+          <img class="xmas-tree" src="./assets/christmas/tree.svg" alt="" title="连续点五下试试" draggable="false">
           <img class="xmas-santa" src="./assets/christmas/santa.svg" alt="">
           <img class="xmas-gift" src="./assets/christmas/gift.svg" alt="">
           <img class="xmas-snowman" src="./assets/christmas/snowman.svg" alt="">

@@ -5076,9 +5076,11 @@ body[data-theme="christmas"] .christmas-hero {
   height: 100%;
   z-index: 2;
   pointer-events: none;
+  user-select: none;
 }
 .christmas-hero img { position: absolute; filter: drop-shadow(0 18px 22px rgba(63, 37, 16, .16)); }
-.christmas-hero .xmas-tree { width: 46%; right: 22%; bottom: 8px; animation: xmasSway 7s ease-in-out infinite; }
+.christmas-hero .xmas-tree { width: 46%; right: 22%; bottom: 8px; animation: xmasSway 7s ease-in-out infinite; pointer-events: auto; cursor: pointer; }
+.christmas-hero .xmas-tree:hover { filter: drop-shadow(0 20px 26px rgba(63, 37, 16, .24)) brightness(1.03); }
 .christmas-hero .xmas-santa { width: 21%; right: 4%; top: 12%; animation: xmasFloat 5.2s ease-in-out infinite; }
 .christmas-hero .xmas-gift { width: 18%; left: 8%; bottom: 9%; animation: xmasFloat 4.3s ease-in-out infinite reverse; }
 .christmas-hero .xmas-snowman { width: 15%; left: 28%; bottom: 5%; opacity: .95; }
