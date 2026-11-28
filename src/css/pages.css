@@ -5226,3 +5226,4 @@ body[data-theme="dark"] .message-type.notice { background: #3b2d17; color: #e4b8
 .settings-find-item span { color: var(--muted); font-size: 8px; }
 .settings-find-empty { padding: 12px 8px; color: var(--muted); font-size: 9px; text-align: center; }
 @media (max-width: 900px) { .settings-find { width: 100%; margin-left: 0; } .settings-find-results { left: 0; right: auto; width: 100%; } }
+body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3 !important; }

@@ -1,10 +1,10 @@
 {
-    "sha256":  "99fd1b5dfab74c79842e9decc4780aad3ba1d00208c08eb65adee6bd4455786b",
+    "sha256":  "0d980d59905df6821d1b8aea92a7fa76e6aa039073e1c1503f327ee45c501c7c",
     "version":  "2.4.1",
-    "publishedAt":  "2026-11-28T09:22:29.0300455Z",
+    "publishedAt":  "2026-11-28T09:47:53.4027231Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip"
                      ],
-    "notes":  "删除顶部问号；设置新增启动游戏时最小化和测试；Mod 图标缓存与限制；View Transitions 页面动效；后台节流。"
+    "notes":  "设置页新增设置项搜索；点击结果滚动到对应选项，整个设置卡片高亮闪烁三次。"
 }
