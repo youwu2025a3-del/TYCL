@@ -250,7 +250,7 @@ export async function render(container, ctx) {
                 <strong>低内存模式</strong>
                 <span>关闭硬件加速和后台功能，重启后生效。会降低动画和 3D 皮肤流畅度。</span>
               </div>
-              <button class="switch ${settings.lowMemoryMode !== false ? 'on' : ''}" data-low-memory aria-label="低内存模式"></button>
+              <button class="switch ${settings.lowMemoryMode === true ? 'on' : ''}" data-low-memory aria-label="低内存模式"></button>
             </div>
             <div class="divider"></div>
             <div class="setting-row">
