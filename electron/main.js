@@ -467,7 +467,16 @@ function registerIpc() {
       worker: async (task) => {
         if (options.safeMode) instanceTools.setAllModsEnabled(instanceId, false);
         try { await instanceTools.ensureLaunchSnapshot(instanceId); } catch { /* ignore */ }
-        return launchInstance(instanceId, task, { onStatus: (status) => broadcast('game:status', status), serverAddress: options.serverAddress || '', worldName: options.worldName || '' });
+        return launchInstance(instanceId, task, {
+          onStatus: (status) => {
+            broadcast('game:status', status);
+            if (status.type === 'running' && store.getSettings().minimizeOnLaunch !== false && mainWindow && !mainWindow.isDestroyed()) {
+              mainWindow.minimize();
+            }
+          },
+          serverAddress: options.serverAddress || '',
+          worldName: options.worldName || '',
+        });
       },
     });
   });

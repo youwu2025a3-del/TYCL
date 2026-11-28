@@ -10,6 +10,7 @@ const { store } = require('./store');
 const { fetchJson, mapLimit } = require('./net');
 
 const MODRINTH = 'https://api.modrinth.com/v2';
+const modMetadataCache = new Map();
 
 function safeName(text) {
   return String(text || 'instance').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'instance';
@@ -40,7 +41,7 @@ function modIconData(zip, entryPath) {
     if (!entry || entry.isDirectory) continue;
     try {
       const data = entry.getData();
-      if (!data || data.length > 256 * 1024) continue;
+      if (!data || data.length > 96 * 1024) continue;
       const ext = path.extname(candidate).toLowerCase();
       const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg'
         : ext === '.webp' ? 'image/webp'

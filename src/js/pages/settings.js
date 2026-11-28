@@ -234,6 +234,17 @@ export async function render(container, ctx) {
               <span class="badge badge-accent">默认开启</span>
             </div>
             <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>启动游戏时最小化</strong>
+                <span>游戏开始运行后自动收起启动器窗口。</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button class="btn btn-secondary btn-sm" data-minimize-test>测试</button>
+                <button class="switch ${settings.minimizeOnLaunch !== false ? 'on' : ''}" data-minimize-launch aria-label="启动游戏时最小化"></button>
+              </div>
+            </div>
+            <div class="divider"></div>
             <div class="field">
               <div class="field-label">Java 路径 <button class="section-link" data-java-refresh>${icon('refresh', 11)} 重新检测</button> <button class="section-link" data-java-install>${icon('download', 11)} 自动安装 Java 21</button></div>
               <div class="path-field">
@@ -496,6 +507,18 @@ export async function render(container, ctx) {
       toast({ title: '保存失败', message: error.message, type: 'error' });
     }
   });
+  container.querySelector('[data-minimize-launch]')?.addEventListener('click', async (event) => {
+    const next = !event.currentTarget.classList.contains('on');
+    event.currentTarget.classList.toggle('on', next);
+    try {
+      await ctx.saveSettings({ minimizeOnLaunch: next });
+      toast({ title: next ? '启动游戏时最小化' : '启动游戏时不最小化' });
+    } catch (error) {
+      event.currentTarget.classList.toggle('on', !next);
+      toast({ title: '保存失败', message: error.message, type: 'error' });
+    }
+  });
+  container.querySelector('[data-minimize-test]')?.addEventListener('click', () => ctx.api.minimize?.());
   container.querySelector('[data-check-update]').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     button.disabled = true;

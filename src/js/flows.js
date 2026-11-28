@@ -603,7 +603,18 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-                                                            {
+                                                                {
+      version: '2.4.1',
+      date: '2026.11.28',
+      title: '窗口最小化 · 内存与动效',
+      items: [
+        '删除顶部问号按钮，关于入口只保留在设置里。',
+        '新增「启动游戏时最小化」开关和测试按钮。',
+        'Mod 元数据增加缓存，内置图标大小限制更低。',
+        '页面切换使用 View Transitions，减少重复动画。',
+        '后台窗口启用节流，降低闲置资源占用。',
+      ],
+    },{
       version: '2.4.0',
       date: '2026.11.28',
       title: '稳定性 · 导入预览 · 联机重试',

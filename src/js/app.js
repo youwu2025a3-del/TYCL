@@ -192,6 +192,7 @@ async function renderRoute(route, { force = false } = {}) {
     }
   }
   currentCleanup = null;
+  const fromRoute = currentRoute;
   currentRoute = route;
   appEl.dataset.rendered = 'true';
   setSidebarActive(route);
@@ -201,13 +202,21 @@ async function renderRoute(route, { force = false } = {}) {
   const token = ++renderToken;
   const pageContext = { ...ctx, signal: controller.signal };
   try {
-    const cleanup = await PAGES[route].render(appEl, pageContext);
-    if (token !== renderToken || controller.signal.aborted) {
-      if (typeof cleanup === 'function') cleanup();
-      return;
-    }
-    currentCleanup = cleanup;
-    hydrateIcons(appEl);
+    const paint = async () => {
+      const cleanup = await PAGES[route].render(appEl, pageContext);
+      if (token !== renderToken || controller.signal.aborted) {
+        if (typeof cleanup === 'function') cleanup();
+        return;
+      }
+      currentCleanup = cleanup;
+      hydrateIcons(appEl);
+    };
+    const canTransition = Boolean(
+      fromRoute && fromRoute !== route && document.startViewTransition
+      && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    );
+    if (canTransition) await document.startViewTransition(paint).finished;
+    else await paint();
   } catch (error) {
     if (token !== renderToken) return;
     console.error(error);

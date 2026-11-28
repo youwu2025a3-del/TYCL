@@ -1,0 +1,10 @@
+{
+    "sha256":  "56c59d92fbaa20ff78d78322b95c143c08c9a47737ca6f0004ad11807bb1707e",
+    "version":  "2.4.0",
+    "publishedAt":  "2026-11-28T09:16:31.4549056Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.0.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.0.zip"
+                     ],
+    "notes":  "游戏库导入前预览；外部实例/整合包识别；更新回退；启动日志与异常退出提示；Mod 前置和加载器冲突；服务器包导出校验；联机加入自动重试。"
+}
