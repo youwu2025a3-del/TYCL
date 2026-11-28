@@ -53,7 +53,7 @@ function modIconData(zip, entryPath) {
 }
 
 function parseModMetadata(file) {
-  const result = { id: '', name: '', version: '', loader: '', depends: [], breaks: [] };
+  const result = { id: '', name: '', version: '', loader: '', depends: [], breaks: [], provides: [] };
   let iconPath = '';
   try {
     const zip = new AdmZip(file);
@@ -67,6 +67,7 @@ function parseModMetadata(file) {
       result.loader = 'fabric';
       result.depends = Object.keys(data.depends || {});
       result.breaks = Object.keys(data.breaks || {});
+      result.provides = Array.isArray(data.provides) ? data.provides.filter((item) => typeof item === 'string') : [];
       const icon = data.icon;
       if (typeof icon === 'string') iconPath = icon;
       else if (icon && typeof icon === 'object') iconPath = icon['128'] || icon['64'] || icon['32'] || Object.values(icon)[0] || '';
@@ -174,8 +175,13 @@ function listMods(instanceId) {
     if (names.has(mod.file)) conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: '文件名重复' });
     names.set(mod.file, true);
   }
-  const installedIds = new Set(mods.map((mod) => mod.id).filter(Boolean));
+  const installedIds = new Set();
+  for (const mod of mods) {
+    if (mod.id) installedIds.add(mod.id);
+    for (const provided of mod.provides || []) installedIds.add(provided);
+  }
   const loader = instance?.loader || 'vanilla';
+  const hasFabricApi = installedIds.has('fabric-api') || installedIds.has('fabric_api');
   const builtInDeps = new Set(['minecraft', 'java', 'fabricloader', 'quilt_loader', 'forge', 'neoforged']);
   for (const mod of mods) {
     if (!mod.enabled) continue;
@@ -184,12 +190,10 @@ function listMods(instanceId) {
     }
     for (const dep of mod.depends || []) {
       if (!dep || builtInDeps.has(dep) || installedIds.has(dep)) continue;
+      if (mod.id && (dep === mod.id || dep.startsWith(mod.id + '-'))) continue;
+      if (hasFabricApi && /^fabric-/.test(dep)) continue;
+      if (mod.id && dep.split('-')[0] === mod.id.split('-')[0]) continue;
       conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: `缺少前置：${dep}` });
-    }
-    for (const incompatible of mod.breaks || []) {
-      if (incompatible && installedIds.has(incompatible)) {
-        conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: `与已安装 Mod 冲突：${incompatible}` });
-      }
     }
   }
   return { mods, conflicts, dir };

@@ -1,10 +1,10 @@
 {
-    "sha256":  "7aff628784dbd322a130ce7ea53571d99e9699fe1095712812e74e2f83a02d63",
+    "sha256":  "43758eaf64daf05b55ad2ce7788af4267203ce024560f75ff97ff84d1073316f",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-28T09:28:12.1665195Z",
+    "publishedAt":  "2026-11-28T09:55:00.4042783Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "新增低内存模式，默认关闭硬件加速和后台功能；Mod 元数据缓存；页面 View Transitions；实测私有内存约 248MB。"
+    "notes":  "实验室冲突扫描可选择单个实例；修复设置快速定位在轻量界面下不闪烁的问题，整张卡片高亮三次。"
 }

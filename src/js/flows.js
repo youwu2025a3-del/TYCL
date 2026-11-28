@@ -603,7 +603,17 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-            {
+                {
+      version: '2.4.3',
+      date: '2026.11.28',
+      title: 'Mod 冲突误报修复',
+      items: [
+        '修复 Fabric API 内置模块被误报为缺少前置的问题。',
+        '修复 Mod 自身模块（例如 c2me-base）被误报为缺少前置的问题。',
+        '不再把 breaks 里的版本范围当成已安装冲突。',
+        'Sodium、Iris、Mod Menu 等组合不会再被误报。',
+      ],
+    },{
       version: '2.4.2',
       date: '2026.11.28',
       title: '冲突扫描选择实例 · 高亮修复',
