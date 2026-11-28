@@ -412,6 +412,26 @@ async function updateModpackTask(task, { instance, versionId }) {
   return { ok: true, instanceId: instance.id, version: candidate.version_number, failures, overrides, fileCount: files.length };
 }
 
+function inspectLocalModpack(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) throw new Error('找不到整合包文件');
+  const zip = new AdmZip(filePath);
+  const entry = zip.getEntry('modrinth.index.json');
+  if (!entry) throw new Error('不是 Modrinth 整合包');
+  const index = JSON.parse(entry.getData().toString('utf8'));
+  const mcVersion = index.dependencies && index.dependencies.minecraft;
+  if (!mcVersion) throw new Error('整合包未声明 Minecraft 版本');
+  const { loader, loaderVersion } = loaderFromPack(index);
+  return {
+    kind: 'modpack',
+    source: 'Modrinth',
+    name: String(index.name || path.basename(filePath).replace(/\.(mrpack|zip)$/i, '')).trim(),
+    mcVersion,
+    loader,
+    loaderVersion,
+    fileCount: Array.isArray(index.files) ? index.files.length : 0,
+  };
+}
+
 async function installLocalModpackTask(task, { filePath }) {
   if (!filePath || !fs.existsSync(filePath)) throw new Error('找不到整合包文件');
   const packFile = path.resolve(filePath);

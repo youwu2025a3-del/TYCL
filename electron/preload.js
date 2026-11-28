@@ -81,6 +81,8 @@ contextBridge.exposeInMainWorld('tycl', {
   deleteResource: (instanceId, kind, name) => invoke('instances:resource-delete', instanceId, kind, name),
   setResourceEnabled: (instanceId, name, enabled) => invoke('instances:resource-enable', instanceId, name, enabled),
   importExternalInstance: (filePath) => invoke('instances:import-external', filePath),
+  chooseImportFile: () => invoke('instances:choose-import'),
+  inspectImport: (filePath) => invoke('instances:inspect-import', filePath),
   createCrashReport: (instanceId) => invoke('instances:crash-report', instanceId),
   backupWorld: (instanceId, worldName) => invoke('instances:backup-world', instanceId, worldName),
   backupInstance: (instanceId) => invoke('instances:backup', instanceId),

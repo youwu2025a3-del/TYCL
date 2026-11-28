@@ -562,6 +562,19 @@ function registerIpc() {
     return { ...added, resources: instanceTools.listResources(instanceId) };
   });
   ipcMain.handle('instances:resource-enable', async (_, instanceId, name, enabled) => instanceTools.setResourceEnabled(instanceId, name, enabled));
+  ipcMain.handle('instances:choose-import', async () => {
+    const result = await dialog.showOpenDialog(mainWindow, {
+      title: '选择实例或整合包',
+      filters: [{ name: '实例 / 整合包', extensions: ['zip', 'mrpack'] }],
+      properties: ['openFile'],
+    });
+    return result.canceled ? { cancelled: true } : { file: result.filePaths[0] };
+  });
+  ipcMain.handle('instances:inspect-import', async (_, filePath) => {
+    if (!filePath || !fs.existsSync(filePath)) throw new Error('文件不存在');
+    if (instanceTools.isModpackArchive(filePath)) return modrinth.inspectLocalModpack(filePath);
+    return instanceTools.inspectExternalInstance(filePath);
+  });
   ipcMain.handle('instances:import-external', async (_, filePath = '') => {
     let target = String(filePath || '').trim();
     if (!target) {

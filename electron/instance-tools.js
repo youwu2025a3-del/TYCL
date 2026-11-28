@@ -555,6 +555,51 @@ function isModpackArchive(file) {
   }
 }
 
+function inspectExternalInstance(input) {
+  if (!fs.existsSync(input)) throw new Error('文件或目录不存在');
+  let folder = input;
+  let tempDir = '';
+  try {
+    if (fs.statSync(input).isFile()) {
+      if (!/\.zip$/i.test(input)) throw new Error('只支持 .zip 实例包或实例文件夹');
+      const archive = new AdmZip(input);
+      const tycl = archive.getEntry('tycl-instance.json');
+      if (tycl) {
+        const manifest = JSON.parse(tycl.getData().toString('utf8'));
+        const meta = manifest.instance || {};
+        return {
+          kind: 'instance',
+          source: 'TYCL',
+          name: meta.name || path.basename(input).replace(/\.zip$/i, ''),
+          mcVersion: meta.baseVersion || '',
+          loader: meta.loader || 'vanilla',
+          loaderVersion: meta.loaderVersion || '',
+          versionId: findInstalledVersion(meta.baseVersion || '', meta.loader || 'vanilla'),
+        };
+      }
+      tempDir = fs.mkdtempSync(path.join(paths.cache(), 'external-'));
+      archive.extractAllTo(tempDir, true);
+      folder = tempDir;
+    }
+    const nestedRoot = findExternalRoot(folder);
+    if (nestedRoot) folder = nestedRoot;
+    const detected = detectExternalInstance(folder);
+    if (!detected) throw new Error('无法识别该实例。支持 TYCL / Prism / MultiMC / CurseForge 实例包或实例文件夹。');
+    const versionId = findInstalledVersion(detected.mcVersion, detected.loader);
+    return {
+      kind: 'instance',
+      source: detected.source,
+      name: detected.name,
+      mcVersion: detected.mcVersion,
+      loader: detected.loader,
+      loaderVersion: detected.loaderVersion,
+      versionId,
+    };
+  } finally {
+    if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+}
+
 function importExternalInstance(input) {
   if (!fs.existsSync(input)) throw new Error('文件或目录不存在');
   let folder = input;

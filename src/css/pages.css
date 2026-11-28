@@ -5212,3 +5212,8 @@ body[data-theme="dark"] .message-type.notice { background: #3b2d17; color: #e4b8
 .lab-drop span { color: var(--faint); font-size: 8px; }
 .lab-drop .btn { margin-left: auto; }
 @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } .lab-grid .settings-card:last-child { grid-column: auto; } }
+.import-preview { display: grid; gap: 7px; }
+.import-preview-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+.import-preview-row:last-of-type { border-bottom: 0; }
+.import-preview-row span { color: var(--muted); font-size: 9px; }
+.import-preview-row strong { color: var(--text-strong); font-size: 10px; text-align: right; word-break: break-all; }

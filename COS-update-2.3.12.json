@@ -1,0 +1,10 @@
+{
+    "sha256":  "5a196a7ed8670ec95e99ca428032ee9a54800040dec2fab250d60755691a2a35",
+    "version":  "2.3.12",
+    "publishedAt":  "2026-11-28T09:07:19.2882715Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.12.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.12.zip"
+                     ],
+    "notes":  "P0/P1：外部实例导入识别、更新回退、启动日志与异常退出提示、Mod 前置/加载器冲突、服务器包导出校验、核心自动化测试。"
+}

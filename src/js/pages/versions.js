@@ -1,6 +1,6 @@
 import { icon } from '../icons.js';
 import { escapeHtml, formatDate, relativeTime, formatPlayTime, debounce } from '../utils.js';
-import { openMenu, confirmDialog, toast, emptyState } from '../components.js';
+import { openMenu, confirmDialog, toast, emptyState, openModal } from '../components.js';
 import { openInstallModal, openLatestInstall, launchInstance, openLogsModal } from '../flows.js';
 
 const TYPE_LABEL = {
@@ -50,23 +50,60 @@ export async function render(container, ctx) {
 
   const body = container.querySelector('#versions-body');
 
-  const importExternal = async (filePath = '') => {
-    try {
-      const result = await ctx.api.importExternalInstance(filePath);
-      if (result.cancelled) return;
-      if (result.modpack) {
-        toast({ title: '开始安装整合包', message: result.task?.title || '' });
-        return;
+  const showImportPreview = (filePath, info) => {
+    const isPack = info.kind === 'modpack';
+    const canImport = isPack || Boolean(info.versionId);
+    const modal = openModal({
+      title: isPack ? '安装整合包' : '导入实例',
+      subtitle: filePath.split(/[\\/]/).pop(),
+      size: 'modal-sm',
+      body: `
+        <div class="import-preview">
+          <div class="import-preview-row"><span>类型</span><strong>${isPack ? 'Modrinth 整合包' : escapeHtml(info.source || '外部实例')}</strong></div>
+          <div class="import-preview-row"><span>名称</span><strong>${escapeHtml(info.name || '')}</strong></div>
+          <div class="import-preview-row"><span>Minecraft</span><strong>${escapeHtml(info.mcVersion || '未知')}</strong></div>
+          <div class="import-preview-row"><span>加载器</span><strong>${escapeHtml(info.loader || 'vanilla')}${info.loaderVersion ? ` ${escapeHtml(info.loaderVersion)}` : ''}</strong></div>
+          ${isPack ? `<div class="import-preview-row"><span>文件</span><strong>${info.fileCount || 0} 个</strong></div>` : ''}
+          ${!isPack && !canImport ? `<div class="notice warn">需要先安装 Minecraft ${escapeHtml(info.mcVersion)} · ${escapeHtml(info.loader)}</div>` : ''}
+        </div>
+      `,
+      footer: `<button class="btn btn-secondary btn-sm" data-modal-close>取消</button><button class="btn btn-primary btn-sm" data-import-confirm ${canImport ? '' : 'disabled'}>${isPack ? '开始安装' : '开始导入'}</button>`,
+    });
+    modal.root.querySelector('[data-import-confirm]')?.addEventListener('click', async () => {
+      modal.close();
+      try {
+        if (isPack) {
+          const task = await ctx.api.importModpack(filePath);
+          if (!task || task.cancelled) return;
+          toast({ title: '开始安装整合包' });
+        } else {
+          const result = await ctx.api.importExternalInstance(filePath);
+          if (result.cancelled) return;
+          await ctx.refreshState();
+          ctx.rerender();
+          toast({ title: '实例已导入', message: result.instance?.name || '' });
+        }
+      } catch (error) {
+        toast({ title: '导入失败', message: error.message, type: 'error', duration: 7000 });
       }
-      await ctx.refreshState();
-      ctx.rerender();
-      toast({ title: '外部实例已导入', message: result.instance?.name || '' });
+    });
+  };
+
+  const inspectImport = async (filePath) => {
+    if (!filePath) return;
+    try {
+      const info = await ctx.api.inspectImport(filePath);
+      showImportPreview(filePath, info);
     } catch (error) {
-      toast({ title: '导入失败', message: error.message, type: 'error', duration: 7000 });
+      toast({ title: '无法识别文件', message: error.message, type: 'error', duration: 7000 });
     }
   };
 
-  container.querySelector('[data-import-external]')?.addEventListener('click', () => importExternal());
+  container.querySelector('[data-import-external]')?.addEventListener('click', async () => {
+    const result = await ctx.api.chooseImportFile();
+    if (!result || result.cancelled) return;
+    inspectImport(result.file);
+  });
   let dragDepth = 0;
   const dropHint = container.querySelector('[data-library-drop]');
   container.addEventListener('dragenter', (event) => {
@@ -96,7 +133,7 @@ export async function render(container, ctx) {
       toast({ title: '无法读取拖入的文件', type: 'error' });
       return;
     }
-    importExternal(filePath);
+    inspectImport(filePath);
   });
   container.querySelector('[data-download]').addEventListener('click', () => openLatestInstall(ctx));
   container.querySelector('[data-refresh]').addEventListener('click', async () => {

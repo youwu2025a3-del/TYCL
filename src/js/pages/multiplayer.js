@@ -335,7 +335,18 @@ export async function render(container, ctx) {
         const result = await ctx.api.joinRoom({ serviceAddress, password, name: ctx.state.player?.name || 'Player', instanceId });
         toast({ title: result.missing.length ? '已补齐 Mod' : 'Mod 已同步', message: result.missing.length ? result.missing.join('、') : '无需下载', type: 'success' });
       }
-      const status = await ctx.api.pingServer(address);
+      const status = await (async () => {
+        let latest = null;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          latest = await ctx.api.pingServer(address);
+          if (latest.online) return latest;
+          if (attempt === 0) {
+            toast({ title: '连接失败，正在重试', type: 'info', duration: 2500 });
+            await new Promise((resolve) => setTimeout(resolve, 800));
+          }
+        }
+        return latest;
+      })();
       if (!status.online) {
         toast({ title: '房间无法连接', message: `${address} · ${status.error || '可能已关闭'}`, type: 'error', duration: 6000 });
         return;
