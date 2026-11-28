@@ -5032,8 +5032,8 @@ body[data-theme="dark"] .hero-meta-link:hover {
 .settings-jump button { border: 0; border-radius: 8px; padding: 6px 10px; background: transparent; color: var(--muted); font-size: 9px; cursor: pointer; transition: background .18s ease, color .18s ease; }
 .settings-jump button:hover { background: var(--surface-hover); color: var(--text-strong); }
 .settings-jump button.active { background: var(--accent-soft); color: var(--accent-strong); }
-.settings-flash { animation: settingsFlash .42s ease 3; border-radius: 12px; }
-@keyframes settingsFlash { 0%, 100% { box-shadow: 0 0 0 2px transparent; } 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-soft); } }
+.settings-flash { animation: settingsFlash .45s ease 3; border-radius: 12px; position: relative; z-index: 2; }
+@keyframes settingsFlash { 0%, 100% { box-shadow: 0 0 0 2px transparent; background-color: var(--surface); } 45% { box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px var(--accent-soft); background-color: var(--accent-soft); } }
 
 /* Christmas theme preview */
 .theme-preview.christmas { background: linear-gradient(145deg, #fff6e6, #f2dfbf); }
@@ -5227,3 +5227,5 @@ body[data-theme="dark"] .message-type.notice { background: #3b2d17; color: #e4b8
 .settings-find-empty { padding: 12px 8px; color: var(--muted); font-size: 9px; text-align: center; }
 @media (max-width: 900px) { .settings-find { width: 100%; margin-left: 0; } .settings-find-results { left: 0; right: auto; width: 100%; } }
 body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3 !important; }
+.lab-scan-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lab-scan-controls select { min-width: 200px; max-width: 280px; }

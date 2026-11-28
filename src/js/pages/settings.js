@@ -382,7 +382,12 @@ export async function render(container, ctx) {
     card.classList.remove('settings-flash');
     void card.offsetWidth;
     card.classList.add('settings-flash');
-    card.addEventListener('animationend', () => card.classList.remove('settings-flash'), { once: true });
+    card.style.setProperty('animation', 'settingsFlash .45s ease 3', 'important');
+    clearTimeout(card._flashTimer);
+    card._flashTimer = setTimeout(() => {
+      card.classList.remove('settings-flash');
+      card.style.removeProperty('animation');
+    }, 1500);
   };
 
   container.querySelectorAll('[data-settings-jump]').forEach((button) => {

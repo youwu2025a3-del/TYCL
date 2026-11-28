@@ -603,7 +603,16 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-        {
+            {
+      version: '2.4.2',
+      date: '2026.11.28',
+      title: '冲突扫描选择实例 · 高亮修复',
+      items: [
+        '实验室的 Mod 冲突扫描可以选择单个实例，也可以扫描全部实例。',
+        '修复设置快速定位的高亮闪烁在轻量界面下不显示的问题。',
+        '高亮现在会同时改变整张卡片的边框和背景，更明显。',
+      ],
+    },{
       version: '2.4.1',
       date: '2026.11.28',
       title: '设置快速定位',

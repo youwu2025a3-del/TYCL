@@ -6,8 +6,11 @@ const AdmZip = require('adm-zip');
 const { listInstances } = require('./instances');
 const instanceTools = require('./instance-tools');
 
-function scanConflicts() {
-  const instances = listInstances();
+function scanConflicts(instanceId = '') {
+  const wanted = String(instanceId || '').trim();
+  const all = listInstances();
+  const instances = wanted ? all.filter((instance) => instance.id === wanted) : all;
+  if (wanted && !instances.length) throw new Error('实例不存在');
   const results = [];
   for (const instance of instances) {
     try {

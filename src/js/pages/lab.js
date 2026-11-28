@@ -19,7 +19,13 @@ export async function render(container, ctx) {
             <div><h3>自动检索 Mod 冲突</h3><p>扫描所有实例，找出重复 Mod 和文件冲突</p></div>
           </div>
           <div class="settings-card-body">
-            <button class="btn btn-primary btn-sm" data-lab-scan>${icon('activity', 13)} 开始扫描</button>
+            <div class="lab-scan-controls">
+              <select class="input input-sm" data-lab-instance>
+                <option value="">全部实例</option>
+                ${(ctx.state?.instances || []).map((instance) => `<option value="${escapeHtml(instance.id)}">${escapeHtml(instance.name)}</option>`).join('')}
+              </select>
+              <button class="btn btn-primary btn-sm" data-lab-scan>${icon('activity', 13)} 开始扫描</button>
+            </div>
             <div class="lab-result" data-lab-scan-result></div>
           </div>
         </section>
@@ -66,7 +72,8 @@ export async function render(container, ctx) {
     button.innerHTML = '<span class="spinner" style="width:12px;height:12px"></span> 扫描中';
     scanResult.innerHTML = '<div class="lab-muted">正在扫描实例…</div>';
     try {
-      const result = await ctx.api.scanModConflicts();
+      const instanceId = container.querySelector('[data-lab-instance]')?.value || '';
+      const result = await ctx.api.scanModConflicts(instanceId);
       if (!result.results.length) {
         scanResult.innerHTML = `<div class="lab-ok">${icon('check-circle', 14)} 扫描 ${result.scanned} 个实例，没有发现冲突</div>`;
         return;

@@ -104,7 +104,7 @@ contextBridge.exposeInMainWorld('tycl', {
   installCurseForge: (options) => invoke('curseforge:install', options),
   installModpack: (options) => invoke('resources:install-modpack', options),
   importModpack: (filePath) => invoke('resources:import-modpack', filePath),
-  scanModConflicts: () => invoke('lab:scan-conflicts'),
+  scanModConflicts: (instanceId) => invoke('lab:scan-conflicts', instanceId || ''),
   exportServerPack: (filePath) => invoke('lab:export-server', filePath),
   getActiveGame: () => invoke('game:active'),
   stopGame: () => invoke('game:stop'),

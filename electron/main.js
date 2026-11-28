@@ -713,7 +713,7 @@ function registerIpc() {
       worker: (task) => modrinth.installModpackTask(task, options),
     });
   });
-  ipcMain.handle('lab:scan-conflicts', async () => lab.scanConflicts());
+  ipcMain.handle('lab:scan-conflicts', async (_, instanceId = '') => lab.scanConflicts(instanceId));
   ipcMain.handle('lab:export-server', async (_, filePath = '') => {
     let target = String(filePath || '').trim();
     if (!target) {
