@@ -200,6 +200,9 @@ const TOPICS = [
     actions: [],
   },
 ];
+const { EXTRA_TOPICS } = require('./knowledge-extra');
+TOPICS.push(...EXTRA_TOPICS);
+
 const PREFIXES = ['', '请问', '怎么', '如何', '为什么'];
 const SUFFIXES = ['', '怎么办', '教程', '方法'];
 
