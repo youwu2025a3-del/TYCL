@@ -35,6 +35,7 @@ const lowMemoryMode = store.getSettings().lowMemoryMode !== false;
 if (lowMemoryMode) {
   app.disableHardwareAcceleration();
   app.commandLine.appendSwitch('disable-gpu');
+  app.commandLine.appendSwitch('in-process-gpu');
   app.commandLine.appendSwitch('disable-software-rasterizer');
   app.commandLine.appendSwitch('enable-low-end-device-mode');
   app.commandLine.appendSwitch('disable-background-networking');

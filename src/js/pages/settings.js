@@ -253,6 +253,14 @@ export async function render(container, ctx) {
               <button class="switch ${settings.lowMemoryMode !== false ? 'on' : ''}" data-low-memory aria-label="低内存模式"></button>
             </div>
             <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>轻量界面</strong>
+                <span>关闭装饰图、渐变、阴影和大部分动画，降低渲染内存。</span>
+              </div>
+              <button class="switch ${settings.liteUi !== false ? 'on' : ''}" data-lite-ui aria-label="轻量界面"></button>
+            </div>
+            <div class="divider"></div>
             <div class="field">
               <div class="field-label">Java 路径 <button class="section-link" data-java-refresh>${icon('refresh', 11)} 重新检测</button> <button class="section-link" data-java-install>${icon('download', 11)} 自动安装 Java 21</button></div>
               <div class="path-field">
@@ -533,6 +541,18 @@ export async function render(container, ctx) {
     try {
       await ctx.saveSettings({ lowMemoryMode: next });
       toast({ title: next ? '低内存模式已开启' : '低内存模式已关闭', message: '重启 TYCL 后生效' });
+    } catch (error) {
+      event.currentTarget.classList.toggle('on', !next);
+      toast({ title: '保存失败', message: error.message, type: 'error' });
+    }
+  });
+  container.querySelector('[data-lite-ui]')?.addEventListener('click', async (event) => {
+    const next = !event.currentTarget.classList.contains('on');
+    event.currentTarget.classList.toggle('on', next);
+    try {
+      await ctx.saveSettings({ liteUi: next });
+      document.body.dataset.liteUi = next ? 'true' : 'false';
+      toast({ title: next ? '轻量界面已开启' : '轻量界面已关闭' });
     } catch (error) {
       event.currentTarget.classList.toggle('on', !next);
       toast({ title: '保存失败', message: error.message, type: 'error' });

@@ -889,3 +889,19 @@ body.theme-switching, body.theme-switching * { transition: background-color .24s
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+body[data-lite-ui="true"] * { animation: none !important; transition: none !important; }
+body[data-lite-ui="true"] .hero-art,
+body[data-lite-ui="true"] .christmas-hero,
+body[data-lite-ui="true"] .hero-float-card,
+body[data-lite-ui="true"] .snow,
+body[data-lite-ui="true"] .about-logo,
+body[data-lite-ui="true"] .news-hero-image,
+body[data-lite-ui="true"] .home-side { display: none !important; }
+body[data-lite-ui="true"] .workspace::before,
+body[data-lite-ui="true"] .workspace::after { display: none !important; }
+body[data-lite-ui="true"] .hero { background: var(--surface) !important; }
+body[data-lite-ui="true"] .settings-card,
+body[data-lite-ui="true"] .hero,
+body[data-lite-ui="true"] .modal { box-shadow: none !important; }
+body[data-lite-ui="true"] .chrome,
+body[data-lite-ui="true"] .sidebar { backdrop-filter: none !important; }

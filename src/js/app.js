@@ -17,15 +17,6 @@ import {
   launchInstance,
 } from './flows.js';
 import { openMessageCenter, refreshMessages } from './messages.js';
-import * as homePage from './pages/home.js';
-import * as newsPage from './pages/news.js';
-import * as aiPage from './pages/ai.js';
-import * as multiplayerPage from './pages/multiplayer.js';
-import * as versionsPage from './pages/versions.js';
-import * as resourcesPage from './pages/resources.js';
-import * as skinsPage from './pages/skins.js';
-import * as settingsPage from './pages/settings.js';
-import * as labPage from './pages/lab.js';
 import { setupEasterEggs } from './easter.js';
 
 const appEl = document.getElementById('app');
@@ -44,17 +35,22 @@ const PAGE_META = {
   lab: { label: '实验室', title: '实验室' },
 };
 
-const PAGES = {
-  home: homePage,
-  news: newsPage,
-  ai: aiPage,
-  multiplayer: multiplayerPage,
-  versions: versionsPage,
-  resources: resourcesPage,
-  skins: skinsPage,
-  settings: settingsPage,
-  lab: labPage,
+const PAGE_LOADERS = {
+  home: () => import('./pages/home.js'),
+  news: () => import('./pages/news.js'),
+  ai: () => import('./pages/ai.js'),
+  multiplayer: () => import('./pages/multiplayer.js'),
+  versions: () => import('./pages/versions.js'),
+  resources: () => import('./pages/resources.js'),
+  skins: () => import('./pages/skins.js'),
+  settings: () => import('./pages/settings.js'),
+  lab: () => import('./pages/lab.js'),
 };
+const pageCache = new Map();
+async function getPage(route) {
+  if (!pageCache.has(route)) pageCache.set(route, await PAGE_LOADERS[route]());
+  return pageCache.get(route);
+}
 
 const state = {
   settings: {
@@ -180,7 +176,7 @@ function setSidebarActive(route) {
 }
 
 async function renderRoute(route, { force = false } = {}) {
-  if (!PAGES[route]) route = 'home';
+  if (!PAGE_LOADERS[route]) route = 'home';
   if (!force && route === currentRoute && appEl.dataset.rendered === 'true') return;
   closeMenu();
   if (currentAbort) currentAbort.abort();
@@ -203,7 +199,8 @@ async function renderRoute(route, { force = false } = {}) {
   const pageContext = { ...ctx, signal: controller.signal };
   try {
     const paint = async () => {
-      const cleanup = await PAGES[route].render(appEl, pageContext);
+      const page = await getPage(route);
+      const cleanup = await page.render(appEl, pageContext);
       if (token !== renderToken || controller.signal.aborted) {
         if (typeof cleanup === 'function') cleanup();
         return;
@@ -212,7 +209,7 @@ async function renderRoute(route, { force = false } = {}) {
       hydrateIcons(appEl);
     };
     const canTransition = Boolean(
-      fromRoute && fromRoute !== route && document.startViewTransition
+      state.settings.liteUi === false && fromRoute && fromRoute !== route && document.startViewTransition
       && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
     );
     if (canTransition) await document.startViewTransition(paint).finished;
@@ -226,7 +223,7 @@ async function renderRoute(route, { force = false } = {}) {
 }
 
 function navigate(route, options = {}) {
-  if (!PAGES[route]) return;
+  if (!PAGE_LOADERS[route]) return;
   if (route === 'resources' && options.type) {
     state.ui.resourceType = options.type;
     saveUi();
@@ -527,7 +524,7 @@ function setupChrome() {
   api.onWindowMaximized?.((maximized) => updateWindowIcon(Boolean(maximized)));
   window.addEventListener('popstate', () => {
     const route = (location.hash || '#home').slice(1);
-    renderRoute(PAGES[route] ? route : 'home', { force: true });
+    renderRoute(PAGE_LOADERS[route] ? route : 'home', { force: true });
   });
 
   window.addEventListener('keydown', (event) => {
@@ -1130,7 +1127,7 @@ async function init() {
     }
     const initialRoute = (location.hash || '#home').slice(1);
     currentRoute = '';
-    await renderRoute(PAGES[initialRoute] ? initialRoute : 'home', { force: true });
+    await renderRoute(PAGE_LOADERS[initialRoute] ? initialRoute : 'home', { force: true });
     showVersionWelcome();
     refreshMessages(api)
       .then(() => refreshMessages(api, { notify: true, remote: true }))

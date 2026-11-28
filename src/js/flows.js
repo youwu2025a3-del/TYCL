@@ -603,7 +603,17 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-                                                                    {
+                                                                        {
+      version: '2.4.3',
+      date: '2026.11.28',
+      title: '轻量界面 · 页面懒加载',
+      items: [
+        '新增轻量界面，默认关闭装饰图、渐变、阴影和大部分动画。',
+        '页面模块改为按需加载，减少启动时解析和内存。',
+        '低内存模式继续默认开启。',
+        '轻量界面和低内存模式都可以在设置中关闭。',
+      ],
+    },{
       version: '2.4.2',
       date: '2026.11.28',
       title: '低内存模式',
