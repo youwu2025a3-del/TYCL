@@ -1,0 +1,10 @@
+{
+    "sha256":  "56c8b1ce17c968f5b32aa897816e33529bde71b0205d9011cfe5222d2fc11bd0",
+    "version":  "2.3.10",
+    "publishedAt":  "2026-11-28T03:29:00.2056182Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.10.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.10.zip"
+                     ],
+    "notes":  "资源中心支持拖入 .mrpack/.zip 直接安装；修复无法拖进文件 bug；移除部分装饰性小字。"
+}
