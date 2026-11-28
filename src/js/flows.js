@@ -603,7 +603,15 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-    {
+        {
+      version: '2.4.1',
+      date: '2026.11.28',
+      title: 'AI 助手空白修复',
+      items: [
+        '修复顶部 AI 助手抽屉打开后空白的问题。',
+        '页面懒加载后，AI 抽屉改为按需加载模块。',
+      ],
+    },{
       version: '2.4.0',
       date: '2026.11.28',
       title: '稳定性 · 轻量界面 · 5500 条问答库',

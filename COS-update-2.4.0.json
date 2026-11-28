@@ -1,10 +1,10 @@
 {
-    "sha256":  "1da39659fd29db6e5dc648b870aee439d49616138a89003cde71966f8984456e",
+    "sha256":  "b373722651c1ee73f54832e1b4950c1a73dafb89f3f428ea550b1dad9a91fba0",
     "version":  "2.4.0",
-    "publishedAt":  "2026-11-28T09:40:56.1811319Z",
+    "publishedAt":  "2026-11-28T10:06:37.1807778Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.0.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.0.zip"
                      ],
-    "notes":  "合并 2.4.x：导入预览、更新回退、启动日志、Mod 冲突、服务器包校验、窗口最小化、轻量界面、页面懒加载、View Transitions。低内存模式默认关闭，可在设置中开启。"
+    "notes":  "合并 2.4.x；内置问答库扩充到 5500 条，覆盖界面、实例、安装、Mod、整合包、联机、账户、AI、排错、数据和性能。"
 }

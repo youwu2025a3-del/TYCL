@@ -492,6 +492,7 @@ async function openAiDrawer() {
     openInstanceManager: (...args) => { close(); return ctx.openInstanceManager(...args); },
   };
   requestAnimationFrame(() => root.classList.add('open'));
+  const aiPage = await import('./pages/ai.js');
   await aiPage.render(root.querySelector('.ai-drawer-content'), drawerCtx);
 }
 
