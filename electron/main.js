@@ -31,6 +31,21 @@ const roomService = require('./room-service');
 const messages = require('./messages');
 const lab = require('./lab');
 
+const lowMemoryMode = store.getSettings().lowMemoryMode !== false;
+if (lowMemoryMode) {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('disable-gpu');
+  app.commandLine.appendSwitch('disable-software-rasterizer');
+  app.commandLine.appendSwitch('enable-low-end-device-mode');
+  app.commandLine.appendSwitch('disable-background-networking');
+  app.commandLine.appendSwitch('disable-component-update');
+  app.commandLine.appendSwitch('disable-domain-reliability');
+  app.commandLine.appendSwitch('disable-back-forward-cache');
+  app.commandLine.appendSwitch('no-first-run');
+  app.commandLine.appendSwitch('disable-breakpad');
+  app.commandLine.appendSwitch('js-flags', '--max-old-space-size=192');
+}
+
 const crashLogFile = path.join(app.getPath('userData'), 'crash.log');
 const startupLogFile = path.join(app.getPath('userData'), 'startup.log');
 const runningMarkerFile = path.join(app.getPath('userData'), 'running.flag');

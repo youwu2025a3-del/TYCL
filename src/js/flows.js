@@ -603,7 +603,17 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-                                                                {
+                                                                    {
+      version: '2.4.2',
+      date: '2026.11.28',
+      title: '低内存模式',
+      items: [
+        '新增低内存模式，默认开启。',
+        '关闭硬件加速、后台网络、组件更新等非必要功能。',
+        'Mod 元数据和图标缓存继续保留。',
+        '低内存模式会降低动画和 3D 皮肤流畅度，可在设置中关闭。',
+      ],
+    },{
       version: '2.4.1',
       date: '2026.11.28',
       title: '窗口最小化 · 内存与动效',

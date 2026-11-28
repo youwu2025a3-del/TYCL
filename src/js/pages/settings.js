@@ -245,6 +245,14 @@ export async function render(container, ctx) {
               </div>
             </div>
             <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>低内存模式</strong>
+                <span>关闭硬件加速和后台功能，重启后生效。会降低动画和 3D 皮肤流畅度。</span>
+              </div>
+              <button class="switch ${settings.lowMemoryMode !== false ? 'on' : ''}" data-low-memory aria-label="低内存模式"></button>
+            </div>
+            <div class="divider"></div>
             <div class="field">
               <div class="field-label">Java 路径 <button class="section-link" data-java-refresh>${icon('refresh', 11)} 重新检测</button> <button class="section-link" data-java-install>${icon('download', 11)} 自动安装 Java 21</button></div>
               <div class="path-field">
@@ -519,6 +527,17 @@ export async function render(container, ctx) {
     }
   });
   container.querySelector('[data-minimize-test]')?.addEventListener('click', () => ctx.api.minimize?.());
+  container.querySelector('[data-low-memory]')?.addEventListener('click', async (event) => {
+    const next = !event.currentTarget.classList.contains('on');
+    event.currentTarget.classList.toggle('on', next);
+    try {
+      await ctx.saveSettings({ lowMemoryMode: next });
+      toast({ title: next ? '低内存模式已开启' : '低内存模式已关闭', message: '重启 TYCL 后生效' });
+    } catch (error) {
+      event.currentTarget.classList.toggle('on', !next);
+      toast({ title: '保存失败', message: error.message, type: 'error' });
+    }
+  });
   container.querySelector('[data-check-update]').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     button.disabled = true;

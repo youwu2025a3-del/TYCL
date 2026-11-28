@@ -1,0 +1,10 @@
+{
+    "sha256":  "99fd1b5dfab74c79842e9decc4780aad3ba1d00208c08eb65adee6bd4455786b",
+    "version":  "2.4.1",
+    "publishedAt":  "2026-11-28T09:22:29.0300455Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip"
+                     ],
+    "notes":  "删除顶部问号；设置新增启动游戏时最小化和测试；Mod 图标缓存与限制；View Transitions 页面动效；后台节流。"
+}
