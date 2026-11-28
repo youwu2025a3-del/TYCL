@@ -32,7 +32,30 @@ const messages = require('./messages');
 const lab = require('./lab');
 
 const crashLogFile = path.join(app.getPath('userData'), 'crash.log');
+const startupLogFile = path.join(app.getPath('userData'), 'startup.log');
+const runningMarkerFile = path.join(app.getPath('userData'), 'running.flag');
 let lastCrashAt = 0;
+let lastAbnormalExit = false;
+
+function writeStartup(message) {
+  try {
+    ensureDir(path.dirname(startupLogFile));
+    if (fs.existsSync(startupLogFile) && fs.statSync(startupLogFile).size > 1024 * 1024) fs.writeFileSync(startupLogFile, '', 'utf8');
+    fs.appendFileSync(startupLogFile, `[${new Date().toISOString()}] ${message}\n`, 'utf8');
+  } catch { /* ignore */ }
+}
+
+try {
+  lastAbnormalExit = fs.existsSync(runningMarkerFile);
+  fs.writeFileSync(runningMarkerFile, new Date().toISOString(), 'utf8');
+  writeStartup(`start v${app.getVersion()} ${process.platform}/${process.arch}`);
+  if (lastAbnormalExit) writeStartup('previous session did not exit cleanly');
+} catch { /* ignore */ }
+
+app.on('before-quit', () => {
+  try { fs.rmSync(runningMarkerFile, { force: true }); } catch { /* ignore */ }
+  writeStartup('clean exit');
+});
 
 function recordCrash(kind, error) {
   const now = Date.now();
@@ -395,6 +418,7 @@ function registerIpc() {
   });
 
   ipcMain.handle('updates:check', async () => updater.checkForUpdates());
+  ipcMain.handle('updates:rollback', async () => updater.rollbackUpdate());
   ipcMain.handle('updates:import', async () => {
     const result = await dialog.showOpenDialog(mainWindow, {
       title: '选择 TYCL 更新包',

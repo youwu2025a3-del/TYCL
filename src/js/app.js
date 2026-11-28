@@ -1109,6 +1109,9 @@ async function init() {
   try {
     const data = await api.getBootstrap();
     applyBootstrap(data);
+    if (data.system?.lastAbnormalExit) {
+      toast({ title: '上次异常退出', message: '已记录启动日志，可在设置中生成诊断报告。', type: 'info', duration: 7000 });
+    }
     if (!state.settings.disclaimerAccepted) {
       const accepted = await enforceDisclaimer();
       if (!accepted) return;

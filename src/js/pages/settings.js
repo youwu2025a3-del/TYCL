@@ -167,7 +167,10 @@ export async function render(container, ctx) {
                 <strong>当前版本 v${escapeHtml(state.system?.appVersion || '1.5.0')}</strong>
                 <span>${microsoft ? '正版账户已连接。' : ''}支持检查更新、导入本地更新包并在后台替换应用资源。</span>
               </div>
-              <button class="btn btn-primary btn-sm" data-open-updates>${icon('megaphone', 12)} 更新公告</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" data-rollback-update>${icon('rotate-ccw', 12)} 恢复上一版本</button>
+                <button class="btn btn-primary btn-sm" data-open-updates>${icon('megaphone', 12)} 更新公告</button>
+              </div>
             </div>
             <div class="setting-row">
               <div class="setting-copy">
@@ -569,6 +572,20 @@ export async function render(container, ctx) {
       toast({ title: '正在安装更新', message: 'TYCL 即将重启' });
     } catch (error) {
       toast({ title: '更新失败', message: error.message, type: 'error', duration: 7000 });
+    }
+  });
+  container.querySelector('[data-rollback-update]')?.addEventListener('click', async () => {
+    const confirmed = await ctx.confirm({
+      title: '恢复上一版本',
+      message: 'TYCL 会重启并恢复上一版本的 app.asar。当前版本会保留为新的备份。',
+      confirmText: '恢复并重启',
+    });
+    if (!confirmed) return;
+    try {
+      await ctx.api.rollbackUpdate();
+      toast({ title: '正在恢复上一版本', message: 'TYCL 即将重启' });
+    } catch (error) {
+      toast({ title: '恢复失败', message: error.message, type: 'error', duration: 7000 });
     }
   });
   container.querySelector('[data-feedback]').addEventListener('click', () => ctx.api.openExternal('mailto:tianyi76@yeah.net'));

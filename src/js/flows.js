@@ -603,7 +603,19 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-                                                    {
+                                                        {
+      version: '2.3.12',
+      date: '2026.11.28',
+      title: '稳定性更新',
+      items: [
+        '外部实例导入支持 TYCL / Prism / MultiMC / CurseForge、嵌套目录和 .zip。',
+        '设置页新增「恢复上一版本」。',
+        '新增 startup.log、异常退出提示和诊断报告启动日志。',
+        'Mod 扫描新增前置缺失、加载器不匹配和已知冲突检查。',
+        '服务器整合包导出会校验服务端文件数量。',
+        '新增核心自动化测试。',
+      ],
+    },{
       version: '2.3.11',
       date: '2026.11.28',
       title: '游戏库拖入整合包直接安装',

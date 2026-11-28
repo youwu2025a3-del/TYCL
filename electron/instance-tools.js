@@ -52,7 +52,7 @@ function modIconData(zip, entryPath) {
 }
 
 function parseModMetadata(file) {
-  const result = { id: '', name: '', version: '', loader: '' };
+  const result = { id: '', name: '', version: '', loader: '', depends: [], breaks: [] };
   let iconPath = '';
   try {
     const zip = new AdmZip(file);
@@ -64,6 +64,8 @@ function parseModMetadata(file) {
       result.name = data.name || data.id || '';
       result.version = data.version || '';
       result.loader = 'fabric';
+      result.depends = Object.keys(data.depends || {});
+      result.breaks = Object.keys(data.breaks || {});
       const icon = data.icon;
       if (typeof icon === 'string') iconPath = icon;
       else if (icon && typeof icon === 'object') iconPath = icon['128'] || icon['64'] || icon['32'] || Object.values(icon)[0] || '';
@@ -74,6 +76,8 @@ function parseModMetadata(file) {
       result.name = (q.metadata && q.metadata.name) || q.id || '';
       result.version = q.version || '';
       result.loader = 'quilt';
+      const qd = q.depends || q.metadata?.depends || [];
+      result.depends = Array.isArray(qd) ? qd.map((item) => item.id || item).filter(Boolean) : Object.keys(qd);
       const icon = q.metadata && q.metadata.icon;
       if (typeof icon === 'string') iconPath = icon;
       else if (icon && typeof icon === 'object') iconPath = icon['128'] || icon['64'] || icon['32'] || Object.values(icon)[0] || '';
@@ -168,6 +172,24 @@ function listMods(instanceId) {
   for (const mod of mods) {
     if (names.has(mod.file)) conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: '文件名重复' });
     names.set(mod.file, true);
+  }
+  const installedIds = new Set(mods.map((mod) => mod.id).filter(Boolean));
+  const loader = instance?.loader || 'vanilla';
+  const builtInDeps = new Set(['minecraft', 'java', 'fabricloader', 'quilt_loader', 'forge', 'neoforged']);
+  for (const mod of mods) {
+    if (!mod.enabled) continue;
+    if (mod.loader && loader !== 'vanilla' && mod.loader !== loader && !(loader === 'neoforge' && mod.loader === 'forge')) {
+      conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: `加载器不匹配：${mod.loader} Mod 装在 ${loader} 实例` });
+    }
+    for (const dep of mod.depends || []) {
+      if (!dep || builtInDeps.has(dep) || installedIds.has(dep)) continue;
+      conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: `缺少前置：${dep}` });
+    }
+    for (const incompatible of mod.breaks || []) {
+      if (incompatible && installedIds.has(incompatible)) {
+        conflicts.push({ id: mod.id, name: mod.name, files: [mod.file], reason: `与已安装 Mod 冲突：${incompatible}` });
+      }
+    }
   }
   return { mods, conflicts, dir };
 }
@@ -588,6 +610,8 @@ function createCrashReport(instanceId) {
     const files = fs.readdirSync(crashDir).filter((name) => name.endsWith('.txt')).sort();
     if (files.length) crash = fs.readFileSync(path.join(crashDir, files[files.length - 1]), 'utf8').slice(0, 12000);
   } catch { /* ignore */ }
+  let startup = '';
+  try { startup = fs.readFileSync(path.join(paths.root(), 'startup.log'), 'utf8').split(/\r?\n/).slice(-80).join('\n'); } catch { /* ignore */ }
   const mods = listMods(instanceId).mods.map((mod) => mod.file);
   const text = [
     'TYCL 崩溃现场报告',
@@ -598,6 +622,7 @@ function createCrashReport(instanceId) {
     `内存：${instance.javaMemoryMb || store.getSettings().memoryMb} MB`,
     `Mod：${mods.length} 个`,
     mods.length ? mods.join('\n') : '无 Mod',
+    startup ? '\n--- startup.log ---\n' + startup : '',
     '',
     '--- latest.log ---',
     tail,

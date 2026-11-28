@@ -269,8 +269,19 @@ function scheduleInstall(options = {}) {
   return { ok: true, target, log: logPath };
 }
 
+function rollbackUpdate() {
+  if (!app.isPackaged) throw new Error('源码运行模式无法回退');
+  const target = appAsarPath();
+  const backup = target + '.bak';
+  if (!fs.existsSync(backup)) throw new Error('没有找到上一版本备份');
+  const staged = path.join(updatesDir(), 'rollback-' + Date.now() + '.asar');
+  fs.copyFileSync(backup, staged);
+  return scheduleInstall({ packagePath: staged });
+}
+
 module.exports = {
   compareVersions,
+  rollbackUpdate,
   getInfo,
   checkForUpdates,
   prepareUpdate,

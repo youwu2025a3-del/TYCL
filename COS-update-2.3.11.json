@@ -1,0 +1,10 @@
+{
+    "sha256":  "fedbeeeb0fb0c0bd725f5fb524b78578a04ad25e4e009f1d9b29dc9273b68299",
+    "version":  "2.3.11",
+    "publishedAt":  "2026-11-28T04:02:49.4631289Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.11.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.3.11.zip"
+                     ],
+    "notes":  "游戏库支持把 .mrpack / .zip 客户端整合包直接拖入，自动安装并创建实例；自动区分整合包和外部实例。"
+}

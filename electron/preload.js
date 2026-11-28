@@ -111,6 +111,7 @@ contextBridge.exposeInMainWorld('tycl', {
   chooseUpdatePackage: () => invoke('updates:import'),
   downloadUpdate: (options) => invoke('updates:download', options),
   installUpdate: (options) => invoke('updates:install', options),
+  rollbackUpdate: () => invoke('updates:rollback'),
   getUpdateInfo: () => invoke('updates:info'),
   getMinecraftNews: (options) => invoke('news:list', options),
   translateTexts: (texts, target) => invoke('translate:texts', texts, target),
