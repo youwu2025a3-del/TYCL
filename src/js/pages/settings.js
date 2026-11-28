@@ -63,6 +63,10 @@ export async function render(container, ctx) {
         <button data-settings-jump="settings-ai">AI</button>
         <button data-settings-jump="settings-updates">更新</button>
         <button data-settings-jump="settings-eggs">彩蛋</button>
+        <div class="settings-find">
+          <input class="input input-sm" data-settings-find placeholder="搜索设置项…" autocomplete="off">
+          <div class="settings-find-results" data-settings-find-results hidden></div>
+        </div>
       </nav>
 
       <div class="christmas-banner" aria-hidden="true">
@@ -372,17 +376,64 @@ export async function render(container, ctx) {
   });
   const updatesCard = container.querySelector('[data-open-updates]')?.closest('.settings-card');
   if (updatesCard) updatesCard.id = 'settings-updates';
+  const flashSettingCard = (element) => {
+    const card = element.closest?.('.settings-card') || element;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('settings-flash');
+    void card.offsetWidth;
+    card.classList.add('settings-flash');
+    card.addEventListener('animationend', () => card.classList.remove('settings-flash'), { once: true });
+  };
+
   container.querySelectorAll('[data-settings-jump]').forEach((button) => {
     button.addEventListener('click', () => {
       const target = container.querySelector(`#${button.dataset.settingsJump}`);
       if (!target) return;
       container.querySelectorAll('[data-settings-jump]').forEach((item) => item.classList.toggle('active', item === button));
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target.classList.remove('settings-flash');
-      void target.offsetWidth;
-      target.classList.add('settings-flash');
+      flashSettingCard(target);
     });
   });
+
+  const findInput = container.querySelector('[data-settings-find]');
+  const findResults = container.querySelector('[data-settings-find-results]');
+  const settingItems = [];
+  container.querySelectorAll('.settings-card').forEach((card) => {
+    const cardTitle = card.querySelector('.settings-card-head h3')?.textContent?.trim() || '设置';
+    card.querySelectorAll('.setting-copy strong, .field-label, .settings-card-head h3').forEach((label) => {
+      const text = (label.firstChild?.textContent || label.textContent || '').trim();
+      if (!text || text.length > 40) return;
+      if (settingItems.some((item) => item.label === text && item.card === card)) return;
+      settingItems.push({ label: text, cardTitle, card, target: label });
+    });
+  });
+  const hideFind = () => { if (findResults) findResults.hidden = true; };
+  const renderFind = () => {
+    if (!findInput || !findResults) return;
+    const query = findInput.value.trim().toLowerCase();
+    if (!query) { hideFind(); return; }
+    const matches = settingItems.filter((item) => `${item.label} ${item.cardTitle}`.toLowerCase().includes(query)).slice(0, 8);
+    findResults.innerHTML = matches.length
+      ? matches.map((item, index) => `<button class="settings-find-item" data-find-index="${index}"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.cardTitle)}</span></button>`).join('')
+      : '<div class="settings-find-empty">没有找到设置项</div>';
+    findResults.hidden = false;
+    findResults.querySelectorAll('[data-find-index]').forEach((button) => {
+      button.addEventListener('mousedown', (event) => event.preventDefault());
+      button.addEventListener('click', () => {
+        const item = matches[Number(button.dataset.findIndex)];
+        if (!item) return;
+        flashSettingCard(item.target);
+        findInput.value = '';
+        hideFind();
+      });
+    });
+  };
+  findInput?.addEventListener('input', renderFind);
+  findInput?.addEventListener('focus', () => { if (findInput.value.trim()) renderFind(); });
+  findInput?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { hideFind(); findInput.blur(); }
+    if (event.key === 'Enter') findResults?.querySelector('[data-find-index]')?.click();
+  });
+  findInput?.addEventListener('blur', () => setTimeout(hideFind, 120));
 
   const memoryInput = container.querySelector('[data-memory]');
   const memoryValue = container.querySelector('[data-memory-value]');

@@ -603,7 +603,16 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-    {
+        {
+      version: '2.4.1',
+      date: '2026.11.28',
+      title: '设置快速定位',
+      items: [
+        '设置页新增设置项搜索。',
+        '点击搜索结果会滚动到对应选项，并让整个设置卡片高亮闪烁三次。',
+        '分类快速定位也会闪烁整个设置卡片。',
+      ],
+    },{
       version: '2.4.0',
       date: '2026.11.28',
       title: '稳定性 · 轻量界面 · 导入预览',

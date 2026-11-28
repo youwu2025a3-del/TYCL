@@ -5032,8 +5032,8 @@ body[data-theme="dark"] .hero-meta-link:hover {
 .settings-jump button { border: 0; border-radius: 8px; padding: 6px 10px; background: transparent; color: var(--muted); font-size: 9px; cursor: pointer; transition: background .18s ease, color .18s ease; }
 .settings-jump button:hover { background: var(--surface-hover); color: var(--text-strong); }
 .settings-jump button.active { background: var(--accent-soft); color: var(--accent-strong); }
-.settings-flash { animation: settingsFlash .7s ease; }
-@keyframes settingsFlash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.settings-flash { animation: settingsFlash .42s ease 3; border-radius: 12px; }
+@keyframes settingsFlash { 0%, 100% { box-shadow: 0 0 0 2px transparent; } 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-soft); } }
 
 /* Christmas theme preview */
 .theme-preview.christmas { background: linear-gradient(145deg, #fff6e6, #f2dfbf); }
@@ -5217,3 +5217,12 @@ body[data-theme="dark"] .message-type.notice { background: #3b2d17; color: #e4b8
 .import-preview-row:last-of-type { border-bottom: 0; }
 .import-preview-row span { color: var(--muted); font-size: 9px; }
 .import-preview-row strong { color: var(--text-strong); font-size: 10px; text-align: right; word-break: break-all; }
+.settings-find { position: relative; margin-left: auto; width: min(260px, 36vw); }
+.settings-find input { width: 100%; }
+.settings-find-results { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 300px; max-height: 320px; overflow: auto; padding: 5px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); box-shadow: var(--shadow-lg); }
+.settings-find-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 7px 8px; border: 0; border-radius: 7px; background: transparent; text-align: left; cursor: pointer; }
+.settings-find-item:hover, .settings-find-item:focus-visible { background: var(--surface-subtle); outline: none; }
+.settings-find-item strong { color: var(--text-strong); font-size: 9.5px; font-weight: 600; }
+.settings-find-item span { color: var(--muted); font-size: 8px; }
+.settings-find-empty { padding: 12px 8px; color: var(--muted); font-size: 9px; text-align: center; }
+@media (max-width: 900px) { .settings-find { width: 100%; margin-left: 0; } .settings-find-results { left: 0; right: auto; width: 100%; } }
