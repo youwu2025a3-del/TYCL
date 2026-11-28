@@ -539,7 +539,7 @@ export async function render(container, ctx) {
     const next = !event.currentTarget.classList.contains('on');
     event.currentTarget.classList.toggle('on', next);
     try {
-      await ctx.saveSettings({ lowMemoryMode: next });
+      await ctx.saveSettings({ lowMemoryMode: next, lowMemoryModeUserSet: true });
       toast({ title: next ? '低内存模式已开启' : '低内存模式已关闭', message: '重启 TYCL 后生效' });
     } catch (error) {
       event.currentTarget.classList.toggle('on', !next);
