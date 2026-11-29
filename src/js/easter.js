@@ -204,6 +204,65 @@ function openChristmasEgg() {
   });
 }
 
+function superBurst() {
+  const layer = document.createElement('div');
+  layer.className = 'egg-super-burst';
+  for (let i = 0; i < 36; i += 1) {
+    const spark = document.createElement('i');
+    spark.style.setProperty('--angle', `${(360 / 36) * i}deg`);
+    spark.style.animationDelay = `${Math.random() * 0.18}s`;
+    layer.appendChild(spark);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 1800);
+}
+
+function starlightRain() {
+  const layer = document.createElement('div');
+  layer.className = 'egg-star-rain';
+  for (let i = 0; i < 34; i += 1) {
+    const star = document.createElement('i');
+    star.textContent = i % 3 === 0 ? '✦' : '·';
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.fontSize = `${8 + Math.random() * 12}px`;
+    star.style.animationDelay = `${Math.random() * 0.8}s`;
+    star.style.animationDuration = `${2.4 + Math.random() * 2}s`;
+    layer.appendChild(star);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 4800);
+}
+
+function openSuperEgg(kind) {
+  const configs = {
+    supernova: { title: '超新星', subtitle: '超级动效 · 隐藏彩蛋', icon: '🌟', text: '你把整个界面点亮了一次。没有任务，没有奖励，只有一瞬间的光。', action: '再看一次光' },
+    starlight: { title: '星光', subtitle: '超级动效 · 隐藏彩蛋', icon: '✨', text: '实验体也会抬头看星星。你连续点了五下实验室。', action: '让星星落下' },
+    matrix: { title: '矩阵', subtitle: '超级动效 · 隐藏彩蛋', icon: '🧩', text: '你选择了一颗更快的子弹。经典秘技在超级动效里有了新的颜色。', action: '刷新矩阵' },
+  };
+  const config = configs[kind] || configs.supernova;
+  if (kind === 'starlight') starlightRain();
+  else superBurst();
+  const modal = openModal({
+    title: config.title,
+    subtitle: config.subtitle,
+    size: 'modal-md',
+    body: `<div class="egg-super-card">
+      <div class="egg-super-icon">${config.icon}</div>
+      <div>
+        <h3>${config.title}</h3>
+        <p>${config.text}</p>
+        <span class="egg-sign">A3Y8 · 超级动效 · 2026</span>
+      </div>
+    </div>`,
+    footer: `<button class="btn btn-secondary btn-sm" data-super-egg-again>${config.action}</button>
+      <button class="btn btn-primary btn-sm" data-modal-close>收下</button>`,
+  });
+  modal.root.querySelector('[data-super-egg-again]')?.addEventListener('click', () => {
+    if (kind === 'starlight') starlightRain();
+    else superBurst();
+  });
+}
+
 function discover(kind) {
   api.discoverEgg?.(kind).catch(() => { /* ignore */ });
 }
@@ -216,6 +275,7 @@ function openEgg(kind) {
   if (kind === 'dev') openDeveloperEgg();
   else if (kind === 'herobrine') openHerobrineEgg();
   else if (kind === 'christmas') openChristmasEgg();
+  else if (kind === 'supernova' || kind === 'starlight' || kind === 'matrix') openSuperEgg(kind);
   else openCreeperEgg();
 }
 
@@ -256,13 +316,31 @@ export function setupEasterEggs() {
     }
   });
 
+  const lab = document.getElementById('chrome-lab');
+  let labClicks = [];
+  lab?.addEventListener('click', () => {
+    if (document.body.dataset.superEffects !== 'true') return;
+    const now = Date.now();
+    labClicks = labClicks.filter((time) => now - time < 3200);
+    labClicks.push(now);
+    if (labClicks.length >= 5) {
+      labClicks = [];
+      openEgg('starlight');
+    }
+  });
+
   document.addEventListener('keydown', (event) => {
     if (isTyping(event.target)) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     keyBuffer = [...keyBuffer, key].slice(-KONAMI.length);
     if (keyBuffer.join('|') === KONAMI.join('|')) {
       keyBuffer = [];
-      openEgg('herobrine');
+      openEgg(document.body.dataset.superEffects === 'true' ? 'matrix' : 'herobrine');
+      return;
+    }
+    if (document.body.dataset.superEffects === 'true' && keyBuffer.join('').endsWith('super')) {
+      keyBuffer = [];
+      openEgg('supernova');
       return;
     }
     if (keyBuffer.join('').endsWith('a3y8')) {

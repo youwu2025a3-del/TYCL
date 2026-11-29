@@ -347,7 +347,7 @@ function registerIpc() {
   ipcMain.handle('messages:refresh', async () => messages.refresh());
   ipcMain.handle('messages:read', async (_, ids) => messages.markRead(ids));
   ipcMain.handle('app:discover-egg', async (_, kind) => {
-    const allowed = new Set(['creeper', 'dev', 'herobrine', 'christmas']);
+    const allowed = new Set(['creeper', 'dev', 'herobrine', 'christmas', 'supernova', 'starlight', 'matrix']);
     if (!allowed.has(kind)) throw new Error('未知彩蛋');
     const settings = store.getSettings();
     const discovered = [...new Set([...(settings.discoveredEggs || []), kind])];

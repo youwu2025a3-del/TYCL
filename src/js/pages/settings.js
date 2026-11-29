@@ -22,6 +22,9 @@ const EGGS = [
   { id: 'dev', name: '金苹果', icon: '🍎', hint: '在键盘上敲出作者的名字缩写。', desc: 'A3Y8 留在代码角落里的一点甜。' },
   { id: 'herobrine', name: 'Herobrine', icon: '👁', hint: '输入一段经典的街机秘技。', desc: '雾里有两盏白色的灯。你确定刚才那里没有人。' },
   { id: 'christmas', name: '冬日礼物', icon: '🎄', hint: '在圣诞主题里，连续点五下首页的圣诞树。', desc: '树下的礼物，是留给你的。' },
+  { id: 'supernova', name: '超新星', icon: '🌟', hint: '开启超级动效后，在键盘上敲出 super。', desc: '超级动效不是装饰，是一次超新星。' },
+  { id: 'starlight', name: '星光', icon: '✨', hint: '开启超级动效后，连续点五下顶部的实验室。', desc: '实验体也会抬头看星星。' },
+  { id: 'matrix', name: '矩阵', icon: '🧩', hint: '开启超级动效后，输入经典的街机秘技。', desc: '你选择了一颗更快的子弹。' },
 ];
 
 function themePreview(theme) {

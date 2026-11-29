@@ -1,10 +1,10 @@
 {
-    "sha256":  "628a9c691741f19a3474fa226488cc96b89464274a14aee24b5ef6f27fba84be",
+    "sha256":  "42f28a573049e3825b482327f4f3bc25a6f06d763c049911d367828ac09639f0",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T05:36:16.4411510Z",
+    "publishedAt":  "2026-11-29T05:45:03.5417431Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "启动界面重制：去除透明窗口黑角与文字重影，增加极光网格、旋转环、扫描线、粒子与主题色页脚；超级动效新增路由图标动画、全量自定义下拉栏、更多菜单重做。"
+    "notes":  "修复资源详情页底部关闭按钮；实例管理增加超级动效、更多菜单（日志/诊断/复制路径/打开目录/游戏库）；启动界面去除黑角与文字重影，新增极光、轨道、扫描线和粒子。"
 }

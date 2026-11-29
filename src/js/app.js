@@ -1115,6 +1115,101 @@ async function showOnboarding() {
   return finished;
 }
 
+let superOfferScheduled = false;
+
+function scheduleSuperEffectsOffer() {
+  if (superOfferScheduled || state.settings.superEffects || state.settings.superEffectsPrompted) return;
+  superOfferScheduled = true;
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    if (document.querySelector('#modal-root .modal')) {
+      if (tries > 8) clearInterval(timer);
+      return;
+    }
+    clearInterval(timer);
+    showSuperEffectsOffer();
+  }, 700);
+}
+
+function showSuperEffectsOffer() {
+  if (state.settings.superEffects || state.settings.superEffectsPrompted) return;
+  const modal = openModal({
+    title: '试试超级动效？',
+    subtitle: '测试版 · 第一次打开推荐',
+    size: 'modal-md',
+    body: `<div class="super-offer">
+      <div class="super-offer-orb">${icon('sparkles', 30)}</div>
+      <div class="super-offer-copy">
+        <span class="badge badge-accent">测试版</span>
+        <h3>让启动器动起来</h3>
+        <p>鼠标光环、点击涟漪、导航图标动画、强化页面转场和超级启动界面。开启后会占用更多性能，并自动关闭低内存模式和轻量界面。</p>
+        <div class="super-offer-points">
+          <span>${icon('activity', 12)} 鼠标跟随</span>
+          <span>${icon('zap', 12)} 全界面动效</span>
+          <span>${icon('sparkles', 12)} 超级启动</span>
+        </div>
+      </div>
+    </div>`,
+    footer: `<button class="btn btn-secondary btn-sm" data-super-offer-later>以后再说</button>
+      <button class="btn btn-primary btn-sm" data-super-offer-enable>${icon('sparkles', 13)} 立即开启</button>`,
+    onClose: () => {
+      if (!state.settings.superEffectsPrompted) {
+        api.saveSettings({ superEffectsPrompted: true }).then(applyBootstrap).catch(() => {});
+      }
+    },
+  });
+  const dismiss = async () => {
+    modal.close?.();
+    try {
+      const result = await api.saveSettings({ superEffectsPrompted: true });
+      applyBootstrap(result);
+    } catch { /* ignore */ }
+  };
+  modal.root.querySelector('[data-super-offer-later]')?.addEventListener('click', dismiss);
+  modal.root.querySelector('[data-super-offer-enable]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    modal.body.innerHTML = `<div class="super-offer-progress">
+      <div class="super-offer-orb">${icon('sparkles', 30)}</div>
+      <div class="super-progress-track"><span data-super-offer-fill></span></div>
+      <div class="super-progress-meta"><strong data-super-offer-percent>0%</strong><span>正在应用超级动效…</span></div>
+    </div>`;
+    const fill = modal.root.querySelector('[data-super-offer-fill]');
+    const percent = modal.root.querySelector('[data-super-offer-percent]');
+    let value = 0;
+    await new Promise((resolve) => {
+      const timer = setInterval(() => {
+        value = Math.min(100, value + 5);
+        if (fill) fill.style.width = value + '%';
+        if (percent) percent.textContent = value + '%';
+        if (value >= 100) {
+          clearInterval(timer);
+          setTimeout(resolve, 350);
+        }
+      }, 50);
+    });
+    try {
+      const result = await api.saveSettings({
+        superEffects: true,
+        superEffectsPrompted: true,
+        lowMemoryMode: false,
+        lowMemoryModeUserSet: true,
+        liteUi: false,
+      });
+      applyBootstrap(result);
+      document.body.dataset.superEffects = 'true';
+      document.documentElement.dataset.superEffects = 'true';
+      document.body.dataset.liteUi = 'false';
+      modal.close?.();
+      toast({ title: '已打开超级动效', message: '推荐效果已启用', duration: 6000 });
+    } catch (error) {
+      button.disabled = false;
+      toast({ title: '开启失败', message: error.message, type: 'error' });
+    }
+  });
+}
+
 async function init() {
   ensureThemeColorMeta();
   setupSuperEffects();
@@ -1143,6 +1238,7 @@ async function init() {
     currentRoute = '';
     await renderRoute(PAGE_LOADERS[initialRoute] ? initialRoute : 'home', { force: true });
     showVersionWelcome();
+    scheduleSuperEffectsOffer();
     refreshMessages(api)
       .then(() => refreshMessages(api, { notify: true, remote: true }))
       .catch(() => { /* 消息中心不影响启动 */ });

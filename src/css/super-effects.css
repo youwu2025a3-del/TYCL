@@ -253,3 +253,22 @@ body[data-super-effects="true"] .instance-manager-modal .manager-action:hover { 
 @keyframes managerActionIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 body[data-super-effects="true"] .instance-manager-modal .manager-row { transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
 body[data-super-effects="true"] .instance-manager-modal .manager-row:hover { transform: translateX(4px); background: color-mix(in srgb, var(--accent-soft) 42%, transparent); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 9%, transparent); }
+.egg-super-card { display: flex; align-items: center; gap: 18px; }
+.egg-super-icon { width: 76px; height: 76px; flex: 0 0 76px; display: grid; place-items: center; border-radius: 22px; font-size: 34px; background: radial-gradient(circle, var(--accent-soft), transparent 70%); box-shadow: 0 0 40px var(--accent-soft); animation: eggSuperPulse 2s ease-in-out infinite alternate; }
+.egg-super-card h3 { margin: 0 0 6px; color: var(--text-strong); }
+.egg-super-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+@keyframes eggSuperPulse { to { transform: scale(1.06) rotate(3deg); box-shadow: 0 0 60px var(--accent-soft); } }
+.egg-super-burst { position: fixed; left: 50%; top: 50%; z-index: 9998; pointer-events: none; }
+.egg-super-burst i { position: absolute; width: 3px; height: 42px; border-radius: 99px; background: linear-gradient(var(--accent), transparent); transform-origin: 50% 0; transform: rotate(var(--angle)) translateY(-60px); animation: eggBurst .9s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes eggBurst { from { opacity: 1; transform: rotate(var(--angle)) translateY(-20px) scaleY(.2); } to { opacity: 0; transform: rotate(var(--angle)) translateY(-260px) scaleY(1); } }
+.egg-star-rain { position: fixed; inset: 0; z-index: 9998; pointer-events: none; overflow: hidden; }
+.egg-star-rain i { position: absolute; top: -30px; color: var(--accent); animation: eggStarFall linear both; }
+@keyframes eggStarFall { to { transform: translateY(110vh) rotate(220deg); opacity: 0; } }
+.super-offer { display: flex; gap: 18px; align-items: flex-start; }
+.super-offer-orb { width: 86px; height: 86px; flex: 0 0 86px; display: grid; place-items: center; border-radius: 26px; color: var(--accent); background: radial-gradient(circle, var(--accent-soft), transparent 70%); box-shadow: 0 0 42px var(--accent-soft); animation: superOrb 2s ease-in-out infinite alternate; }
+.super-offer-copy h3 { margin: 7px 0 6px; color: var(--text-strong); font-size: 15px; }
+.super-offer-copy p { margin: 0; color: var(--muted); font-size: 9.5px; line-height: 1.75; }
+.super-offer-points { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.super-offer-points span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; color: var(--accent); font-size: 8px; background: var(--surface); }
+.super-offer-progress { text-align: center; padding: 6px 0; }
+.super-offer-progress .super-offer-orb { margin: 0 auto 20px; }

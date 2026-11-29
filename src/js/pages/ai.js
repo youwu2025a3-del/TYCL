@@ -45,21 +45,29 @@ export async function render(container, ctx) {
           <button class="btn btn-ghost btn-xs" data-ai-clear>清空</button>
         </div>
       </div>
+      <div class="ai-hero">
+        <div class="ai-hero-copy">
+          <span class="ai-hero-badge">${icon('sparkles', 11)} 内置知识库 · 5500 条</span>
+          <strong>不用想怎么问，直接说你想玩什么。</strong>
+          <p>找整合包、配 Java、看崩溃、排查 Mod 冲突，也可以直接让它规划一个能联机的实例。</p>
+        </div>
+        <div class="ai-hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
       <div class="ai-scroll" data-ai-scroll>
         <div class="ai-thread" data-ai-thread></div>
       </div>
       <div class="ai-composer">
         <div class="ai-suggestions" data-ai-suggestions>
-          <button data-ai-suggest="想玩轻量、有科技感、能联机的生存整合包">轻量科技生存包</button>
-          <button data-ai-suggest="1.20.1 Fabric 适合多少内存？">Java 和内存怎么配</button>
-          <button data-ai-suggest="联机时朋友 Mod 不一致怎么办？">联机 Mod 不一致</button>
-          <button data-ai-suggest="游戏启动就崩，帮我判断原因">启动崩溃排查</button>
+          <button class="ai-suggest-card" data-ai-suggest="想玩轻量、有科技感、能联机的生存整合包"><span class="ai-suggest-icon">${icon('package', 14)}</span><strong>找整合包</strong><span>轻量科技生存</span></button>
+          <button class="ai-suggest-card" data-ai-suggest="1.20.1 Fabric 适合多少内存？"><span class="ai-suggest-icon">${icon('cpu', 14)}</span><strong>Java 与内存</strong><span>按版本给建议</span></button>
+          <button class="ai-suggest-card" data-ai-suggest="联机时朋友 Mod 不一致怎么办？"><span class="ai-suggest-icon">${icon('globe', 14)}</span><strong>联机排查</strong><span>Mod 不一致</span></button>
+          <button class="ai-suggest-card" data-ai-suggest="游戏启动就崩，帮我判断原因"><span class="ai-suggest-icon">${icon('alert-triangle', 14)}</span><strong>启动崩溃</strong><span>读日志分析</span></button>
         </div>
         <div class="ai-input-wrap">
           <textarea data-ai-input rows="1" placeholder="问点什么，或者直接说你想玩什么…" spellcheck="false"></textarea>
           <button class="btn btn-primary ai-send" data-ai-send title="发送">${icon('arrow-up', 15)}</button>
         </div>
-        <div class="ai-foot">AI 可能会出错，安装/开房/改实例前请确认。 <span data-ai-kb>内置知识库</span></div>
+        <div class="ai-foot"><span>${icon('enter', 11)} Enter 发送 · Shift+Enter 换行</span><span>AI 可能会出错，安装前请确认</span><span data-ai-kb>内置知识库</span></div>
       </div>
     </div>
   `;
