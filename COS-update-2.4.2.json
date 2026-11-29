@@ -1,10 +1,10 @@
 {
-    "sha256":  "e80caa19f656ac6478ac1d177620c064c9b0a7b7fb34cf5f1913a2a1d02465c4",
+    "sha256":  "3cfc7f4a0b363ca1264b963e0114b864445fb8ef1bc7b8f3466f6f8c6cfca428",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T04:00:08.9602575Z",
+    "publishedAt":  "2026-11-29T04:07:39.2704315Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "修复 1.20.1 等旧版本被过高 Java 版本拉起后闪退；Java 精确匹配并自动下载；修复 AI 崩溃修复按钮无反应；日志读取实例 latest.log/crash-report。"
+    "notes":  "修复 1.20.1 等旧版本被过高 Java 版本拉起后闪退；Java 精确匹配并自动下载；修复 AI 崩溃修复按钮无反应；日志读取实例 latest.log/crash-report；诊断页新增一键修复。"
 }

@@ -22,6 +22,7 @@ const paths = {
   cache: () => ensureDir(path.join(appRoot(), 'cache')),
   backups: () => ensureDir(path.join(appRoot(), 'backups')),
   runtimes: () => ensureDir(path.join(appRoot(), 'runtimes')),
+  nativeTemp: () => ensureDir(process.env.TYCL_NATIVE_DIR || path.join(process.env.SystemDrive || 'C:', 'Users', 'Public', 'TYCL', 'native-tmp')),
   defaultGameDir: () => path.join(appRoot(), 'minecraft'),
   instancesRoot: (gameDir) => path.join(gameDir, 'tycl-instances'),
   settingsFile: () => path.join(appRoot(), 'settings.json'),

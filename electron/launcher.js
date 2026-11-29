@@ -145,7 +145,7 @@ function launchInstance(instanceId, task, { onStatus, serverAddress = '', worldN
       const log = createLogFile(instance);
       const launcher = new Client();
       const max = instance.javaMemoryMb || settings.memoryMb || 4096;
-      const gameTemp = path.join(instance.gameDir, 'tmp');
+      const gameTemp = paths.nativeTemp();
       ensureDir(gameTemp);
       const forgeInstaller = instance.forgeInstaller && fs.existsSync(instance.forgeInstaller) ? instance.forgeInstaller : null;
       if (instance.loader === 'forge' && !forgeInstaller) {
@@ -167,7 +167,7 @@ function launchInstance(instanceId, task, { onStatus, serverAddress = '', worldN
         ...(forgeInstaller ? { forge: forgeInstaller } : {}),
         memory: { max: memoryToMlc(max), min: memoryToMlc(max, 0.25) },
         javaPath: java.path,
-        customArgs: ['-Dfile.encoding=UTF-8', '-Djava.awt.headless=false', `-Djava.io.tmpdir=${gameTemp}`],
+        customArgs: ['-Dfile.encoding=UTF-8', '-Djava.awt.headless=false', `-Djava.io.tmpdir=${gameTemp}`, `-Dorg.lwjgl.system.SharedLibraryExtractPath=${gameTemp}`, `-Dorg.lwjgl.librarypath=${gameTemp}`],
         window: { width: 1280, height: 760, fullscreen: false },
         overrides: {
           gameDirectory: instance.gameDir,
