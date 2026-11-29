@@ -1,10 +1,10 @@
 {
-    "sha256":  "5126d75e12a58540d52b87b591332d68c462bb8d414e146079082fca2c2456f8",
+    "sha256":  "2e737a8b37aadbb99d26644b3418f6ec6e991262f318e4cf1786b27fc3e47377",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T04:23:25.9376293Z",
+    "publishedAt":  "2026-11-29T04:45:30.9471160Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "修复中文用户名/中文游戏目录导致 lwjgl.dll 0xc0000005 闪退；LWJGL 原生库改到纯英文临时目录；修复 1.20.1 Java 版本、日志和 AI 修复按钮。"
+    "notes":  "新闻/资源中心非阻塞加载；主题切换 View Transitions；Mod 中文搜索；超级动效测试版（鼠标跟随、点击涟漪、强化转场，自动关闭低内存与轻量界面）；1.20.1 中文路径启动修复。"
 }

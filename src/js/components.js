@@ -239,8 +239,7 @@ export function applyThemeDom(theme, accent) {
     document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual } }));
   };
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const canTransition = previous && previous !== actual && !reduced
-    && document.body.dataset.liteUi !== 'true' && document.startViewTransition;
+  const canTransition = previous && previous !== actual && !reduced && document.startViewTransition;
   if (canTransition) document.startViewTransition(update);
   else update();
 }

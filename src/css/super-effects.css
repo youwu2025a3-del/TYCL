@@ -122,3 +122,94 @@ body[data-super-effects="true"] .app-boot { animation: superBoot 1s cubic-bezier
 body[data-super-effects="true"] .sidebar { box-shadow: 18px 0 50px rgba(0,0,0,.12); }
 body[data-super-effects="true"] .app-window { animation: superWindowIn .7s cubic-bezier(.2,.9,.2,1) both; }
 @keyframes superWindowIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+/* Cursor: hide native pointer and theme the ring */
+body[data-super-effects="true"], body[data-super-effects="true"] * { cursor: none !important; }
+.super-cursor {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 1.5px solid var(--accent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 35%, transparent), transparent 65%);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.super-cursor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Keep nav layout still; animate the icon instead */
+body[data-super-effects="true"] .nav-item:hover,
+body[data-super-effects="true"] .nav-item:active { transform: none !important; }
+body[data-super-effects="true"] .nav-item:hover .nav-icon { transform: scale(1.12) rotate(-4deg); }
+body[data-super-effects="true"] .nav-item.nav-activated .nav-icon { animation: superNavPop .62s cubic-bezier(.2,.9,.2,1); }
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="resources"] .nav-icon { animation: superCompass .8s cubic-bezier(.2,.9,.2,1); }
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="settings"] .nav-icon { animation: superGear .8s cubic-bezier(.2,.9,.2,1); }
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="multiplayer"] .nav-icon { animation: superGlobe .8s cubic-bezier(.2,.9,.2,1); }
+@keyframes superNavPop { 0%,100% { transform: none; } 45% { transform: scale(1.28) translateY(-2px); } }
+@keyframes superCompass { 0%,100% { transform: none; } 55% { transform: rotate(360deg) scale(1.12); } }
+@keyframes superGear { 0%,100% { transform: none; } 55% { transform: rotate(180deg) scale(1.1); } }
+@keyframes superGlobe { 0%,100% { transform: none; } 55% { transform: rotateY(180deg) scale(1.1); } }
+
+/* More menus */
+body[data-super-effects="true"] .menu {
+  min-width: 210px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 22px 60px rgba(0,0,0,.22), 0 0 0 1px rgba(255,255,255,.04) inset;
+  transform-origin: top right;
+  animation: superMenuIn .24s cubic-bezier(.2,.9,.2,1) both;
+}
+body[data-super-effects="true"] .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  opacity: 0;
+  animation: superMenuItemIn .3s cubic-bezier(.2,.9,.2,1) forwards;
+}
+body[data-super-effects="true"] .menu-item:nth-child(1) { animation-delay: .02s; }
+body[data-super-effects="true"] .menu-item:nth-child(2) { animation-delay: .045s; }
+body[data-super-effects="true"] .menu-item:nth-child(3) { animation-delay: .07s; }
+body[data-super-effects="true"] .menu-item:nth-child(4) { animation-delay: .095s; }
+body[data-super-effects="true"] .menu-item:nth-child(5) { animation-delay: .12s; }
+body[data-super-effects="true"] .menu-item:nth-child(6) { animation-delay: .145s; }
+body[data-super-effects="true"] .menu-item:nth-child(7) { animation-delay: .17s; }
+body[data-super-effects="true"] .menu-item:hover {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, var(--accent-soft), transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+body[data-super-effects="true"] .menu-item svg { color: var(--accent); }
+body[data-super-effects="true"] .menu-sep { margin: 5px 8px; background: var(--line); }
+@keyframes superMenuIn { from { opacity: 0; transform: translateY(-8px) scale(.96); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes superMenuItemIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Resource filters and selects */
+body[data-super-effects="true"] .filter-chip { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease; }
+body[data-super-effects="true"] .filter-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 14%, transparent); }
+body[data-super-effects="true"] .filter-chip.active { transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 24%, transparent); }
+body[data-super-effects="true"] .select { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+body[data-super-effects="true"] .select:hover { border-color: var(--accent); transform: translateY(-1px); }
+body[data-super-effects="true"] .select:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+body[data-super-effects="true"] .theme-option,
+body[data-super-effects="true"] .java-item,
+body[data-super-effects="true"] .egg-discovery,
+body[data-super-effects="true"] .setting-row { transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+body[data-super-effects="true"] .theme-option:hover,
+body[data-super-effects="true"] .java-item:hover,
+body[data-super-effects="true"] .egg-discovery:hover,
+body[data-super-effects="true"] .setting-row:hover { transform: translateX(3px); background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }

@@ -51,7 +51,14 @@ function onLeave() {
 
 function onClick(event) {
   if (!enabled()) return;
-  const target = event.target.closest('.btn, .nav-item, .tab, .resource-card, .news-card, .settings-card, .menu-item, .accent-swatch, .source-option');
+  const nav = event.target.closest('.nav-item[data-route]');
+  if (nav) {
+    nav.classList.remove('nav-activated');
+    void nav.offsetWidth;
+    nav.classList.add('nav-activated');
+    setTimeout(() => nav.classList.remove('nav-activated'), 900);
+  }
+  const target = event.target.closest('.btn, .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .menu-item, .accent-swatch, .source-option');
   if (!target) return;
   const rect = target.getBoundingClientRect();
   if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
