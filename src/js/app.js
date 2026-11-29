@@ -196,7 +196,7 @@ async function renderRoute(route, { force = false } = {}) {
   currentRoute = route;
   appEl.dataset.rendered = 'true';
   setSidebarActive(route);
-  appEl.scrollTop = 0;
+  if (fromRoute !== route) appEl.scrollTop = 0;
   const controller = new AbortController();
   currentAbort = controller;
   const token = ++renderToken;
@@ -212,12 +212,7 @@ async function renderRoute(route, { force = false } = {}) {
       currentCleanup = cleanup;
       hydrateIcons(appEl);
     };
-    const canTransition = Boolean(
-      state.settings.liteUi === false && fromRoute && fromRoute !== route && document.startViewTransition
-      && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
-    );
-    if (canTransition) await document.startViewTransition(paint).finished;
-    else await paint();
+    await paint();
   } catch (error) {
     if (token !== renderToken) return;
     console.error(error);
@@ -1216,6 +1211,15 @@ async function init() {
   appEl.innerHTML = `<div class="app-boot"><div class="app-boot-logo"><img src="./assets/icon-128.png" alt=""></div><span>正在准备你的世界…</span></div>`;
   hydrateIcons();
   setupChrome();
+  if (!window.__tyclSoftRefreshBound) {
+    window.__tyclSoftRefreshBound = true;
+    window.addEventListener('keydown', (event) => {
+      const refreshKey = (event.ctrlKey || event.metaKey) && String(event.key).toLowerCase() === 'r';
+      if (!refreshKey && event.key !== 'F5') return;
+      event.preventDefault();
+      if (currentRoute) renderRoute(currentRoute, { force: true });
+    });
+  }
   setupEasterEggs();
   setupThemeWatcher();
   setupTaskEvents();

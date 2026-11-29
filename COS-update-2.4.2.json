@@ -1,10 +1,10 @@
 {
-    "sha256":  "d8f950518942528ab927e752fef2554c89dcb2b3bddbf59a853a44d06e3fde9c",
+    "sha256":  "7a7f53a1056c1f47d4ebe47c9cdfbaa4b47a1deff106631512b8d260bf440aa7",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T06:07:34.8532294Z",
+    "publishedAt":  "2026-11-29T06:18:20.2495532Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "删除「赤潮/矩阵」彩蛋及其触发、样式和彩蛋列表记录；保留超新星与星光。"
+    "notes":  "联机组件 bore 下载显示进度条、百分比和下载大小；新增 TYCL-Cleanup.exe，可清理账户、设置、缓存、实例、安装目录、快捷方式和卸载注册表。"
 }
