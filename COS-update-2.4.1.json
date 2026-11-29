@@ -1,0 +1,10 @@
+{
+    "sha256":  "3d1eaaec8fbdc715bcedf02bdb34f08793900443b478d2e9ae7840fd55b37718",
+    "version":  "2.4.1",
+    "publishedAt":  "2026-11-28T10:23:47.6478110Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.1.zip"
+                     ],
+    "notes":  "修复顶部 AI 助手抽屉因页面懒加载未导入模块导致的空白；抽屉现在按需加载 AI 页面。"
+}

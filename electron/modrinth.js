@@ -519,6 +519,7 @@ module.exports = {
   getVersion,
   installModTask,
   installModpackTask,
+  inspectLocalModpack,
   installLocalModpackTask,
   updateModpackTask,
   normalizeHit,

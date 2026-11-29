@@ -190,10 +190,9 @@ function pickJava(list, required) {
   if (!list.length) return null;
   const exact = list.find((item) => item.major === required);
   if (exact) return exact;
-  const compatible = list
-    .filter((item) => item.major > required && item.major <= required + 2)
-    .sort((a, b) => a.major - b.major)[0];
-  return compatible || null;
+  // 1.17 官方要求 Java 16，Java 17 是稳定组合；其余版本只接受精确版本，避免 1.20.1 被 Java 21 拉起后闪退。
+  if (required === 16) return list.find((item) => item.major === 17) || null;
+  return null;
 }
 
 async function javaDownloadUrls(major) {
@@ -303,13 +302,23 @@ async function downloadJavaRuntime(major, { signal, onProgress } = {}) {
 
 async function resolveJava({ mcVersion, versionJson, explicitPath, autoDownload = false, anyVersion = false, onProgress } = {}) {
   const settings = store.getSettings();
+  const required = requiredJavaMajor(mcVersion, versionJson);
   const target = explicitPath || settings.javaPath;
   if (target) {
     const info = await inspectJava(target);
     if (!info) throw new Error('指定的 Java 路径无效：' + target);
-    return { ...info, required: requiredJavaMajor(mcVersion, versionJson), explicit: true };
+    if (info.major > required && required <= 17) {
+      const list = await detectJava({ refresh: true });
+      let picked = pickJava(list, required);
+      if (!picked && autoDownload) {
+        await downloadJavaRuntime(required, { onProgress });
+        picked = pickJava(await detectJava({ refresh: true }), required);
+      }
+      if (picked) return { ...picked, required, explicit: false, replacedExplicit: info.path };
+      throw new Error(`Minecraft ${mcVersion} 需要 Java ${required}，当前指定的 Java ${info.major} 版本过高，请在设置中改选 Java ${required}`);
+    }
+    return { ...info, required, explicit: true };
   }
-  const required = requiredJavaMajor(mcVersion, versionJson);
   let list = await detectJava();
   if (anyVersion) {
     if (list.length) return { ...list[0], required, explicit: false };

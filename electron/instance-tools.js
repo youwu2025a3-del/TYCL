@@ -550,6 +550,27 @@ function findInstalledVersion(mcVersion, loader) {
   return names.find((name) => name.toLowerCase().includes(loader) && name.includes(mcVersion)) || '';
 }
 
+function readInstanceLogs(instanceId) {
+  const instance = getInstance(instanceId);
+  if (!instance) throw new Error('实例不存在');
+  const dirs = [path.join(instance.gameDir, 'logs'), path.join(instance.gameDir, 'crash-reports')];
+  let latest = null;
+  for (const dir of dirs) {
+    try {
+      for (const name of fs.readdirSync(dir)) {
+        if (!/\.(log|txt)$/i.test(name)) continue;
+        const file = path.join(dir, name);
+        const stat = fs.statSync(file);
+        if (!latest || stat.mtimeMs > latest.mtimeMs) latest = { file, mtimeMs: stat.mtimeMs };
+      }
+    } catch { /* ignore */ }
+  }
+  if (!latest) return { file: '', path: '', lines: [] };
+  let content = '';
+  try { content = fs.readFileSync(latest.file, 'utf8'); } catch { content = ''; }
+  return { file: path.basename(latest.file), path: latest.file, lines: content.split(/\r?\n/).slice(-250) };
+}
+
 function isModpackArchive(file) {
   if (!file || !/\.(mrpack|zip)$/i.test(file) || !fs.existsSync(file)) return false;
   if (/\.mrpack$/i.test(file)) return true;
@@ -732,7 +753,9 @@ module.exports = {
   setAllModsEnabled,
   ensureLaunchSnapshot,
   importExternalInstance,
+  inspectExternalInstance,
   isModpackArchive,
+  readInstanceLogs,
   createCrashReport,
   updateSettings,
 };

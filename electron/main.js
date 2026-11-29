@@ -622,6 +622,7 @@ function registerIpc() {
     }
     return instanceTools.importExternalInstance(target);
   });
+  ipcMain.handle('instances:logs', async (_, instanceId) => instanceTools.readInstanceLogs(instanceId));
   ipcMain.handle('instances:crash-report', async (_, instanceId) => instanceTools.createCrashReport(instanceId));
   ipcMain.handle('instances:resource-delete', async (_, instanceId, kind, name) => {
     const result = instanceTools.deleteResource(instanceId, kind, name);

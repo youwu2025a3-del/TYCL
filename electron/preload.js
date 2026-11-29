@@ -109,6 +109,7 @@ contextBridge.exposeInMainWorld('tycl', {
   getActiveGame: () => invoke('game:active'),
   stopGame: () => invoke('game:stop'),
   getLogs: () => invoke('game:logs'),
+  getInstanceLogs: (instanceId) => invoke('instances:logs', instanceId),
   checkUpdates: () => invoke('updates:check'),
   chooseUpdatePackage: () => invoke('updates:import'),
   downloadUpdate: (options) => invoke('updates:download', options),

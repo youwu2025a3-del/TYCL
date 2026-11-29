@@ -603,7 +603,19 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-        {
+            {
+      version: '2.4.2',
+      date: '2026.11.29',
+      title: '启动闪退 · 日志 · 一键修复',
+      items: [
+        '修复 1.20.1 等旧版本被过高 Java 版本拉起后闪退的问题。',
+        'Java 选择改为精确匹配；缺少对应 Java 时会自动下载。',
+        '修复 AI 崩溃修复按钮点击无反应的问题。',
+        '启动日志改为读取实例自己的 latest.log 和 crash-report。',
+        '日志读取超时会给出提示，不再卡住窗口。',
+        '崩溃分析还没返回时，「帮我解决」也可以立即点击。',
+      ],
+    },{
       version: '2.4.1',
       date: '2026.11.28',
       title: 'AI 助手空白修复',
@@ -1373,13 +1385,23 @@ export async function openLogsModal(ctx, instance) {
       <button class="btn btn-primary btn-sm" data-modal-close>关闭</button>`,
   });
   let content = '';
+  let logPath = '';
   try {
-    const logs = await ctx.api.getLogs();
-    content = (logs.lines || []).join('\n') || '暂无日志，启动一次游戏后会在这里显示。';
+    const logs = instance?.id && ctx.api.getInstanceLogs
+      ? await Promise.race([
+        ctx.api.getInstanceLogs(instance.id),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('读取日志超时')), 5000)),
+      ])
+      : await ctx.api.getLogs();
+    logPath = logs.path || logs.file || '';
+    content = (logs.lines || []).join('\n') || '暂无日志。启动一次游戏后，这里会显示 latest.log 或 crash-report。';
   } catch (error) {
     content = '读取日志失败：' + error.message;
   }
-  modal.body.innerHTML = `<pre class="log-view">${escapeHtml(content)}</pre>`;
+  modal.body.innerHTML = `
+    ${logPath ? `<div class="field-hint" style="margin-bottom:6px">${escapeHtml(logPath)}</div>` : ''}
+    <pre class="log-view">${escapeHtml(content)}</pre>
+  `;
   modal.root.querySelector('[data-copy]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(content);
@@ -1389,7 +1411,7 @@ export async function openLogsModal(ctx, instance) {
     }
   });
   modal.root.querySelector('[data-open-folder]').addEventListener('click', () => {
-    const gameDir = ctx.state.settings.gameDir;
+    const gameDir = instance?.gameDir || ctx.state.settings.gameDir;
     ctx.api.openPath(gameDir + '\\logs').catch(() => {});
   });
 }

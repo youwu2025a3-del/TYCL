@@ -848,23 +848,18 @@ async function openCrashAssistant(instance, payload = {}) {
     footer: `<button class="btn btn-secondary btn-sm" data-crash-diag>${icon('activity', 13)} 完整诊断</button><button class="btn btn-primary btn-sm" data-crash-fix>${icon('sparkles', 13)} 帮我解决</button>`,
   });
   const body = modal.body;
-  try {
-    const data = await api.analyzeCrash(instance.id);
-    const findings = data.findings || [];
-    body.innerHTML = `
-      <div class="notice warn">${icon('alert-triangle', 15)}<span>${escapeHtml(data.summary || '游戏没有正常启动或异常退出。')}${payload.code ? ` 退出码 ${escapeHtml(String(payload.code))}` : ''}</span></div>
-      <div class="manager-section-title" style="margin-top:12px">可能原因</div>
-      <div class="diag-checks">${findings.map((item) => `<div class="diag-check warn"><span class="diag-dot"></span><div><strong>${escapeHtml(item)}</strong></div></div>`).join('')}</div>
-      <div class="notice" style="margin-top:10px">${icon('info', 14)}<span>「帮我解决」只处理能确定的安全项：内存不足、Java 版本错误、重复 Mod。不会删除存档，不会保证所有崩溃都能自动修复。</span></div>
-      <div data-crash-result></div>
-    `;
-  } catch (error) {
-    body.innerHTML = `<div class="notice warn">${icon('alert-triangle', 14)}<span>分析失败：${escapeHtml(error.message)}</span></div>`;
-  }
-  body.querySelector('[data-crash-diag]')?.addEventListener('click', () => { modal.close?.(); ctx.openDiagnostics(instance, { crash: true }); });
-  body.querySelector('[data-crash-fix]')?.addEventListener('click', async () => {
-    const resultBox = body.querySelector('[data-crash-result]');
-    const button = body.querySelector('[data-crash-fix]');
+  modal.root.querySelector('[data-crash-diag]')?.addEventListener('click', () => {
+    modal.close?.();
+    ctx.openDiagnostics(instance, { crash: true });
+  });
+  modal.root.querySelector('[data-crash-fix]')?.addEventListener('click', async () => {
+    const button = modal.root.querySelector('[data-crash-fix]');
+    let resultBox = modal.root.querySelector('[data-crash-result]');
+    if (!resultBox) {
+      resultBox = document.createElement('div');
+      resultBox.dataset.crashResult = '';
+      body.appendChild(resultBox);
+    }
     if (button) button.disabled = true;
     resultBox.innerHTML = `<div class="loading-block"><span class="spinner"></span> 正在尝试安全修复…</div>`;
     try {
@@ -881,6 +876,19 @@ async function openCrashAssistant(instance, payload = {}) {
       if (button) button.disabled = false;
     }
   });
+  try {
+    const data = await api.analyzeCrash(instance.id);
+    const findings = data.findings || [];
+    body.innerHTML = `
+      <div class="notice warn">${icon('alert-triangle', 15)}<span>${escapeHtml(data.summary || '游戏没有正常启动或异常退出。')}${payload.code ? ` 退出码 ${escapeHtml(String(payload.code))}` : ''}</span></div>
+      <div class="manager-section-title" style="margin-top:12px">可能原因</div>
+      <div class="diag-checks">${findings.map((item) => `<div class="diag-check warn"><span class="diag-dot"></span><div><strong>${escapeHtml(item)}</strong></div></div>`).join('')}</div>
+      <div class="notice" style="margin-top:10px">${icon('info', 14)}<span>「帮我解决」只处理能确定的安全项：内存不足、Java 版本错误、重复 Mod。不会删除存档，不会保证所有崩溃都能自动修复。</span></div>
+      <div data-crash-result></div>
+    `;
+  } catch (error) {
+    body.innerHTML = `<div class="notice warn">${icon('alert-triangle', 14)}<span>分析失败：${escapeHtml(error.message)}</span></div>`;
+  }
 }
 
 function setupGameEvents() {

@@ -340,26 +340,35 @@ async function fixCrash(instanceId) {
   const fixed = [];
   const manual = [];
   const settings = store.getSettings();
+  const javaTool = require('./java');
+  const requiredJava = javaTool.requiredJavaMajor(instance.baseVersion);
+  const currentJavaPath = instance.javaPath || settings.javaPath || '';
+  try {
+    const current = currentJavaPath ? await javaTool.inspectJava(currentJavaPath) : null;
+    const tooNew = current && current.major > requiredJava && requiredJava <= 17;
+    if (tooNew || /UnsupportedClassVersionError/i.test(text)) {
+      let list = await javaTool.detectJava({ refresh: true });
+      let candidate = list.find((item) => item.major === requiredJava);
+      if (!candidate && requiredJava === 16) candidate = list.find((item) => item.major === 17);
+      if (!candidate) {
+        try {
+          await javaTool.downloadJavaRuntime(requiredJava);
+          list = await javaTool.detectJava({ refresh: true });
+          candidate = list.find((item) => item.major === requiredJava);
+        } catch { /* ignore */ }
+      }
+      if (candidate) {
+        instanceTools.updateSettings(instance.id, { javaPath: candidate.path });
+        fixed.push(`Java 从 ${current ? current.major : '未指定'} 切换到 ${candidate.major}（${candidate.path}）`);
+      } else {
+        manual.push(`Minecraft ${instance.baseVersion} 需要 Java ${requiredJava}，请安装后在实例设置中选择`);
+      }
+    }
+  } catch { /* ignore */ }
   if (/OutOfMemoryError|Java heap space/i.test(text)) {
     const next = Math.min(8192, Math.max(2048, Number(instance.javaMemoryMb || settings.memoryMb || 4096) + 1024));
     instanceTools.updateSettings(instance.id, { javaMemoryMb: next });
     fixed.push(`内存从 ${instance.javaMemoryMb || settings.memoryMb}MB 调整到 ${next}MB`);
-  }
-  if (/UnsupportedClassVersionError/i.test(text)) {
-    const required = /1\.(?:1[89]|2\d)/.test(instance.baseVersion) ? 17 : /1\.(?:[2-9]|1[0-7])/.test(instance.baseVersion) ? 8 : 21;
-    try {
-      const javaList = await require('./java').detectJava();
-      const list = Array.isArray(javaList) ? javaList : javaList.javas || [];
-      const candidate = list.find((item) => Number(item.major) >= required) || list[0];
-      if (candidate) {
-        instanceTools.updateSettings(instance.id, { javaPath: candidate.path });
-        fixed.push(`Java 切换到 ${candidate.major}（${candidate.path}）`);
-      } else {
-        manual.push(`没有检测到 Java ${required}+，请安装 Java ${required}`);
-      }
-    } catch {
-      manual.push(`没有检测到 Java ${required}+，请安装 Java ${required}`);
-    }
   }
   try {
     if (/jtracy|TracyClient/i.test(text)) {
@@ -376,6 +385,6 @@ async function fixCrash(instanceId) {
     }
   } catch { /* ignore */ }
   if (!fixed.length) manual.push('没有可以安全自动修复的确定问题，请查看诊断报告或把 latest.log 发给开发者。');
-  return { fixed, manual, instanceId: instance.id };
+  return { fixed, manual, instanceId: instance.id, requiredJava };
 }
 module.exports = { chat, testConnection, localStatus, localAnswer, analyzeCrash, fixCrash };
