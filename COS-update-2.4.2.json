@@ -1,10 +1,10 @@
 {
-    "sha256":  "0b3dc7a3eeb5cb93c6c9edd1d6de89c0f44da3b0b8aa679af2216f29110cb881",
+    "sha256":  "d8f950518942528ab927e752fef2554c89dcb2b3bddbf59a853a44d06e3fde9c",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T06:00:20.6671234Z",
+    "publishedAt":  "2026-11-29T06:07:34.8532294Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "矩阵彩蛋改为「赤潮」红色警报：红色扫描线、网格抖动、屏幕边缘告警和短暂震动；设置中的彩蛋名称同步更新。"
+    "notes":  "删除「赤潮/矩阵」彩蛋及其触发、样式和彩蛋列表记录；保留超新星与星光。"
 }

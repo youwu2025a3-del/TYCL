@@ -137,5 +137,6 @@ contextBridge.exposeInMainWorld('tycl', {
   onUpdateAvailable: subscribe('update:available'),
   onBootstrapChanged: subscribe('bootstrap:changed'),
   onServerProgress: subscribe('server:progress'),
+  onTunnelProgress: subscribe('tunnel:progress'),
   onWindowMaximized: subscribe('window:maximized'),
 });

@@ -5253,3 +5253,12 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 @media (max-width: 850px) { .ai-hero-orbit { display: none; } }
 .ai-suggestions .ai-suggest-card { flex: 1 1 0; min-width: 120px; border-radius: 11px; padding: 10px 11px; background: var(--surface-raised); }
 .ai-suggestions .ai-suggest-card:hover { background: var(--surface-raised); }
+.bore-download-card { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bore-download-copy { display: flex; align-items: flex-start; gap: 8px; flex: 1; min-width: 240px; }
+.bore-download-copy div { display: flex; flex-direction: column; gap: 2px; }
+.bore-download-copy strong { color: var(--text-strong); font-size: 10px; }
+.bore-download-copy span { color: var(--muted); font-size: 8.5px; }
+.bore-progress { flex: 1 0 100%; margin-top: 3px; }
+.bore-progress-track { height: 6px; border-radius: 99px; background: var(--surface-sunken); overflow: hidden; }
+.bore-progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #fff); box-shadow: 0 0 12px var(--accent); transition: width .16s linear; }
+.bore-progress-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; color: var(--faint); font-size: 8px; }

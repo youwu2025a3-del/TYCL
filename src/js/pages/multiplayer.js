@@ -179,28 +179,66 @@ export async function render(container, ctx) {
 
   const body = container.querySelector('.multi-page');
 
+  let tunnelProgress = null;
+
+  function updateBoreProgress() {
+    const progress = body.querySelector('[data-bore-progress]');
+    if (!progress) return;
+    if (!tunnelProgress) {
+      progress.hidden = true;
+      return;
+    }
+    progress.hidden = false;
+    const fill = progress.querySelector('[data-bore-fill]');
+    const stage = progress.querySelector('[data-bore-stage]');
+    const detail = progress.querySelector('[data-bore-detail]');
+    if (fill) fill.style.width = `${Math.max(0, Math.min(100, tunnelProgress.percent || 0))}%`;
+    if (stage) stage.textContent = tunnelProgress.stage || '下载联机组件';
+    if (detail) detail.textContent = tunnelProgress.detail || '';
+    const button = body.querySelector('[data-bore-download]');
+    if (button) button.innerHTML = `<span class="spinner" style="width:12px;height:12px"></span> ${tunnelProgress.percent || 0}%`;
+  }
+
   function renderBoreGate() {
     const target = body.querySelector('[data-bore-banner]');
     if (!target) return;
     if (boreReady === true) { target.innerHTML = ''; return; }
     if (boreReady === null) { target.innerHTML = `<div class="notice">${icon('activity', 14)}<span>正在检查联机组件…</span></div>`; return; }
-    target.innerHTML = `<div class="notice warn">${icon('download', 14)}<span>联机组件尚未下载。首次联机需要下载 bore，下载完成后才能开房或加入房间。</span><button class="btn btn-primary btn-sm" data-bore-download>${icon('download', 13)} 下载联机组件</button></div>`;
+    target.innerHTML = `<div class="notice warn bore-download-card">
+      <div class="bore-download-copy">${icon('download', 14)}<div><strong>联机组件尚未下载</strong><span>首次联机需要下载 bore，下载完成后才能开房或加入房间。</span></div></div>
+      <button class="btn btn-primary btn-sm" data-bore-download>${icon('download', 13)} 下载联机组件</button>
+      <div class="bore-progress" data-bore-progress hidden>
+        <div class="bore-progress-track"><span data-bore-fill></span></div>
+        <div class="bore-progress-meta"><span data-bore-stage>下载联机组件</span><span data-bore-detail></span></div>
+      </div>
+    </div>`;
     target.querySelector('[data-bore-download]')?.addEventListener('click', async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
-      button.innerHTML = '<span class="spinner" style="width:12px;height:12px"></span> 下载中…';
+      tunnelProgress = { stage: '准备下载', percent: 0, detail: '连接 GitHub' };
+      updateBoreProgress();
       try {
         await ctx.api.prepareTunnel();
+        tunnelProgress = { stage: '完成', percent: 100, detail: '联机组件已就绪' };
+        updateBoreProgress();
         boreReady = true;
         renderBoreGate();
         toast({ title: '联机组件已就绪' });
       } catch (error) {
+        tunnelProgress = null;
+        updateBoreProgress();
         button.disabled = false;
         button.innerHTML = '重新下载联机组件';
         toast({ title: '下载失败', message: error.message, type: 'error', duration: 7000 });
       }
     });
+    updateBoreProgress();
   }
+
+  ctx.api.onTunnelProgress?.((progress) => {
+    tunnelProgress = progress;
+    updateBoreProgress();
+  });
 
   async function ensureBore() {
     if (boreReady === true) return true;

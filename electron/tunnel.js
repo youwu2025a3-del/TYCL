@@ -23,18 +23,34 @@ function borePath() {
   return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
 }
 
-async function ensureBore() {
+async function ensureBore(onProgress) {
   const existing = borePath();
   if (fs.existsSync(existing)) return existing;
   const tools = ensureDir(path.join(paths.data(), 'tools'));
   const zip = path.join(tools, 'bore.zip');
-  await downloadToFile([BORE_URL], zip, { timeout: 90000, skipIfExists: false, retries: 2 });
+  const report = (patch) => { try { onProgress?.(patch); } catch { /* ignore */ } };
+  report({ stage: '准备下载', percent: 0, detail: '连接 GitHub' });
+  await downloadToFile([BORE_URL], zip, {
+    timeout: 90000,
+    skipIfExists: false,
+    retries: 2,
+    onProgress: ({ downloaded = 0, total = 0 }) => {
+      const percent = total ? Math.min(95, Math.round((downloaded / total) * 100)) : 0;
+      report({
+        stage: '下载联机组件',
+        percent,
+        detail: total ? `${(downloaded / 1024 / 1024).toFixed(1)} / ${(total / 1024 / 1024).toFixed(1)} MB` : `${(downloaded / 1024 / 1024).toFixed(1)} MB`,
+      });
+    },
+  });
+  report({ stage: '解压联机组件', percent: 96, detail: '正在解压 bore.exe' });
   const archive = new AdmZip(zip);
   const entry = archive.getEntries().find((item) => !item.isDirectory && item.entryName.endsWith('bore.exe'));
   if (!entry) throw new Error('联机组件下载不完整');
   const target = path.join(tools, 'bore.exe');
   fs.writeFileSync(target, entry.getData());
   try { fs.rmSync(zip, { force: true }); } catch { /* ignore */ }
+  report({ stage: '完成', percent: 100, detail: '联机组件已就绪' });
   return target;
 }
 
