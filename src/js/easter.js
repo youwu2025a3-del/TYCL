@@ -233,14 +233,27 @@ function starlightRain() {
   setTimeout(() => layer.remove(), 4800);
 }
 
+function redAlert() {
+  document.body.classList.add('egg-red-alert-on');
+  const layer = document.createElement('div');
+  layer.className = 'egg-red-alert';
+  layer.innerHTML = '<span class="egg-alert-bar"></span><span class="egg-alert-bar second"></span><span class="egg-alert-grid"></span>';
+  document.body.appendChild(layer);
+  setTimeout(() => {
+    layer.remove();
+    document.body.classList.remove('egg-red-alert-on');
+  }, 1500);
+}
+
 function openSuperEgg(kind) {
   const configs = {
     supernova: { title: '超新星', subtitle: '超级动效 · 隐藏彩蛋', icon: '🌟', text: '你把整个界面点亮了一次。没有任务，没有奖励，只有一瞬间的光。', action: '再看一次光' },
     starlight: { title: '星光', subtitle: '超级动效 · 隐藏彩蛋', icon: '✨', text: '实验体也会抬头看星星。你连续点了五下实验室。', action: '让星星落下' },
-    matrix: { title: '矩阵', subtitle: '超级动效 · 隐藏彩蛋', icon: '🧩', text: '你选择了一颗更快的子弹。经典秘技在超级动效里有了新的颜色。', action: '刷新矩阵' },
+    matrix: { title: '赤潮', subtitle: '超级动效 · 红色警报', icon: '🚨', text: '经典秘技拉响了红色警报。不是矩阵，是一次短暂的系统过载。', action: '再次拉响' },
   };
   const config = configs[kind] || configs.supernova;
   if (kind === 'starlight') starlightRain();
+  else if (kind === 'matrix') redAlert();
   else superBurst();
   const modal = openModal({
     title: config.title,
@@ -259,6 +272,7 @@ function openSuperEgg(kind) {
   });
   modal.root.querySelector('[data-super-egg-again]')?.addEventListener('click', () => {
     if (kind === 'starlight') starlightRain();
+    else if (kind === 'matrix') redAlert();
     else superBurst();
   });
 }

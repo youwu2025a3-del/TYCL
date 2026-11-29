@@ -1,10 +1,10 @@
 {
-    "sha256":  "42f28a573049e3825b482327f4f3bc25a6f06d763c049911d367828ac09639f0",
+    "sha256":  "67592272dd6a33e99beb1f0d6b9ee5348bc78b69fadcc68336e079924610db8b",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T05:45:03.5417431Z",
+    "publishedAt":  "2026-11-29T05:54:02.2688588Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "修复资源详情页底部关闭按钮；实例管理增加超级动效、更多菜单（日志/诊断/复制路径/打开目录/游戏库）；启动界面去除黑角与文字重影，新增极光、轨道、扫描线和粒子。"
+    "notes":  "新增超级动效首次推荐弹窗；超新星/星光/矩阵三个超级动效彩蛋；AI 助手界面重新排版，增加快捷问题卡片和状态信息；修复资源详情关闭与实例管理动效菜单。"
 }
