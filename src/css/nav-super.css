@@ -1,0 +1,25 @@
+/* Route-specific navigation icon animations */
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="home"] .nav-icon { animation: superHome .7s cubic-bezier(.2, .9, .2, 1); }
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="news"] .nav-icon { animation: superNewsFlip .78s cubic-bezier(.2, .9, .2, 1); }
+body[data-super-effects="true"] .nav-item.nav-activated[data-route="versions"] .nav-icon { animation: superLayers .78s cubic-bezier(.2, .9, .2, 1); }
+@keyframes superHome {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-5px) rotate(-7deg); }
+  55% { transform: translateY(1px) rotate(3deg); }
+  78% { transform: translateY(-2px); }
+}
+@keyframes superNewsFlip {
+  0%, 100% { transform: none; }
+  35% { transform: perspective(90px) rotateY(-78deg) scale(1.06); }
+  60% { transform: perspective(90px) rotateY(10deg); }
+  80% { transform: perspective(90px) rotateY(-3deg); }
+}
+@keyframes superLayers {
+  0%, 100% { transform: none; }
+  28% { transform: translateY(-4px) rotate(-8deg) scale(1.08); }
+  55% { transform: translateY(0) rotate(7deg) scale(1.12); }
+  78% { transform: translateY(-1px) rotate(-2deg); }
+}
+/* Globally hide native pointer in super mode */
+html[data-super-effects="true"],
+html[data-super-effects="true"] * { cursor: none !important; }

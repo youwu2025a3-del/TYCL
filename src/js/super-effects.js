@@ -1,3 +1,5 @@
+import { enhanceSelects, restoreSelects, setupCustomSelects } from './custom-select.js';
+
 let installed = false;
 let cursor = null;
 let ambient = null;
@@ -10,6 +12,8 @@ function enabled() {
 }
 
 function ensureElements() {
+  document.documentElement.style.cursor = 'none';
+  document.body.style.cursor = 'none';
   if (!cursor) {
     cursor = document.createElement('div');
     cursor.className = 'super-cursor';
@@ -25,6 +29,8 @@ function ensureElements() {
 }
 
 function removeElements() {
+  document.documentElement.style.cursor = '';
+  document.body.style.cursor = '';
   cursor?.remove();
   ambient?.remove();
   cursor = null;
@@ -77,14 +83,18 @@ export function setupSuperEffects() {
   document.addEventListener('pointerleave', onLeave, { passive: true });
   document.addEventListener('pointerdown', onClick, { passive: true });
   const sync = () => {
+    document.documentElement.dataset.superEffects = enabled() ? 'true' : 'false';
     if (enabled()) {
       ensureElements();
       document.body.classList.add('super-effects-on');
+      enhanceSelects(document);
     } else {
       document.body.classList.remove('super-effects-on');
       removeElements();
+      restoreSelects();
     }
   };
+  setupCustomSelects();
   sync();
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-super-effects'] });
 }

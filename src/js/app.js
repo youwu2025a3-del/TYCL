@@ -164,6 +164,7 @@ function applyBootstrap(data) {
   applyThemeDom(state.settings.theme, state.settings.accent);
   document.body.dataset.liteUi = state.settings.liteUi !== false ? 'true' : 'false';
   document.body.dataset.superEffects = state.settings.superEffects === true ? 'true' : 'false';
+  document.documentElement.dataset.superEffects = document.body.dataset.superEffects;
   updateQuickThemeIcon();
   applyPlayerUi();
 }

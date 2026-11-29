@@ -212,7 +212,7 @@ function createSplashWindow() {
       sandbox: true,
     },
   });
-  splashWindow.loadFile(path.join(__dirname, '..', 'src', 'splash.html'));
+  splashWindow.loadFile(path.join(__dirname, '..', 'src', 'splash.html'), store.getSettings().superEffects === true ? { query: { super: '1' } } : undefined);
   splashWindow.once('ready-to-show', () => {
     if (splashWindow && !splashWindow.isDestroyed()) splashWindow.show();
   });

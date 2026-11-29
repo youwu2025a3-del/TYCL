@@ -1,0 +1,56 @@
+.super-splash {
+  background:
+    radial-gradient(520px circle at 18% 12%, rgba(25, 169, 127, .28), transparent 62%),
+    radial-gradient(460px circle at 88% 88%, rgba(56, 120, 224, .2), transparent 64%),
+    #070d10;
+}
+.super-splash .splash-shell {
+  border: 1px solid rgba(140, 255, 214, .18);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 80px rgba(25, 169, 127, .1) inset;
+}
+.super-splash .splash-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(140, 255, 214, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 255, 214, .055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 78%);
+  animation: superGrid 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes superGrid { to { background-position: 0 34px, 34px 0; } }
+.super-splash .splash-orb { filter: blur(28px); opacity: .8; animation-duration: 5s; }
+.super-splash .orb-a { width: 260px; height: 260px; left: -80px; top: -90px; background: #19a97f; }
+.super-splash .orb-b { width: 220px; height: 220px; right: -70px; bottom: -90px; background: #3878e0; }
+.super-splash .brand-mark { filter: drop-shadow(0 0 28px rgba(43, 183, 140, .55)); animation: superBrand 3.2s ease-in-out infinite alternate; }
+@keyframes superBrand { to { filter: drop-shadow(0 0 56px rgba(43, 183, 140, .85)); transform: translateY(-2px); } }
+.super-splash .splash-title {
+  letter-spacing: .24em;
+  background: linear-gradient(90deg, #eafff7, #8de0be, #9fc5ff, #eafff7);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: superTitle 4s linear infinite;
+}
+@keyframes superTitle { to { background-position: 220% 0; } }
+.super-splash .loading-line { height: 2px; box-shadow: 0 0 18px rgba(43, 183, 140, .75); }
+.super-splash .splash-sub { letter-spacing: .08em; }
+.super-splash .splash-super-tag {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: block;
+  color: rgba(141, 224, 190, .72);
+  font-size: 8px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  animation: superTag 2.4s ease-in-out infinite alternate;
+}
+@keyframes superTag { to { color: rgba(159, 197, 255, .9); } }
+.splash-super-tag { display: none; }
+.super-splash .splash-footer { opacity: .55; }

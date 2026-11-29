@@ -213,3 +213,25 @@ body[data-super-effects="true"] .theme-option:hover,
 body[data-super-effects="true"] .java-item:hover,
 body[data-super-effects="true"] .egg-discovery:hover,
 body[data-super-effects="true"] .setting-row:hover { transform: translateX(3px); background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.super-select-native { display: none !important; }
+.super-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: none;
+}
+.super-select-trigger:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 12%, transparent); }
+.super-select-trigger:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.super-select-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.super-select-arrow { color: var(--accent); font-size: 13px; line-height: 1; }
+.select-wrap:has(.super-select-trigger) > svg[data-icon] { display: none; }
