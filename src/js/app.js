@@ -18,6 +18,7 @@ import {
 } from './flows.js';
 import { openMessageCenter, refreshMessages } from './messages.js';
 import { setupEasterEggs } from './easter.js';
+import { setupSuperEffects } from './super-effects.js';
 
 const appEl = document.getElementById('app');
 const taskRoot = document.getElementById('task-root');
@@ -161,6 +162,8 @@ function applyBootstrap(data) {
     state.ui.selectedInstanceId = state.instances[0]?.id || '';
   }
   applyThemeDom(state.settings.theme, state.settings.accent);
+  document.body.dataset.liteUi = state.settings.liteUi !== false ? 'true' : 'false';
+  document.body.dataset.superEffects = state.settings.superEffects === true ? 'true' : 'false';
   updateQuickThemeIcon();
   applyPlayerUi();
 }
@@ -1113,6 +1116,7 @@ async function showOnboarding() {
 
 async function init() {
   ensureThemeColorMeta();
+  setupSuperEffects();
   appEl.innerHTML = `<div class="app-boot"><div class="app-boot-logo"><img src="./assets/icon-128.png" alt=""></div><span>正在准备你的世界…</span></div>`;
   hydrateIcons();
   setupChrome();

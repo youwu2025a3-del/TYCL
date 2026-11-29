@@ -35,7 +35,7 @@ function editionChips(entry) {
 function cardMarkup(entry, index) {
   return `<article class="news-card" data-news-index="${index}" tabindex="0" style="--i:${Math.min(index, 12)}">
     <div class="news-card-media">
-      ${entry.image ? `<img src="${escapeHtml(entry.image)}" alt="" loading="lazy" draggable="false">` : '<span class="news-media-placeholder">NEWS</span>'}
+      ${entry.image ? `<img src="${escapeHtml(entry.image)}" alt="" loading="lazy" decoding="async" draggable="false">` : '<span class="news-media-placeholder">NEWS</span>'}
       <span class="news-card-arrow">${icon('arrow-up-right', 14)}</span>
     </div>
     <div class="news-card-body">
@@ -233,6 +233,6 @@ export async function render(container, ctx) {
   };
 
   refreshButton.addEventListener('click', () => load(true));
-  await load(false);
+  load(false);
   shell.classList.add('ready');
 }

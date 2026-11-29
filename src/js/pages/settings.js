@@ -1,6 +1,6 @@
 import { icon } from '../icons.js';
 import { escapeHtml } from '../utils.js';
-import { setAvatar, toast } from '../components.js';
+import { setAvatar, toast, openModal } from '../components.js';
 
 const THEMES = [
   { value: 'light', label: '浅色', icon: 'sun' },
@@ -263,6 +263,14 @@ export async function render(container, ctx) {
                 <span>关闭装饰图、渐变、阴影和大部分动画，降低渲染内存。</span>
               </div>
               <button class="switch ${settings.liteUi !== false ? 'on' : ''}" data-lite-ui aria-label="轻量界面"></button>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>超级动效 <span class="badge badge-accent" style="font-size:8px">测试版</span></strong>
+                <span>开启时会自动关闭低内存和轻量界面。全界面光影、跟随鼠标、按钮涟漪、页面转场和弹窗动画会增强，占用更多性能。</span>
+              </div>
+              <button class="switch ${settings.superEffects === true ? 'on' : ''}" data-super-effects aria-label="超级动效"></button>
             </div>
             <div class="divider"></div>
             <div class="field">
@@ -612,6 +620,72 @@ export async function render(container, ctx) {
     } catch (error) {
       event.currentTarget.classList.toggle('on', !next);
       toast({ title: '保存失败', message: error.message, type: 'error' });
+    }
+  });
+  container.querySelector('[data-super-effects]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const next = !button.classList.contains('on');
+    if (!next) {
+      button.classList.remove('on');
+      document.body.dataset.superEffects = 'false';
+      try {
+        await ctx.saveSettings({ superEffects: false });
+        toast({ title: '超级动效已关闭' });
+      } catch (error) {
+        button.classList.add('on');
+        document.body.dataset.superEffects = 'true';
+        toast({ title: '保存失败', message: error.message, type: 'error' });
+      }
+      return;
+    }
+
+    const modal = openModal({
+      title: '正在开启超级动效',
+      subtitle: '测试版 · 将占用更多性能',
+      size: 'modal-sm',
+      body: `<div class="super-progress">
+        <div class="super-progress-orb">${icon('sparkles', 26)}</div>
+        <div class="super-progress-track"><span data-super-fill></span></div>
+        <div class="super-progress-meta"><strong data-super-percent>0%</strong><span data-super-stage>准备界面…</span></div>
+        <p class="field-hint" data-super-note>开启后将自动关闭低内存模式和轻量界面。</p>
+      </div>`,
+      footer: `<button class="btn btn-secondary btn-sm" data-modal-close>取消</button>`,
+    });
+    const fill = modal.root.querySelector('[data-super-fill]');
+    const percent = modal.root.querySelector('[data-super-percent]');
+    const stage = modal.root.querySelector('[data-super-stage]');
+    const note = modal.root.querySelector('[data-super-note]');
+    const stages = ['准备界面…', '调整渲染管线…', '加载光影与粒子…', '启用鼠标跟随…', '完成'];
+    let value = 0;
+    let closed = false;
+    modal.root.querySelector('[data-modal-close]')?.addEventListener('click', () => { closed = true; });
+    await new Promise((resolve) => {
+      const timer = setInterval(() => {
+        if (closed) { clearInterval(timer); resolve(); return; }
+        value = Math.min(100, value + 4);
+        if (fill) fill.style.width = value + '%';
+        if (percent) percent.textContent = value + '%';
+        if (stage) stage.textContent = stages[Math.min(stages.length - 1, Math.floor(value / 25))];
+        if (value >= 100) {
+          clearInterval(timer);
+          if (note) note.textContent = '已打开超级动效，正在应用全部效果…';
+          setTimeout(() => { if (!closed) modal.close?.(); resolve(); }, 450);
+        }
+      }, 55);
+    });
+    if (closed) return;
+    try {
+      await ctx.saveSettings({ superEffects: true, lowMemoryMode: false, lowMemoryModeUserSet: true, liteUi: false });
+      document.body.dataset.superEffects = 'true';
+      document.body.dataset.liteUi = 'false';
+      button.classList.add('on');
+      container.querySelector('[data-low-memory]')?.classList.remove('on');
+      container.querySelector('[data-lite-ui]')?.classList.remove('on');
+      toast({ title: '已打开超级动效', message: '动画、光影和交互效果已启用', duration: 6000 });
+    } catch (error) {
+      button.classList.remove('on');
+      document.body.dataset.superEffects = 'false';
+      toast({ title: '开启失败', message: error.message, type: 'error' });
     }
   });
   container.querySelector('[data-check-update]').addEventListener('click', async (event) => {

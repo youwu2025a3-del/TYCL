@@ -54,7 +54,7 @@ function resourceCard(item) {
   return `<article class="resource-card" data-project="${escapeHtml(item.id || item.slug)}">
     <div class="resource-top">
       <div class="resource-icon">
-        ${item.iconUrl ? `<img src="${escapeHtml(item.iconUrl)}" alt="" loading="lazy">` : ''}
+        ${item.iconUrl ? `<img src="${escapeHtml(item.iconUrl)}" alt="" loading="lazy" decoding="async">` : ''}
         <div class="resource-icon-fallback" style="${item.iconUrl ? 'display:none' : ''}">${initial}</div>
       </div>
       <div class="resource-title-wrap">
@@ -431,5 +431,5 @@ export async function render(container, ctx) {
   container.querySelector('[data-curseforge]')?.addEventListener('click', () => openCurseForge(ctx, state, { gameVersion: view.gameVersion, loader: view.loader }));
 
   updateTypeUI();
-  await load();
+  load();
 }

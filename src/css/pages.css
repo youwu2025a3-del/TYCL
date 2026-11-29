@@ -5229,3 +5229,6 @@ body[data-theme="dark"] .message-type.notice { background: #3b2d17; color: #e4b8
 body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3 !important; }
 .lab-scan-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .lab-scan-controls select { min-width: 200px; max-width: 280px; }
+.news-card, .resource-card { content-visibility: auto; contain-intrinsic-size: 260px; }
+.news-card-media img, .resource-icon img { content-visibility: auto; }
+@media (prefers-reduced-motion: reduce) { .news-card, .resource-card { content-visibility: visible; } }

@@ -226,15 +226,23 @@ export function applyThemeDom(theme, accent) {
   const actual = theme === 'system'
     ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     : theme;
-  document.body.dataset.theme = actual;
-  document.body.dataset.themeMode = theme;
-  document.body.dataset.accent = accent || 'mint';
-  document.body.classList.add('theme-switching');
-  clearTimeout(themeTransitionTimer);
-  themeTransitionTimer = setTimeout(() => document.body.classList.remove('theme-switching'), 320);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', actual === 'dark' ? '#0b1015' : actual === 'christmas' ? '#143127' : '#f4f6f8');
-  document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual } }));
+  const previous = document.body.dataset.theme;
+  const update = () => {
+    document.body.dataset.theme = actual;
+    document.body.dataset.themeMode = theme;
+    document.body.dataset.accent = accent || 'mint';
+    document.body.classList.add('theme-switching');
+    clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = setTimeout(() => document.body.classList.remove('theme-switching'), 320);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', actual === 'dark' ? '#0b1015' : actual === 'christmas' ? '#143127' : '#f4f6f8');
+    document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual } }));
+  };
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const canTransition = previous && previous !== actual && !reduced
+    && document.body.dataset.liteUi !== 'true' && document.startViewTransition;
+  if (canTransition) document.startViewTransition(update);
+  else update();
 }
 
 export function ensureThemeColorMeta() {
