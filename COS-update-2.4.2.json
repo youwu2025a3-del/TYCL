@@ -1,10 +1,10 @@
 {
-    "sha256":  "67592272dd6a33e99beb1f0d6b9ee5348bc78b69fadcc68336e079924610db8b",
+    "sha256":  "0b3dc7a3eeb5cb93c6c9edd1d6de89c0f44da3b0b8aa679af2216f29110cb881",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T05:54:02.2688588Z",
+    "publishedAt":  "2026-11-29T06:00:20.6671234Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "新增超级动效首次推荐弹窗；超新星/星光/矩阵三个超级动效彩蛋；AI 助手界面重新排版，增加快捷问题卡片和状态信息；修复资源详情关闭与实例管理动效菜单。"
+    "notes":  "矩阵彩蛋改为「赤潮」红色警报：红色扫描线、网格抖动、屏幕边缘告警和短暂震动；设置中的彩蛋名称同步更新。"
 }
