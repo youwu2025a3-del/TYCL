@@ -961,6 +961,7 @@ async function enforceDisclaimer() {
         await api.saveSettings({ disclaimerAccepted: true });
         state.settings.disclaimerAccepted = true;
         await api.setDisclaimerPending?.(false);
+        appEl.innerHTML = '';
         resolve(true);
       } catch (error) {
         agree.disabled = false;
@@ -988,7 +989,7 @@ async function showOnboarding() {
           <button class="onboarding-step" data-onboarding-step="2"><b>03</b><span>联机组件</span></button>
           <button class="onboarding-step" data-onboarding-step="3"><b>04</b><span>准备完成</span></button>
         </div>
-        <div class="onboarding-rail-foot">TYCL 2.3 · 你的世界，下一次点击</div>
+        <div class="onboarding-rail-foot">TYCL 2.4.2 · 你的世界，下一次点击</div>
       </aside>
       <main class="onboarding-main">
         <button class="onboarding-skip" data-onboarding-skip>跳过引导</button>
@@ -1006,7 +1007,7 @@ async function showOnboarding() {
 
         <section class="onboarding-slide" data-onboarding-slide="2">
           <div class="onboarding-visual network-visual">${icon('globe', 54)}<div class="onboarding-network-card" data-onboarding-bore-status>${icon('activity', 16)} 正在检查联机组件…</div></div>
-          <div class="onboarding-copy"><span class="onboarding-kicker">STEP 03 · MULTIPLAYER</span><h1>和朋友，进同一个世界。</h1><p>开房需要 bore 联机组件。没下载时只能浏览联机页，不能开房或加入房间；下载一次即可。</p><div class="onboarding-actions" data-onboarding-bore-actions></div></div>
+          <div class="onboarding-copy"><span class="onboarding-kicker">STEP 03 · MULTIPLAYER</span><h1>和朋友，进同一个世界。</h1><p>联机组件已经内置，开房和加入房间不再需要额外下载。</p><div class="onboarding-actions" data-onboarding-bore-actions></div></div>
         </section>
 
         <section class="onboarding-slide" data-onboarding-slide="3">

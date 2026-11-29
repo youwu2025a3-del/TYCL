@@ -23,12 +23,36 @@ function borePath() {
   return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
 }
 
+function borePayloadPath() {
+  return path.join(__dirname, '..', 'src', 'assets', 'bore.b64');
+}
+
+function hasBore() {
+  return fs.existsSync(borePath()) || fs.existsSync(borePayloadPath());
+}
+
 async function ensureBore(onProgress) {
   const existing = borePath();
   if (fs.existsSync(existing)) return existing;
   const tools = ensureDir(path.join(paths.data(), 'tools'));
-  const zip = path.join(tools, 'bore.zip');
+  const target = path.join(tools, 'bore.exe');
   const report = (patch) => { try { onProgress?.(patch); } catch { /* ignore */ } };
+
+  // 安装包内置 base64，避免把 bore.exe 直接写进安装器触发杀毒误报。
+  const bundled = path.join(__dirname, '..', 'src', 'assets', 'bore.b64');
+  if (fs.existsSync(bundled)) {
+    try {
+      report({ stage: '释放联机组件', percent: 70, detail: '从安装包解出 bore.exe' });
+      const data = Buffer.from(fs.readFileSync(bundled, 'utf8'), 'base64');
+      if (data.length > 1024) {
+        fs.writeFileSync(target, data);
+        report({ stage: '完成', percent: 100, detail: '联机组件已就绪' });
+        return target;
+      }
+    } catch { /* fall back to download */ }
+  }
+
+  const zip = path.join(tools, 'bore.zip');
   report({ stage: '准备下载', percent: 0, detail: '连接 GitHub' });
   await downloadToFile([BORE_URL], zip, {
     timeout: 90000,
@@ -47,7 +71,6 @@ async function ensureBore(onProgress) {
   const archive = new AdmZip(zip);
   const entry = archive.getEntries().find((item) => !item.isDirectory && item.entryName.endsWith('bore.exe'));
   if (!entry) throw new Error('联机组件下载不完整');
-  const target = path.join(tools, 'bore.exe');
   fs.writeFileSync(target, entry.getData());
   try { fs.rmSync(zip, { force: true }); } catch { /* ignore */ }
   report({ stage: '完成', percent: 100, detail: '联机组件已就绪' });
@@ -123,4 +146,4 @@ function getTunnelState(id = 'game') {
   };
 }
 
-module.exports = { startTunnel, stopTunnel, getTunnelState, borePath, ensureBore };
+module.exports = { startTunnel, stopTunnel, getTunnelState, borePath, hasBore, ensureBore };

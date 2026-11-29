@@ -506,7 +506,7 @@ function registerIpc() {
   ipcMain.handle('tunnel:start', async (_, options) => tunnel.startTunnel(options));
   ipcMain.handle('tunnel:stop', async () => tunnel.stopTunnel());
   ipcMain.handle('tunnel:state', async () => tunnel.getTunnelState());
-  ipcMain.handle('tunnel:check', async () => { const file = tunnel.borePath(); return { installed: fs.existsSync(file), path: file }; });
+  ipcMain.handle('tunnel:check', async () => ({ installed: tunnel.hasBore(), path: tunnel.hasBore() ? tunnel.borePath() : '' }));
   ipcMain.handle('tunnel:prepare', async () => {
     const file = await tunnel.ensureBore((patch) => broadcast('tunnel:progress', patch));
     return { installed: fs.existsSync(file), path: file };

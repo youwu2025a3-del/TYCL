@@ -4991,7 +4991,7 @@ body[data-theme="dark"] .hero-meta-link:hover {
 .onboarding-card p { margin:0; color:var(--muted); font-size:9px; line-height:1.6; }
 @media (max-width:700px) { .onboarding-grid { grid-template-columns:1fr; } }
 .notice [data-bore-download] { margin-left:auto; flex:0 0 auto; }
-.onboarding { position:fixed; inset:0; z-index:9998; background:var(--bg); display:flex; color:var(--text); animation:onboardIn .3s ease both; }
+.onboarding { position:fixed; inset:0; z-index:10000; background:var(--bg); display:flex; color:var(--text); animation:onboardIn .3s ease both; }
 @keyframes onboardIn { from { opacity:0; } to { opacity:1; } }
 .onboarding.closing { opacity:0; transition:opacity .25s ease; }
 .onboarding-shell { display:flex; width:100%; height:100%; }
