@@ -1,10 +1,10 @@
 {
-    "sha256":  "1d683ea05ceae0b8f44dab26fef6886d8bdf5c6a4bb10fa4fa5241e3d9648b33",
+    "sha256":  "628a9c691741f19a3474fa226488cc96b89464274a14aee24b5ef6f27fba84be",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T05:27:40.4529439Z",
+    "publishedAt":  "2026-11-29T05:36:16.4411510Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "超级动效：路由图标动画（新闻翻页、指南针旋转）、自定义下拉栏、重做更多菜单、光标修复、超级启动界面；新闻/资源中心非阻塞加载与主题切换优化。"
+    "notes":  "启动界面重制：去除透明窗口黑角与文字重影，增加极光网格、旋转环、扫描线、粒子与主题色页脚；超级动效新增路由图标动画、全量自定义下拉栏、更多菜单重做。"
 }

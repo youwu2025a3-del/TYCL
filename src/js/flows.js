@@ -1,5 +1,5 @@
 import { icon } from './icons.js';
-import { openModal, toast, confirmDialog, setAvatar } from './components.js';
+import { openModal, openMenu, toast, confirmDialog, setAvatar } from './components.js';
 import { escapeHtml, plainText, formatNumber, formatDate, formatPlayTime, relativeTime } from './utils.js';
 
 const LOADER_META = {
@@ -1567,11 +1567,21 @@ export async function openInstanceManager(ctx, instance) {
     className: 'instance-manager-modal',
     body: `<div class="loading-block"><span class="spinner"></span> 读取实例文件…</div>`,
     footer: `<button class="btn btn-secondary btn-sm" data-manager-folder>${icon('folder', 13)} 打开实例目录</button>
+      <button class="btn btn-secondary btn-sm" data-manager-more>${icon('more-horizontal', 13)} 更多</button>
       <button class="btn btn-primary btn-sm" data-modal-close>关闭</button>`,
   });
   let data = null;
   let tab = 'overview';
   let updating = false;
+  modal.root.querySelector('[data-manager-more]')?.addEventListener('click', (event) => {
+    openMenu(event.currentTarget, [
+      { label: '查看启动日志', icon: 'terminal', onClick: () => openLogsModal(ctx, instance) },
+      { label: '启动诊断', icon: 'activity', onClick: () => openDiagnosticsModal(ctx, instance) },
+      { label: '复制实例路径', icon: 'copy', onClick: () => navigator.clipboard?.writeText(instance.gameDir || '').then(() => toast({ title: '实例路径已复制' })).catch(() => {}) },
+      { label: '打开实例目录', icon: 'folder', onClick: () => ctx.api.openInstanceFolder(instance.id) },
+      { label: '打开游戏库', icon: 'layers', onClick: () => { modal.close?.(); ctx.navigate('versions'); } },
+    ]);
+  });
 
   const formatSize = (bytes) => {
     const n = Number(bytes) || 0;
@@ -2249,6 +2259,7 @@ export async function openProjectModal(ctx, id) {
       <button class="btn btn-secondary btn-sm" data-modal-close>关闭</button>
       <button class="btn btn-primary btn-sm" data-install-resource ${canInstall ? '' : 'disabled'}>${icon('download', 13)} ${isPack ? '安装整合包' : '安装 Mod'}</button>
     `;
+    modal.footer.querySelector('[data-modal-close]')?.addEventListener('click', () => modal.close());
     const versionSelect = modal.body.querySelector('[data-version-select]');
     if (versionSelect) {
       versionSelect.addEventListener('change', () => {
