@@ -12,6 +12,8 @@ body {
   overflow: hidden;
   background: transparent;
   font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
 
 .splash-shell {

@@ -5,8 +5,8 @@
     #070d10;
 }
 .super-splash .splash-shell {
-  border: 1px solid rgba(140, 255, 214, .18);
-  border-radius: 18px;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 80px rgba(25, 169, 127, .1) inset;
 }
@@ -30,14 +30,14 @@
 @keyframes superBrand { to { filter: drop-shadow(0 0 56px rgba(43, 183, 140, .85)); transform: translateY(-2px); } }
 .super-splash .splash-title {
   letter-spacing: .24em;
-  background: linear-gradient(90deg, #eafff7, #8de0be, #9fc5ff, #eafff7);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: superTitle 4s linear infinite;
+  color: #f2fffa;
+  font-weight: 700;
+  text-shadow: none;
+  animation: text-in .7s .35s ease both;
 }
-@keyframes superTitle { to { background-position: 220% 0; } }
+.super-splash .splash-title span { color: #8de0be; text-shadow: none; }
+.super-splash .splash-footer { color: rgba(220, 245, 235, .86); }
+.super-splash .splash-footer span:last-child { color: #8de0be; font-weight: 700; }
 .super-splash .loading-line { height: 2px; box-shadow: 0 0 18px rgba(43, 183, 140, .75); }
 .super-splash .splash-sub { letter-spacing: .08em; }
 .super-splash .splash-super-tag {

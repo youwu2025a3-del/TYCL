@@ -1,0 +1,41 @@
+.super-splash .splash-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(141, 224, 190, .16);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotateX(64deg);
+  animation: superRing 6s linear infinite;
+}
+.super-splash .ring-a { width: 430px; height: 430px; }
+.super-splash .ring-b {
+  width: 520px;
+  height: 520px;
+  border-color: rgba(159, 197, 255, .1);
+  animation-direction: reverse;
+  animation-duration: 9s;
+}
+@keyframes superRing {
+  from { transform: translate(-50%, -50%) rotateX(64deg) rotateZ(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(64deg) rotateZ(360deg); }
+}
+.super-splash .splash-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(141, 224, 190, .8), transparent),
+    radial-gradient(1px 1px at 28% 72%, rgba(159, 197, 255, .7), transparent),
+    radial-gradient(1.2px 1.2px at 72% 18%, rgba(255, 255, 255, .6), transparent),
+    radial-gradient(1px 1px at 84% 64%, rgba(141, 224, 190, .6), transparent),
+    radial-gradient(1.4px 1.4px at 58% 86%, rgba(159, 197, 255, .5), transparent);
+  animation: superStars 4s ease-in-out infinite alternate;
+}
+@keyframes superStars { from { opacity: .35; transform: scale(.98); } to { opacity: 1; transform: scale(1.02); } }
+.super-splash .splash-footer {
+  color: rgba(190, 230, 214, .82);
+  font-size: 9px;
+  font-weight: 600;
+  text-shadow: none;
+}

@@ -1,10 +1,10 @@
 {
-    "sha256":  "642a69893e24ecc52c6fa5710f97efe16af43960820d48cc7e13cd006e0c57bc",
+    "sha256":  "1d683ea05ceae0b8f44dab26fef6886d8bdf5c6a4bb10fa4fa5241e3d9648b33",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T04:52:44.6554961Z",
+    "publishedAt":  "2026-11-29T05:27:40.4529439Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "超级动效测试版：鼠标跟随光环、点击涟漪、导航图标动画、更多菜单重做、卡片悬浮与强化转场；自动关闭低内存/轻量界面。新闻/资源中心非阻塞加载，主题切换改 View Transitions。"
+    "notes":  "超级动效：路由图标动画（新闻翻页、指南针旋转）、自定义下拉栏、重做更多菜单、光标修复、超级启动界面；新闻/资源中心非阻塞加载与主题切换优化。"
 }

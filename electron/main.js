@@ -192,27 +192,28 @@ function createWindow(options = {}) {
 
 function createSplashWindow() {
   if (process.argv.includes('--no-splash')) return;
+  const superSplash = store.getSettings().superEffects === true;
   splashStartedAt = Date.now();
   splashWindow = new BrowserWindow({
     width: 620,
     height: 400,
     frame: false,
-    transparent: true,
+    transparent: false,
     resizable: false,
     maximizable: false,
     minimizable: false,
     skipTaskbar: true,
     alwaysOnTop: true,
-    hasShadow: false,
+    hasShadow: true,
     show: false,
-    backgroundColor: '#00000000',
+    backgroundColor: superSplash ? '#070d10' : '#eef4f1',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
     },
   });
-  splashWindow.loadFile(path.join(__dirname, '..', 'src', 'splash.html'), store.getSettings().superEffects === true ? { query: { super: '1' } } : undefined);
+  splashWindow.loadFile(path.join(__dirname, '..', 'src', 'splash.html'), superSplash ? { query: { super: '1' } } : undefined);
   splashWindow.once('ready-to-show', () => {
     if (splashWindow && !splashWindow.isDestroyed()) splashWindow.show();
   });
