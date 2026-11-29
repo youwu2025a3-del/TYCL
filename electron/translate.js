@@ -140,4 +140,59 @@ async function translateTexts(texts, target = 'zh-CN') {
   return { translations: results, provider, partial: failures > 0 };
 }
 
-module.exports = { translateTexts };
+async function translateQuery(query) {
+  const source = String(query || '').trim();
+  if (!source) return { text: '', translated: false, provider: '' };
+  if (!/[\u4e00-\u9fff]/.test(source)) return { text: source, translated: false, provider: '' };
+  const key = 'query-en\0' + source;
+  if (cache.has(key)) return cache.get(key);
+
+  const glossary = [
+    ['我的世界', 'Minecraft'], ['整合包', 'modpack'], ['模组', 'mod'], ['光影', 'shader'], ['材质包', 'resource pack'],
+    ['钠', 'Sodium'], ['铷', 'Rubidium'], ['机械动力', 'Create'], ['农夫乐事', "Farmer's Delight"],
+    ['优化', 'optimization'], ['性能', 'performance'], ['家具', 'furniture'], ['科技', 'tech'], ['魔法', 'magic'],
+    ['冒险', 'adventure'], ['地牢', 'dungeon'], ['建筑', 'building'], ['实用', 'utility'], ['前置', 'library'],
+    ['小地图', 'minimap'], ['地图', 'map'], ['食物', 'food'], ['农业', 'farming'], ['存储', 'storage'],
+    ['能源', 'energy'], ['管道', 'pipe'], ['铁路', 'rail'], ['飞机', 'aircraft'], ['汽车', 'car'],
+    ['武器', 'weapon'], ['装备', 'equipment'], ['附魔', 'enchantment'], ['村庄', 'village'], ['任务', 'quest'],
+    ['联机', 'multiplayer'], ['服务器', 'server'], ['客户端', 'client'], ['界面', 'UI'], ['辅助', 'QoL'],
+    ['背包', 'inventory'], ['合成', 'recipe'], ['自动化', 'automation'], ['工业', 'industrial'], ['太空', 'space'],
+    ['恐怖', 'horror'], ['音乐', 'music'], ['皮肤', 'skin'], ['披风', 'cape'], ['汉化', 'localization'],
+  ];
+  let replaced = source;
+  for (const [zh, en] of glossary) replaced = replaced.split(zh).join(' ' + en + ' ');
+  replaced = replaced.replace(/\s+/g, ' ').trim();
+  const specific = /Sodium|Rubidium|Create|Farmer's Delight/i.test(replaced);
+  if (specific) replaced = replaced.replace(/\b(optimization|performance)\b/gi, '').replace(/\s+/g, ' ').trim();
+  if (!/[\u4e00-\u9fff]/.test(replaced)) {
+    const result = { text: replaced, translated: true, provider: '本地术语库' };
+    if (cache.size < CACHE_LIMIT) cache.set(key, result);
+    return result;
+  }
+
+  try {
+    let translated;
+    try {
+      const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=zh-CN&tl=en&q=${encodeURIComponent(source)}`;
+      const data = await fetchJson(url, { timeout: 15000, preferElectron: true });
+      if (!Array.isArray(data)) throw new Error('Google 搜索翻译失败');
+      translated = data.map((part) => (Array.isArray(part) ? part[0] || '' : String(part || ''))).join('');
+    } catch {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(source)}&langpair=zh-CN|en`;
+      const data = await fetchJson(url, { timeout: 15000, preferElectron: true });
+      translated = data?.responseData?.translatedText;
+      if (data?.responseStatus !== 200 || !translated || /MYMEMORY WARNING/i.test(translated)) throw new Error('MyMemory 搜索翻译失败');
+    }
+    let finalText = decodeEntities(String(translated || '')).trim() || replaced;
+    if (specific) finalText = finalText.replace(/\b(optimization|performance)\b/gi, '').replace(/\s+/g, ' ').trim();
+    const result = { text: finalText, translated: true, provider: '翻译服务' };
+    if (cache.size < CACHE_LIMIT) cache.set(key, result);
+    return result;
+  } catch {
+    const result = { text: replaced, translated: false, provider: '本地术语库' };
+    if (cache.size < CACHE_LIMIT) cache.set(key, result);
+    return result;
+  }
+}
+
+module.exports = { translateTexts, translateQuery };

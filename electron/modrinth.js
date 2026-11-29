@@ -8,6 +8,7 @@ const { ensureDir, safeResolveWithin, paths } = require('./paths');
 const { getInstance, createInstance, updateInstance } = require('./instances');
 const { ensureGameForModpack, makeInstanceName } = require('./installer');
 const { store } = require('./store');
+const { translateQuery } = require('./translate');
 
 const API = 'https://api.modrinth.com/v2';
 const cache = new Map();
@@ -66,13 +67,15 @@ function normalizeProject(project) {
 }
 
 async function search({ query = '', type = 'modpack', gameVersion = '', loader = '', category = '', offset = 0, limit = 20, sort = 'relevance' } = {}) {
+  const translated = await translateQuery(query);
+  const searchQuery = translated.text || '';
   const facets = [[`project_type:${type === 'mod' ? 'mod' : 'modpack'}`]];
   if (gameVersion) facets.push([`versions:${gameVersion}`]);
   if (loader) facets.push([`categories:${loader}`]);
   if (category) facets.push([`categories:${category}`]);
   const indexMap = { relevance: 'relevance', downloads: 'downloads', newest: 'newest', updated: 'updated', follows: 'follows' };
   const params = new URLSearchParams({
-    query: query || '',
+    query: searchQuery,
     facets: JSON.stringify(facets),
     index: indexMap[sort] || 'relevance',
     offset: String(Math.max(0, offset)),
@@ -84,6 +87,8 @@ async function search({ query = '', type = 'modpack', gameVersion = '', loader =
     total: data.total_hits || 0,
     offset: data.offset || 0,
     limit: data.limit || limit,
+    query: searchQuery,
+    translatedQuery: translated.translated && searchQuery !== String(query || '').trim() ? searchQuery : '',
   };
 }
 

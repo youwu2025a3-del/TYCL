@@ -5,6 +5,7 @@ const path = require('path');
 const { store } = require('./store');
 const { getInstance } = require('./instances');
 const { fetchJson, downloadToFile } = require('./net');
+const { translateQuery } = require('./translate');
 
 const API = 'https://api.curseforge.com/v1';
 const GAME_ID = 432;
@@ -38,10 +39,12 @@ function normalize(mod) {
 }
 
 async function search({ query = '', type = 'mod', gameVersion = '', loader = '', offset = 0, limit = 20 } = {}) {
+  const translated = await translateQuery(query);
+  const searchFilter = translated.text || '';
   const params = new URLSearchParams({
     gameId: String(GAME_ID),
     classId: String(CLASS_IDS[type] || CLASS_IDS.mod),
-    searchFilter: query,
+    searchFilter,
     sortField: '2',
     sortOrder: 'desc',
     index: String(Math.max(0, offset)),
@@ -53,6 +56,8 @@ async function search({ query = '', type = 'mod', gameVersion = '', loader = '',
   return {
     hits: (data.data || []).map(normalize),
     total: data.pagination?.totalCount || 0,
+    query: searchFilter,
+    translatedQuery: translated.translated && searchFilter !== String(query || '').trim() ? searchFilter : '',
   };
 }
 

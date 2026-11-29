@@ -87,7 +87,7 @@ function openCurseForge(ctx, state, filters = {}) {
     size: 'modal-lg',
     body: `
       <div class="cf-toolbar">
-        <input class="input" data-cf-query placeholder="搜索 CurseForge Mod…" spellcheck="false">
+        <input class="input" data-cf-query placeholder="搜索 CurseForge Mod…支持中文" spellcheck="false">
         <button class="btn btn-primary" data-cf-search>${icon('search', 13)} 搜索</button>
       </div>
       <div class="field" style="margin-top:10px">
@@ -236,7 +236,7 @@ export async function render(container, ctx) {
         <div class="toolbar-spacer"></div>
         <div class="search-box" style="max-width:350px">
           ${icon('search', 15)}
-          <input class="input" data-search placeholder="搜索${view.type === 'modpack' ? '整合包' : 'Mod'}…" autocomplete="off" spellcheck="false">
+          <input class="input" data-search placeholder="搜索整合包 / Mod…支持中文" autocomplete="off" spellcheck="false">
           <button class="search-clear hidden" data-clear>${icon('close', 13)}</button>
         </div>
       </div>
@@ -329,7 +329,7 @@ export async function render(container, ctx) {
           })}</div>`;
       bindCards();
       countEl.textContent = view.total
-        ? `${view.type === 'modpack' ? '整合包' : 'Mod'} · 找到 ${formatNumber(view.total)} 个结果`
+        ? `${view.type === 'modpack' ? '整合包' : 'Mod'} · 找到 ${formatNumber(view.total)} 个结果${result.translatedQuery ? ` · 中文检索：${result.translatedQuery}` : ''}`
         : `没有找到${view.type === 'modpack' ? '整合包' : ' Mod'}`;
       const hasMore = view.hits.length < view.total;
       pagination.innerHTML = hasMore

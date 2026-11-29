@@ -603,7 +603,17 @@ export function openAvailableUpdatePrompt(ctx, result) {
 export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
-            {
+                {
+      version: '2.4.3',
+      date: '2026.11.29',
+      title: 'Mod 中文搜索',
+      items: [
+        '资源中心支持中文关键词搜索 Mod 和整合包。',
+        '内置常用中文游戏术语表，先本地转换，再调用翻译服务。',
+        '搜索结果显示翻译后的实际检索词。',
+        'CurseForge 搜索同样支持中文。',
+      ],
+    },{
       version: '2.4.2',
       date: '2026.11.29',
       title: '启动闪退 · 日志 · 一键修复',
