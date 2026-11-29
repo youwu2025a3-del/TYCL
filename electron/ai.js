@@ -337,6 +337,11 @@ async function fixCrash(instanceId) {
   const logs = path.join(instance.gameDir, 'logs', 'latest.log');
   let text = '';
   try { text = fs.readFileSync(logs, 'utf8'); } catch { /* ignore */ }
+  try {
+    const crashDir = path.join(instance.gameDir, 'crash-reports');
+    const files = fs.readdirSync(crashDir).filter((name) => name.endsWith('.txt')).sort();
+    if (files.length) text += '\n' + fs.readFileSync(path.join(crashDir, files[files.length - 1]), 'utf8');
+  } catch { /* ignore */ }
   const fixed = [];
   const manual = [];
   const settings = store.getSettings();

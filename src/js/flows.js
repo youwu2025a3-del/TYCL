@@ -1935,6 +1935,7 @@ export async function openDiagnosticsModal(ctx, instance, options = {}) {
     body: `<div class="loading-block"><span class="spinner"></span> 正在检查 Java、实例文件与最近日志…</div>`,
     footer: `<button class="btn btn-secondary btn-sm" data-diag-copy>${icon('copy', 13)} 复制报告</button>
       <button class="btn btn-secondary btn-sm" data-diag-folder>${icon('folder', 13)} 打开实例目录</button>
+      ${instance ? `<button class="btn btn-primary btn-sm" data-diag-fix>${icon('sparkles', 13)} 一键修复</button>` : ''}
       <button class="btn btn-primary btn-sm" data-modal-close>关闭</button>`,
   });
 
@@ -2015,6 +2016,25 @@ export async function openDiagnosticsModal(ctx, instance, options = {}) {
   });
   modal.root.querySelector('[data-diag-folder]').addEventListener('click', () => {
     ctx.api.openPath(instance?.gameDir || ctx.state.settings.gameDir);
+  });
+  modal.root.querySelector('[data-diag-fix]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner" style="width:12px;height:12px"></span> 修复中';
+    try {
+      const result = await ctx.api.fixCrash(instance.id);
+      const lines = [
+        ...(result.fixed || []).map((item) => `已处理：${item}`),
+        ...(result.manual || []).map((item) => `需要手动：${item}`),
+      ];
+      toast({ title: result.fixed?.length ? '修复完成' : '没有可自动修复项', message: lines[0] || '', duration: 7000 });
+      await load();
+    } catch (error) {
+      toast({ title: '修复失败', message: error.message, type: 'error', duration: 7000 });
+    } finally {
+      button.disabled = false;
+      button.textContent = '一键修复';
+    }
   });
   await load();
 }
