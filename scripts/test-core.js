@@ -26,6 +26,7 @@ Module._load = function load(request, parent, isMain) {
 const { mergeLoaderProfile, sanitizeLibraries } = require('../electron/installer');
 const instanceTools = require('../electron/instance-tools');
 const { compareVersions } = require('../electron/updater');
+const { requiredJavaMajor } = require('../electron/java');
 const lab = require('../electron/lab');
 
 function testMerge() {
@@ -55,6 +56,14 @@ function testVersions() {
   assert.strictEqual(compareVersions('2.3.10', '2.3.9'), 1);
   assert.strictEqual(compareVersions('v2.3.10', '2.3.10'), 0);
   assert.strictEqual(compareVersions('2.2.9', '2.3.0'), -1);
+}
+
+function testJavaMajor() {
+  assert.strictEqual(requiredJavaMajor('1.20.1'), 17);
+  assert.strictEqual(requiredJavaMajor('1.20.4'), 17);
+  assert.strictEqual(requiredJavaMajor('1.20.5'), 21);
+  assert.strictEqual(requiredJavaMajor('1.16.5'), 8);
+  assert.strictEqual(requiredJavaMajor('1.17.1'), 16);
 }
 
 function testModpackArchive() {
@@ -101,6 +110,7 @@ function testServerPack() {
 try {
   testMerge();
   testVersions();
+  testJavaMajor();
   testModpackArchive();
   testServerPack();
   console.log('Core tests passed');
