@@ -247,7 +247,7 @@ export function showSuperVeil() {
     veil.classList.add('leaving');
     setTimeout(() => veil.remove(), 380);
   };
-  close.cover = new Promise((resolve) => setTimeout(resolve, 230));
+  close.cover = new Promise((resolve) => setTimeout(resolve, 90));
   return close;
 }
 

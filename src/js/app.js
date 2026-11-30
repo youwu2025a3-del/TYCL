@@ -201,16 +201,12 @@ async function renderRoute(route, { force = false } = {}) {
   currentAbort = controller;
   const token = ++renderToken;
   const pageContext = { ...ctx, signal: controller.signal };
-  const routeVeil = fromRoute && fromRoute !== route && document.body.dataset.superEffects === 'true'
-    ? showSuperVeil()
-    : null;
   let routeShimmer = null;
   if (fromRoute && fromRoute !== route && document.body.dataset.superEffects === 'true') {
     routeShimmer = document.createElement('div');
     routeShimmer.className = 'route-shimmer';
     document.body.appendChild(routeShimmer);
   }
-  if (routeVeil) await routeVeil.cover;
   try {
     const paint = async () => {
       const page = await getPage(route);
@@ -236,7 +232,6 @@ async function renderRoute(route, { force = false } = {}) {
         setTimeout(() => routeShimmer.remove(), 260);
       }, 90);
     }
-    if (routeVeil) setTimeout(routeVeil, 160);
   }
 }
 

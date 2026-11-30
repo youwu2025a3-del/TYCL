@@ -1,10 +1,10 @@
 {
-    "sha256":  "8c49c7770b5bc07f9ff59eeb7a7987a5e49fd49569902b715f810080228272fc",
+    "sha256":  "357b90e91f544e96ec01edd3562b27a1dbf5fd63f0c2687642a22353f486d9d8",
     "version":  "2.4.3",
-    "publishedAt":  "2026-11-30T13:19:01.4261606Z",
+    "publishedAt":  "2026-11-30T13:40:32.2478992Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip"
                      ],
-    "notes":  "修复联机导航项缺少 .nav-icon 导致图标完全不动的问题；联机图标改用 Web Animations 一整圈减速旋转；全界面点击爆点；切换动效不透明遮罩和页面切换遮盖；低内存/轻量合并。"
+    "notes":  "联机导航模板修复并改用 Web Animations 完整减速旋转；主题切换从点击位置圆形扩散；滑杆惯性回弹；标签选中放大并推开相邻项；scroll reveal、磁吸开始按钮、骨架 shimmer、AI 打字机与非对称圆角 UI。"
 }
