@@ -905,3 +905,10 @@ body[data-lite-ui="true"] .hero,
 body[data-lite-ui="true"] .modal { box-shadow: none !important; }
 body[data-lite-ui="true"] .chrome,
 body[data-lite-ui="true"] .sidebar { backdrop-filter: none !important; }
+html.theme-circular-reveal::view-transition-old(root), html.theme-circular-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-circular-reveal::view-transition-new(root) { animation: themeCircleReveal .66s cubic-bezier(.16, 1, .3, 1) both; }
+html.theme-circular-reveal::view-transition-old(root) { animation: none; }
+@keyframes themeCircleReveal {
+  from { clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%)); }
+  to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)); }
+}

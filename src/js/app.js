@@ -18,7 +18,7 @@ import {
 } from './flows.js';
 import { openMessageCenter, refreshMessages } from './messages.js';
 import { setupEasterEggs } from './easter.js';
-import { setupSuperEffects, showSuperVeil } from './super-effects.js';
+import { setupSuperEffects, showSuperVeil, refreshScrollReveal } from './super-effects.js';
 
 const appEl = document.getElementById('app');
 const taskRoot = document.getElementById('task-root');
@@ -204,6 +204,12 @@ async function renderRoute(route, { force = false } = {}) {
   const routeVeil = fromRoute && fromRoute !== route && document.body.dataset.superEffects === 'true'
     ? showSuperVeil()
     : null;
+  let routeShimmer = null;
+  if (fromRoute && fromRoute !== route && document.body.dataset.superEffects === 'true') {
+    routeShimmer = document.createElement('div');
+    routeShimmer.className = 'route-shimmer';
+    document.body.appendChild(routeShimmer);
+  }
   if (routeVeil) await routeVeil.cover;
   try {
     const paint = async () => {
@@ -215,6 +221,7 @@ async function renderRoute(route, { force = false } = {}) {
       }
       currentCleanup = cleanup;
       hydrateIcons(appEl);
+      refreshScrollReveal();
     };
     await paint();
   } catch (error) {
@@ -223,6 +230,12 @@ async function renderRoute(route, { force = false } = {}) {
     appEl.innerHTML = `<div class="page"><div class="page-error">${icon('alert-triangle', 32)}<strong>页面加载失败</strong><span>${escapeHtml(error.message || '未知错误')}</span><button class="btn btn-secondary btn-sm" data-retry-page style="margin-top:10px">重新加载</button></div></div>`;
     appEl.querySelector('[data-retry-page]')?.addEventListener('click', () => renderRoute(route, { force: true }));
   } finally {
+    if (routeShimmer) {
+      setTimeout(() => {
+        routeShimmer.classList.add('done');
+        setTimeout(() => routeShimmer.remove(), 260);
+      }, 90);
+    }
     if (routeVeil) setTimeout(routeVeil, 160);
   }
 }

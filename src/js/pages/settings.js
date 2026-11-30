@@ -464,10 +464,10 @@ export async function render(container, ctx) {
   });
 
   container.querySelectorAll('[data-theme-choice]').forEach((button) => {
-    button.addEventListener('click', async () => {
+    button.addEventListener('click', async (event) => {
       const theme = button.dataset.themeChoice;
       container.querySelectorAll('[data-theme-choice]').forEach((item) => item.classList.toggle('active', item === button));
-      await ctx.setTheme(theme);
+      await ctx.setTheme(theme, { x: event.clientX, y: event.clientY });
     });
   });
 

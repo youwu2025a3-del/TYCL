@@ -77,7 +77,42 @@ export async function render(container, ctx) {
   const scroll = container.querySelector('[data-ai-scroll]');
   const sendButton = container.querySelector('[data-ai-send]');
 
+  let typeTimer = null;
+
+  function cancelTypewriter() {
+    if (typeTimer) clearInterval(typeTimer);
+    typeTimer = null;
+    thread.querySelectorAll('.ai-bubble.typing').forEach((bubble) => bubble.classList.remove('typing'));
+  }
+
+  function startTypewriter(content) {
+    const bubbles = thread.querySelectorAll('.ai-msg.assistant .ai-bubble');
+    const bubble = bubbles[bubbles.length - 1];
+    if (!bubble || !content || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    cancelTypewriter();
+    bubble.textContent = '';
+    bubble.classList.add('typing');
+    const text = String(content);
+    const step = Math.max(1, Math.ceil(text.length / 110));
+    let index = 0;
+    let ticks = 0;
+    typeTimer = setInterval(() => {
+      index = Math.min(text.length, index + step);
+      bubble.textContent = text.slice(0, index);
+      ticks += 1;
+      if (ticks % 7 === 0) scroll.scrollTop = scroll.scrollHeight;
+      if (index >= text.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        bubble.classList.remove('typing');
+        bubble.innerHTML = formatText(text);
+        scroll.scrollTop = scroll.scrollHeight;
+      }
+    }, 16);
+  }
+
   function renderMessages() {
+    cancelTypewriter();
     thread.innerHTML = messages.map((message, index) => {
       if (message.role === 'user') {
         return `<div class="ai-msg user"><div class="ai-bubble">${formatText(message.content)}</div></div>`;
@@ -169,6 +204,7 @@ export async function render(container, ctx) {
       busy = false;
       sendButton.disabled = false;
       renderMessages();
+      startTypewriter(pending.content);
       input.focus();
     }
   }

@@ -1,10 +1,10 @@
 {
-    "sha256":  "6a149f87d39670e1d8b6e3c2bb70ee01995417150a36d534b11c122a7f3c1ed2",
+    "sha256":  "8c49c7770b5bc07f9ff59eeb7a7987a5e49fd49569902b715f810080228272fc",
     "version":  "2.4.3",
-    "publishedAt":  "2026-11-30T13:14:01.9002553Z",
+    "publishedAt":  "2026-11-30T13:19:01.4261606Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip"
                      ],
-    "notes":  "超级动效 V2.0 流畅度重构：切换时使用不透明过渡遮罩，页面切换增加遮盖，下拉框延迟增强，移除全元素 cursor 选择器；全界面点击爆点；联机地球减速旋转；游戏库图层从左堆叠；低内存与轻量合并为性能模式。"
+    "notes":  "修复联机导航项缺少 .nav-icon 导致图标完全不动的问题；联机图标改用 Web Animations 一整圈减速旋转；全界面点击爆点；切换动效不透明遮罩和页面切换遮盖；低内存/轻量合并。"
 }

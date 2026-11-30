@@ -221,8 +221,9 @@ export function setAvatar(element, dataUrl) {
 }
 
 let themeTransitionTimer = null;
+let themeRevealTimer = null;
 
-export function applyThemeDom(theme, accent) {
+export function applyThemeDom(theme, accent, origin = null) {
   const actual = theme === 'system'
     ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     : theme;
@@ -239,6 +240,27 @@ export function applyThemeDom(theme, accent) {
     document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual } }));
   };
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const superEffects = document.body.dataset.superEffects === 'true';
+  if (superEffects && previous && previous !== actual && !reduced && document.startViewTransition) {
+    const x = Number(origin?.x) || Math.round(window.innerWidth / 2);
+    const y = Number(origin?.y) || Math.round(window.innerHeight / 2);
+    const radius = Math.max(
+      Math.hypot(x, y),
+      Math.hypot(window.innerWidth - x, y),
+      Math.hypot(x, window.innerHeight - y),
+      Math.hypot(window.innerWidth - x, window.innerHeight - y),
+    );
+    document.documentElement.style.setProperty('--theme-x', `${x}px`);
+    document.documentElement.style.setProperty('--theme-y', `${y}px`);
+    document.documentElement.style.setProperty('--theme-r', `${Math.ceil(radius)}px`);
+    document.documentElement.classList.add('theme-circular-reveal');
+    document.startViewTransition(update);
+    clearTimeout(themeRevealTimer);
+    themeRevealTimer = setTimeout(() => {
+      document.documentElement.classList.remove('theme-circular-reveal');
+    }, 780);
+    return;
+  }
   const canTransition = previous && previous !== actual && !reduced && document.startViewTransition;
   if (canTransition) document.startViewTransition(update);
   else update();
