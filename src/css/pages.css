@@ -5283,3 +5283,8 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .ai-bubble.typing::after { content: '▍'; display: inline-block; margin-left: 2px; color: var(--accent); animation: aiCaret .7s steps(2) infinite; }
 @keyframes aiCaret { 50% { opacity: 0; } }
 .ai-msg-tools { border-top: 1px solid var(--line); padding-top: 5px; }
+.queue-engine { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px 4px 12px 12px; background: linear-gradient(120deg, var(--accent-soft), transparent 70%), var(--surface-subtle); }
+.queue-engine-mark { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 9px 3px 9px 3px; background: var(--accent); color: var(--surface); font-size: 9px; font-weight: 800; letter-spacing: .04em; box-shadow: 0 0 18px var(--accent-soft); }
+.queue-engine div { display: flex; flex-direction: column; gap: 2px; }
+.queue-engine strong { color: var(--text-strong); font-size: 9.5px; }
+.queue-engine small { color: var(--faint); font-size: 8px; }

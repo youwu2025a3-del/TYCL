@@ -604,10 +604,12 @@ export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
     {
-      version: '2.4.3',
+      version: '2.4.4',
       date: '2026.11.30',
-      title: '超级动效 V2.0 · 内置联机 · 首次引导',
+      title: 'TY 下载加速 · 超级动效 V2.0 · 内置联机',
       items: [
+        '新增 TY 下载加速引擎：大文件自动 6 连接分片下载，支持断点续传和失败回退。',
+        '下载队列底部显示 TY 下载加速引擎状态。',
         '修复中文用户名或中文游戏目录导致 lwjgl.dll 访问冲突（0xc0000005）的问题。',
         'LWJGL 原生库改为解压到纯英文临时目录，1.20.1 已实测启动。',
         '修复 1.20.1 等旧版本被过高 Java 版本拉起后闪退的问题。',

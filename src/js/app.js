@@ -623,6 +623,10 @@ function updateQueueBadge() {
   badge.textContent = count > 9 ? '9+' : String(count);
 }
 
+function queueEngineMarkup() {
+  return `<div class="queue-engine"><span class="queue-engine-mark">TY</span><div><strong>使用 TY 下载加速引擎</strong><small>多连接分片 · 断点续传 · 自动回退</small></div></div>`;
+}
+
 function queueMarkup() {
   const cards = Array.from(taskCards.values());
   if (!cards.length) {
@@ -680,7 +684,7 @@ function refreshQueue() {
   updateQueueBadge();
   if (!queueModal) return;
   const body = queueModal.body;
-  body.innerHTML = `<div class="queue-list">${queueMarkup()}</div>`;
+  body.innerHTML = `<div class="queue-list">${queueMarkup()}</div>${queueEngineMarkup()}`;
   bindQueueControls(body);
 }
 
@@ -693,7 +697,7 @@ function openDownloadQueue() {
     title: '下载队列',
     subtitle: '安装、Mod、整合包与启动任务',
     size: 'modal-md',
-    body: `<div class="queue-list">${queueMarkup()}</div>`,
+    body: `<div class="queue-list">${queueMarkup()}</div>${queueEngineMarkup()}`,
     footer: `<button class="btn btn-secondary btn-sm" data-modal-close>关闭</button>`,
     onClose: () => {
       queueModal = null;

@@ -108,6 +108,107 @@ async function isValidFile(file, expectedSha1) {
   }
 }
 
+const ACCELERATE_MIN_SIZE = 6 * 1024 * 1024;
+const ACCELERATE_PARTS = 6;
+
+function cleanParts(parts) {
+  for (const file of parts) {
+    try { fs.rmSync(file, { force: true }); } catch { /* ignore */ }
+  }
+}
+
+async function probeRange(url, options, fetcher) {
+  const response = await fetcher(url, {
+    headers: { 'User-Agent': USER_AGENT, Range: 'bytes=0-0' },
+    signal: options.signal
+      ? AbortSignal.any([options.signal, AbortSignal.timeout(20000)])
+      : AbortSignal.timeout(20000),
+  });
+  if (response.status !== 206) {
+    try { await response.body?.cancel(); } catch { /* ignore */ }
+    return null;
+  }
+  const range = /bytes\s+0-0\/(\d+)/i.exec(response.headers.get('content-range') || '');
+  try { await response.body?.cancel(); } catch { /* ignore */ }
+  const total = Number(range?.[1]) || 0;
+  if (!total || total < ACCELERATE_MIN_SIZE) return null;
+  return { total };
+}
+
+async function downloadAccelerated(url, destination, options, fetcher) {
+  const probe = await probeRange(url, options, fetcher);
+  if (!probe) return null;
+  const total = probe.total;
+  const finalPart = `${destination}.part`;
+  const parts = Array.from({ length: ACCELERATE_PARTS }, (_, index) => `${destination}.typart${index}`);
+  cleanParts([finalPart, ...parts]);
+  ensureDir(path.dirname(destination));
+  let downloaded = 0;
+  let lastEmit = 0;
+  const report = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastEmit < 120) return;
+    lastEmit = now;
+    options.onProgress?.({ downloaded, total });
+  };
+  try {
+    await Promise.all(parts.map(async (part, index) => {
+      const start = Math.floor((total * index) / ACCELERATE_PARTS);
+      const end = Math.floor((total * (index + 1)) / ACCELERATE_PARTS) - 1;
+      let lastError;
+      for (let attempt = 0; attempt <= (options.retries || 1); attempt += 1) {
+        if (options.signal?.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });
+        try {
+          const response = await fetcher(url, {
+            headers: { 'User-Agent': USER_AGENT, Range: `bytes=${start}-${end}` },
+            signal: options.signal
+              ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeout || 180000)])
+              : AbortSignal.timeout(options.timeout || 180000),
+          });
+          if (response.status !== 206 || !response.body) throw new Error(`分片 HTTP ${response.status}`);
+          const body = Readable.fromWeb(response.body);
+          body.on('data', (chunk) => {
+            downloaded += chunk.length;
+            report();
+          });
+          await pipeline(body, fs.createWriteStream(part, { flags: 'w' }));
+          report(true);
+          return;
+        } catch (error) {
+          lastError = error;
+          if (error?.cancelled || options.signal?.aborted) throw error;
+          try { fs.rmSync(part, { force: true }); } catch { /* ignore */ }
+        }
+      }
+      throw lastError || new Error('分片下载失败');
+    }));
+    const output = fs.createWriteStream(finalPart, { flags: 'w' });
+    for (const part of parts) {
+      await new Promise((resolve, reject) => {
+        const input = fs.createReadStream(part);
+        input.on('error', reject);
+        input.on('end', resolve);
+        input.pipe(output, { end: false });
+      });
+    }
+    await new Promise((resolve, reject) => {
+      output.on('error', reject);
+      output.end(resolve);
+    });
+    if (options.sha1 && !(await isValidFile(finalPart, options.sha1))) {
+      throw new Error('文件校验失败');
+    }
+    fs.renameSync(finalPart, destination);
+    return { skipped: false, path: destination, size: total, accelerated: true, parts: ACCELERATE_PARTS };
+  } catch (error) {
+    cleanParts([finalPart, ...parts]);
+    if (options.signal?.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });
+    throw error;
+  } finally {
+    cleanParts(parts);
+  }
+}
+
 async function downloadToFile(urls, destination, options = {}) {
   const urlList = (Array.isArray(urls) ? urls : [urls]).filter(Boolean);
   if (!urlList.length) throw new Error('没有可用的下载地址');
@@ -119,6 +220,16 @@ async function downloadToFile(urls, destination, options = {}) {
   }
 
   const part = `${destination}.part`;
+  const accelerateFetcher = preferElectronFetch ? preferredFetch : smartFetch;
+  if (options.accelerate !== false) {
+    try {
+      const accelerated = await downloadAccelerated(urlList[0], destination, { ...options, signal, onProgress }, accelerateFetcher);
+      if (accelerated) return accelerated;
+    } catch (error) {
+      if (signal?.aborted || error.cancelled) throw Object.assign(new Error('已取消'), { cancelled: true });
+      // Range 不可用、CDN 拒绝分片或网络抖动时回退单连接下载。
+    }
+  }
   let lastError;
   for (const url of urlList) {
     for (let attempt = 0; attempt <= retries; attempt += 1) {

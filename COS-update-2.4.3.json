@@ -1,10 +1,10 @@
 {
-    "sha256":  "357b90e91f544e96ec01edd3562b27a1dbf5fd63f0c2687642a22353f486d9d8",
+    "sha256":  "11f7b89b61125d5116749561cf532b0f2d3826843655caa825c41084172b9c66",
     "version":  "2.4.3",
-    "publishedAt":  "2026-11-30T13:40:32.2478992Z",
+    "publishedAt":  "2026-11-30T13:49:31.5727140Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip"
                      ],
-    "notes":  "联机导航模板修复并改用 Web Animations 完整减速旋转；主题切换从点击位置圆形扩散；滑杆惯性回弹；标签选中放大并推开相邻项；scroll reveal、磁吸开始按钮、骨架 shimmer、AI 打字机与非对称圆角 UI。"
+    "notes":  "联机图标改为 Web Animations 2D 整圈减速；去掉页面切换的遮罩等待；主题按点击位置圆形扩散；滑杆惯性；标签放大并推开相邻项；scroll reveal、磁吸开始按钮、shimmer、AI 打字机和圆角 UI。"
 }
