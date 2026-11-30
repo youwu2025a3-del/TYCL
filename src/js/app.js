@@ -1139,7 +1139,7 @@ function showSuperEffectsOffer() {
       <div class="super-offer-copy">
         <span class="badge badge-accent">测试版</span>
         <h3>让启动器动起来</h3>
-        <p>鼠标光环、点击涟漪、导航图标动画、强化页面转场和超级启动界面。开启后会占用更多性能，并自动关闭低内存模式和轻量界面。</p>
+        <p>鼠标光环、点击涟漪、导航图标动画、强化页面转场和超级启动界面。开启后会占用更多性能，并自动关闭低内存 / 轻量模式。</p>
         <div class="super-offer-points">
           <span>${icon('activity', 12)} 鼠标跟随</span>
           <span>${icon('zap', 12)} 全界面动效</span>
@@ -1189,6 +1189,7 @@ function showSuperEffectsOffer() {
       const result = await api.saveSettings({
         superEffects: true,
         superEffectsPrompted: true,
+        performanceMode: false,
         lowMemoryMode: false,
         lowMemoryModeUserSet: true,
         liteUi: false,

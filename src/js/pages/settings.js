@@ -254,24 +254,16 @@ export async function render(container, ctx) {
             <div class="divider"></div>
             <div class="setting-row">
               <div class="setting-copy">
-                <strong>低内存模式</strong>
-                <span>关闭硬件加速和后台功能，重启后生效。会降低动画和 3D 皮肤流畅度。</span>
+                <strong>低内存 / 轻量模式</strong>
+                <span>合并为一个开关：关闭硬件加速、装饰图、阴影和大部分动画，降低内存与渲染占用，重启后生效。</span>
               </div>
-              <button class="switch ${settings.lowMemoryMode === true ? 'on' : ''}" data-low-memory aria-label="低内存模式"></button>
+              <button class="switch ${settings.performanceMode === true ? 'on' : ''}" data-performance-mode aria-label="低内存和轻量模式"></button>
             </div>
             <div class="divider"></div>
             <div class="setting-row">
               <div class="setting-copy">
-                <strong>轻量界面</strong>
-                <span>关闭装饰图、渐变、阴影和大部分动画，降低渲染内存。</span>
-              </div>
-              <button class="switch ${settings.liteUi !== false ? 'on' : ''}" data-lite-ui aria-label="轻量界面"></button>
-            </div>
-            <div class="divider"></div>
-            <div class="setting-row">
-              <div class="setting-copy">
-                <strong>超级动效 <span class="badge badge-accent" style="font-size:8px">测试版</span></strong>
-                <span>开启时会自动关闭低内存和轻量界面。全界面光影、跟随鼠标、按钮涟漪、页面转场和弹窗动画会增强，占用更多性能。</span>
+                <strong>超级动效 V2.0 <span class="badge badge-accent" style="font-size:8px">测试版</span></strong>
+                <span>开启时会自动关闭低内存和轻量模式。鼠标跟随、点击涟漪、导航图标、页面转场和弹窗动画会增强，占用更多性能。</span>
               </div>
               <button class="switch ${settings.superEffects === true ? 'on' : ''}" data-super-effects aria-label="超级动效"></button>
             </div>
@@ -602,26 +594,21 @@ export async function render(container, ctx) {
     }
   });
   container.querySelector('[data-minimize-test]')?.addEventListener('click', () => ctx.api.minimize?.());
-  container.querySelector('[data-low-memory]')?.addEventListener('click', async (event) => {
-    const next = !event.currentTarget.classList.contains('on');
-    event.currentTarget.classList.toggle('on', next);
+  container.querySelector('[data-performance-mode]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const next = !button.classList.contains('on');
+    button.classList.toggle('on', next);
     try {
-      await ctx.saveSettings({ lowMemoryMode: next, lowMemoryModeUserSet: true });
-      toast({ title: next ? '低内存模式已开启' : '低内存模式已关闭', message: '重启 TYCL 后生效' });
-    } catch (error) {
-      event.currentTarget.classList.toggle('on', !next);
-      toast({ title: '保存失败', message: error.message, type: 'error' });
-    }
-  });
-  container.querySelector('[data-lite-ui]')?.addEventListener('click', async (event) => {
-    const next = !event.currentTarget.classList.contains('on');
-    event.currentTarget.classList.toggle('on', next);
-    try {
-      await ctx.saveSettings({ liteUi: next });
+      await ctx.saveSettings({
+        performanceMode: next,
+        lowMemoryMode: next,
+        lowMemoryModeUserSet: true,
+        liteUi: next,
+      });
       document.body.dataset.liteUi = next ? 'true' : 'false';
-      toast({ title: next ? '轻量界面已开启' : '轻量界面已关闭' });
+      toast({ title: next ? '低内存 / 轻量模式已开启' : '低内存 / 轻量模式已关闭', message: '重启 TYCL 后完全生效' });
     } catch (error) {
-      event.currentTarget.classList.toggle('on', !next);
+      button.classList.toggle('on', !next);
       toast({ title: '保存失败', message: error.message, type: 'error' });
     }
   });
@@ -650,7 +637,7 @@ export async function render(container, ctx) {
         <div class="super-progress-orb">${icon('sparkles', 26)}</div>
         <div class="super-progress-track"><span data-super-fill></span></div>
         <div class="super-progress-meta"><strong data-super-percent>0%</strong><span data-super-stage>准备界面…</span></div>
-        <p class="field-hint" data-super-note>开启后将自动关闭低内存模式和轻量界面。</p>
+        <p class="field-hint" data-super-note>开启后将自动关闭低内存 / 轻量模式。</p>
       </div>`,
       footer: `<button class="btn btn-secondary btn-sm" data-modal-close>取消</button>`,
     });
@@ -678,12 +665,11 @@ export async function render(container, ctx) {
     });
     if (closed) return;
     try {
-      await ctx.saveSettings({ superEffects: true, lowMemoryMode: false, lowMemoryModeUserSet: true, liteUi: false });
+      await ctx.saveSettings({ superEffects: true, performanceMode: false, lowMemoryMode: false, lowMemoryModeUserSet: true, liteUi: false });
       document.body.dataset.superEffects = 'true';
       document.body.dataset.liteUi = 'false';
       button.classList.add('on');
-      container.querySelector('[data-low-memory]')?.classList.remove('on');
-      container.querySelector('[data-lite-ui]')?.classList.remove('on');
+      container.querySelector('[data-performance-mode]')?.classList.remove('on');
       toast({ title: '已打开超级动效', message: '动画、光影和交互效果已启用', duration: 6000 });
     } catch (error) {
       button.classList.remove('on');

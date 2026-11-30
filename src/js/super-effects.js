@@ -3,9 +3,11 @@ import { enhanceSelects, restoreSelects, setupCustomSelects } from './custom-sel
 let installed = false;
 let cursor = null;
 let ambient = null;
-let frame = 0;
-let pointerX = 0;
-let pointerY = 0;
+let cursorRaf = 0;
+let targetX = 0;
+let targetY = 0;
+let cursorX = 0;
+let cursorY = 0;
 
 function enabled() {
   return document.body.dataset.superEffects === 'true';
@@ -31,30 +33,36 @@ function ensureElements() {
 function removeElements() {
   document.documentElement.style.cursor = '';
   document.body.style.cursor = '';
+  if (cursorRaf) cancelAnimationFrame(cursorRaf);
+  cursorRaf = 0;
   cursor?.remove();
   ambient?.remove();
   cursor = null;
   ambient = null;
 }
 
-function paintCursor() {
-  frame = 0;
+function animateCursor() {
+  cursorRaf = 0;
   if (!cursor) return;
-  cursor.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+  cursorX += (targetX - cursorX) * 0.22;
+  cursorY += (targetY - cursorY) * 0.22;
+  cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+  if (Math.abs(targetX - cursorX) > 0.1 || Math.abs(targetY - cursorY) > 0.1) {
+    cursorRaf = requestAnimationFrame(animateCursor);
+  }
 }
 
 function onMove(event) {
   if (!enabled()) return;
-  pointerX = event.clientX;
-  pointerY = event.clientY;
+  targetX = event.clientX;
+  targetY = event.clientY;
   cursor?.classList.add('visible');
-  if (!frame) frame = requestAnimationFrame(paintCursor);
+  if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
 }
 
 function onLeave() {
   cursor?.classList.remove('visible');
 }
-
 function onClick(event) {
   if (!enabled()) return;
   const nav = event.target.closest('.nav-item[data-route]');
@@ -62,7 +70,7 @@ function onClick(event) {
     nav.classList.remove('nav-activated');
     void nav.offsetWidth;
     nav.classList.add('nav-activated');
-    setTimeout(() => nav.classList.remove('nav-activated'), 900);
+    setTimeout(() => nav.classList.remove('nav-activated'), 1350);
   }
   const target = event.target.closest('.btn, .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .menu-item, .accent-swatch, .source-option');
   if (!target) return;
