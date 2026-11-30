@@ -98,12 +98,14 @@ export function showSuperVeil() {
   document.body.appendChild(veil);
   requestAnimationFrame(() => veil.classList.add('ready'));
   let closed = false;
-  return () => {
+  const close = () => {
     if (closed) return;
     closed = true;
     veil.classList.add('leaving');
-    setTimeout(() => veil.remove(), 360);
+    setTimeout(() => veil.remove(), 380);
   };
+  close.cover = new Promise((resolve) => setTimeout(resolve, 230));
+  return close;
 }
 
 export function setupSuperEffects() {

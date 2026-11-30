@@ -201,6 +201,10 @@ async function renderRoute(route, { force = false } = {}) {
   currentAbort = controller;
   const token = ++renderToken;
   const pageContext = { ...ctx, signal: controller.signal };
+  const routeVeil = fromRoute && fromRoute !== route && document.body.dataset.superEffects === 'true'
+    ? showSuperVeil()
+    : null;
+  if (routeVeil) await routeVeil.cover;
   try {
     const paint = async () => {
       const page = await getPage(route);
@@ -218,6 +222,8 @@ async function renderRoute(route, { force = false } = {}) {
     console.error(error);
     appEl.innerHTML = `<div class="page"><div class="page-error">${icon('alert-triangle', 32)}<strong>页面加载失败</strong><span>${escapeHtml(error.message || '未知错误')}</span><button class="btn btn-secondary btn-sm" data-retry-page style="margin-top:10px">重新加载</button></div></div>`;
     appEl.querySelector('[data-retry-page]')?.addEventListener('click', () => renderRoute(route, { force: true }));
+  } finally {
+    if (routeVeil) setTimeout(routeVeil, 160);
   }
 }
 
@@ -1186,6 +1192,7 @@ function showSuperEffectsOffer() {
       }, 50);
     });
     const endVeil = showSuperVeil();
+    await endVeil.cover;
     try {
       const result = await api.saveSettings({
         superEffects: true,

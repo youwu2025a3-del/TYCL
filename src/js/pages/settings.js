@@ -619,6 +619,7 @@ export async function render(container, ctx) {
     if (!next) {
       button.classList.remove('on');
       const endVeil = showSuperVeil();
+      await endVeil.cover;
       document.body.dataset.superEffects = 'false';
       try {
         await ctx.saveSettings({ superEffects: false });
@@ -669,6 +670,7 @@ export async function render(container, ctx) {
     });
     if (closed) return;
     const endVeil = showSuperVeil();
+    await endVeil.cover;
     try {
       await ctx.saveSettings({ superEffects: true, performanceMode: false, lowMemoryMode: false, lowMemoryModeUserSet: true, liteUi: false });
       document.body.dataset.superEffects = 'true';

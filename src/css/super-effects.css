@@ -123,7 +123,26 @@ body[data-super-effects="true"] .sidebar { box-shadow: 18px 0 50px rgba(0,0,0,.1
 body[data-super-effects="true"] .app-window { animation: superWindowIn .7s cubic-bezier(.2,.9,.2,1) both; }
 @keyframes superWindowIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
 /* Cursor: hide native pointer and theme the ring */
-body[data-super-effects="true"], body[data-super-effects="true"] * { cursor: none !important; }
+body[data-super-effects="true"] { cursor: none; }
+body[data-super-effects="true"] button,
+body[data-super-effects="true"] a,
+body[data-super-effects="true"] input,
+body[data-super-effects="true"] textarea,
+body[data-super-effects="true"] select,
+body[data-super-effects="true"] summary,
+body[data-super-effects="true"] label,
+body[data-super-effects="true"] [role="button"],
+body[data-super-effects="true"] .nav-item,
+body[data-super-effects="true"] .tab,
+body[data-super-effects="true"] .menu-item,
+body[data-super-effects="true"] .filter-chip,
+body[data-super-effects="true"] .resource-card,
+body[data-super-effects="true"] .news-card,
+body[data-super-effects="true"] .settings-card,
+body[data-super-effects="true"] .setting-row,
+body[data-super-effects="true"] .ai-suggest-card,
+body[data-super-effects="true"] .manager-row,
+body[data-super-effects="true"] .manager-action { cursor: none !important; }
 .super-cursor {
   width: 22px;
   height: 22px;
@@ -283,7 +302,7 @@ body[data-super-effects="true"] .instance-manager-modal .manager-row:hover { tra
 body[data-super-effects="true"] button:active, body[data-super-effects="true"] a:active, body[data-super-effects="true"] .tab:active, body[data-super-effects="true"] .filter-chip:active { transform: scale(.965) !important; transition-duration: .08s !important; }
 .super-clicked { animation: superPressed .32s cubic-bezier(.16,1,.3,1) both; }
 @keyframes superPressed { 0% { transform: scale(1); } 40% { transform: scale(.972); } 100% { transform: scale(1); } }
-.super-switch-veil { position: fixed; inset: 0; z-index: 9997; pointer-events: none; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 14%, transparent), var(--bg) 70%); opacity: 0; transition: opacity .24s ease; }
+.super-switch-veil { position: fixed; inset: 0; z-index: 9997; pointer-events: none; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 8%, var(--bg)), var(--bg) 72%); opacity: 0; transition: opacity .2s ease; }
 .super-switch-veil.ready { opacity: 1; }
-.super-switch-veil.leaving { opacity: 0; }
+.super-switch-veil.leaving { opacity: 0; transition-duration: .34s; }
 .super-ambient { will-change: transform; contain: strict; }

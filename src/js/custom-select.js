@@ -63,13 +63,27 @@ export function restoreSelects() {
 }
 
 export function setupCustomSelects() {
+  const pending = new Set();
+  let scheduled = false;
+  const flush = () => {
+    scheduled = false;
+    const roots = Array.from(pending);
+    pending.clear();
+    for (const root of roots) {
+      if (root.isConnected) enhanceSelects(root);
+    }
+  };
   const observer = new MutationObserver((mutations) => {
     if (document.body.dataset.superEffects !== 'true') return;
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
-        if (node.nodeType === 1) enhanceSelects(node);
+        if (node.nodeType === 1) pending.add(node);
       }
     }
+    if (!pending.size || scheduled) return;
+    scheduled = true;
+    if (window.requestIdleCallback) window.requestIdleCallback(flush, { timeout: 320 });
+    else setTimeout(flush, 80);
   });
   observer.observe(document.body, { childList: true, subtree: true });
   enhanceSelects(document);
