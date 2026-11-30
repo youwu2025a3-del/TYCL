@@ -278,3 +278,12 @@ body[data-super-effects="true"] .instance-manager-modal .manager-row:hover { tra
 .super-offer-progress { text-align: center; padding: 6px 0; }
 .super-offer-progress .super-offer-orb { margin: 0 auto 20px; }
  75% { transform: translate(2px, -1px); } }
+.super-click-burst { position: fixed; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 1px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9998; animation: superClickBurst .58s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes superClickBurst { from { opacity: .9; transform: scale(.35); } to { opacity: 0; transform: scale(4.2); } }
+body[data-super-effects="true"] button:active, body[data-super-effects="true"] a:active, body[data-super-effects="true"] .tab:active, body[data-super-effects="true"] .filter-chip:active { transform: scale(.965) !important; transition-duration: .08s !important; }
+.super-clicked { animation: superPressed .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes superPressed { 0% { transform: scale(1); } 40% { transform: scale(.972); } 100% { transform: scale(1); } }
+.super-switch-veil { position: fixed; inset: 0; z-index: 9997; pointer-events: none; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 14%, transparent), var(--bg) 70%); opacity: 0; transition: opacity .24s ease; }
+.super-switch-veil.ready { opacity: 1; }
+.super-switch-veil.leaving { opacity: 0; }
+.super-ambient { will-change: transform; contain: strict; }

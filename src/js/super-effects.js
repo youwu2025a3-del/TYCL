@@ -65,6 +65,12 @@ function onLeave() {
 }
 function onClick(event) {
   if (!enabled()) return;
+  const burst = document.createElement('span');
+  burst.className = 'super-click-burst';
+  burst.style.left = `${event.clientX}px`;
+  burst.style.top = `${event.clientY}px`;
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 620);
   const nav = event.target.closest('.nav-item[data-route]');
   if (nav) {
     nav.classList.remove('nav-activated');
@@ -72,7 +78,7 @@ function onClick(event) {
     nav.classList.add('nav-activated');
     setTimeout(() => nav.classList.remove('nav-activated'), 1350);
   }
-  const target = event.target.closest('.btn, .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .menu-item, .accent-swatch, .source-option');
+  const target = event.target.closest('button, a, [role="button"], .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .setting-row, .menu-item, .accent-swatch, .source-option, .manager-row, .manager-action, .ai-suggest-card, .ai-msg-tools button, .instance-card, .version-card, .mod-card');
   if (!target) return;
   const rect = target.getBoundingClientRect();
   if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
@@ -81,7 +87,23 @@ function onClick(event) {
   ripple.style.left = `${event.clientX - rect.left}px`;
   ripple.style.top = `${event.clientY - rect.top}px`;
   target.appendChild(ripple);
+  target.classList.add('super-clicked');
+  setTimeout(() => target.classList.remove('super-clicked'), 360);
   setTimeout(() => ripple.remove(), 750);
+}
+
+export function showSuperVeil() {
+  const veil = document.createElement('div');
+  veil.className = 'super-switch-veil';
+  document.body.appendChild(veil);
+  requestAnimationFrame(() => veil.classList.add('ready'));
+  let closed = false;
+  return () => {
+    if (closed) return;
+    closed = true;
+    veil.classList.add('leaving');
+    setTimeout(() => veil.remove(), 360);
+  };
 }
 
 export function setupSuperEffects() {
@@ -95,7 +117,9 @@ export function setupSuperEffects() {
     if (enabled()) {
       ensureElements();
       document.body.classList.add('super-effects-on');
-      enhanceSelects(document);
+      const enhance = () => enhanceSelects(document);
+      if (window.requestIdleCallback) window.requestIdleCallback(enhance, { timeout: 500 });
+      else setTimeout(enhance, 120);
     } else {
       document.body.classList.remove('super-effects-on');
       removeElements();

@@ -1,10 +1,10 @@
 {
-    "sha256":  "2b5694b7f5d8378a6b1ef8d6f49209059f1d461a7aa27c1b05c7fcac435667d8",
+    "sha256":  "17f7cb90855064324c1ea9937cf60eb49d4a26fbdca2a6e6c356d0ab445a5a1f",
     "version":  "2.4.3",
-    "publishedAt":  "2026-11-29T04:30:26.9824772Z",
+    "publishedAt":  "2026-11-30T13:01:59.1639201Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.3.zip"
                      ],
-    "notes":  "资源中心支持中文搜索 Mod/整合包；内置中文术语库优先，翻译服务兜底；搜索结果显示实际检索词；CurseForge 同样支持。"
+    "notes":  "超级动效 V2.0：全界面点击爆点、鼠标平滑拖尾、联机地球减速旋转、游戏库图层从左堆叠；低内存与轻量界面合并为性能模式；切换动效加入过渡遮罩并延迟增强控件；内置 bore；修复首次免责协议后引导被遮挡。"
 }

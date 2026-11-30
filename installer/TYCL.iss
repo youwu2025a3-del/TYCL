@@ -1,6 +1,6 @@
 #define AppVersion GetEnv("TYCL_VERSION")
 #ifndef AppVersion
-  #define AppVersion "2.4.2"
+  #define AppVersion "2.4.3"
 #endif
 
 [Setup]

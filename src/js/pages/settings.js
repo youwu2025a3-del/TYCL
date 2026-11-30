@@ -1,6 +1,7 @@
 import { icon } from '../icons.js';
 import { escapeHtml } from '../utils.js';
 import { setAvatar, toast, openModal } from '../components.js';
+import { showSuperVeil } from '../super-effects.js';
 
 const THEMES = [
   { value: 'light', label: '浅色', icon: 'sun' },
@@ -617,6 +618,7 @@ export async function render(container, ctx) {
     const next = !button.classList.contains('on');
     if (!next) {
       button.classList.remove('on');
+      const endVeil = showSuperVeil();
       document.body.dataset.superEffects = 'false';
       try {
         await ctx.saveSettings({ superEffects: false });
@@ -625,6 +627,8 @@ export async function render(container, ctx) {
         button.classList.add('on');
         document.body.dataset.superEffects = 'true';
         toast({ title: '保存失败', message: error.message, type: 'error' });
+      } finally {
+        setTimeout(endVeil, 180);
       }
       return;
     }
@@ -664,6 +668,7 @@ export async function render(container, ctx) {
       }, 55);
     });
     if (closed) return;
+    const endVeil = showSuperVeil();
     try {
       await ctx.saveSettings({ superEffects: true, performanceMode: false, lowMemoryMode: false, lowMemoryModeUserSet: true, liteUi: false });
       document.body.dataset.superEffects = 'true';
@@ -675,6 +680,8 @@ export async function render(container, ctx) {
       button.classList.remove('on');
       document.body.dataset.superEffects = 'false';
       toast({ title: '开启失败', message: error.message, type: 'error' });
+    } finally {
+      setTimeout(endVeil, 260);
     }
   });
   container.querySelector('[data-check-update]').addEventListener('click', async (event) => {

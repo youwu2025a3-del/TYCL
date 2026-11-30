@@ -18,7 +18,7 @@ import {
 } from './flows.js';
 import { openMessageCenter, refreshMessages } from './messages.js';
 import { setupEasterEggs } from './easter.js';
-import { setupSuperEffects } from './super-effects.js';
+import { setupSuperEffects, showSuperVeil } from './super-effects.js';
 
 const appEl = document.getElementById('app');
 const taskRoot = document.getElementById('task-root');
@@ -1185,6 +1185,7 @@ function showSuperEffectsOffer() {
         }
       }, 50);
     });
+    const endVeil = showSuperVeil();
     try {
       const result = await api.saveSettings({
         superEffects: true,
@@ -1203,6 +1204,8 @@ function showSuperEffectsOffer() {
     } catch (error) {
       button.disabled = false;
       toast({ title: '开启失败', message: error.message, type: 'error' });
+    } finally {
+      setTimeout(endVeil, 260);
     }
   });
 }

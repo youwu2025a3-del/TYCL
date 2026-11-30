@@ -1,10 +1,10 @@
 {
-    "sha256":  "226fc4a434fa14ac311e90439f9f1f618bcb089c210321bc2f90e0fb543ec3b0",
+    "sha256":  "6ad355eb341f3076078887a79c23ccc85afb1e09a6151535e4e869d44a020dda",
     "version":  "2.4.2",
-    "publishedAt":  "2026-11-29T06:42:50.6509974Z",
+    "publishedAt":  "2026-11-30T12:55:55.3261050Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.2.zip"
                      ],
-    "notes":  "联机组件 bore 已内置到 app.asar（base64 载荷，安装后首次开房自动释放），无需下载；修复首次免责协议同意后被引导层遮挡、无法进入的问题；F5/Ctrl+R 软刷新。"
+    "notes":  "超级动效 V2.0：平滑鼠标拖尾、联机地球减速旋转、游戏库图层从左堆叠、页面/弹窗缓冲动画；低内存与轻量界面合并为性能模式；bore 内置；修复首次免责协议后引导被遮挡。"
 }
