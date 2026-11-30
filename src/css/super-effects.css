@@ -172,16 +172,9 @@ body[data-super-effects="true"] .nav-item:hover .nav-icon { transform: scale(1.1
 body[data-super-effects="true"] .nav-item.nav-activated .nav-icon { animation: superNavPop .62s cubic-bezier(.2,.9,.2,1); }
 body[data-super-effects="true"] .nav-item.nav-activated[data-route="resources"] .nav-icon { animation: superCompass .8s cubic-bezier(.2,.9,.2,1); }
 body[data-super-effects="true"] .nav-item.nav-activated[data-route="settings"] .nav-icon { animation: superGear .8s cubic-bezier(.2,.9,.2,1); }
-body[data-super-effects="true"] .nav-item.nav-activated[data-route="multiplayer"] .nav-icon { animation: superGlobe 1.25s cubic-bezier(.12, .72, .18, 1) both; }
 @keyframes superNavPop { 0%,100% { transform: none; } 45% { transform: scale(1.28) translateY(-2px); } }
 @keyframes superCompass { 0%,100% { transform: none; } 55% { transform: rotate(360deg) scale(1.12); } }
 @keyframes superGear { 0%,100% { transform: none; } 55% { transform: rotate(180deg) scale(1.1); } }
-@keyframes superGlobe {
-  0% { transform: rotateY(0deg) scale(1); }
-  78% { transform: rotateY(318deg) scale(1.08); }
-  90% { transform: rotateY(352deg) scale(1.035); }
-  100% { transform: rotateY(360deg) scale(1); }
-}
 
 /* More menus */
 body[data-super-effects="true"] .menu {
@@ -306,3 +299,4 @@ body[data-super-effects="true"] button:active, body[data-super-effects="true"] a
 .super-switch-veil.ready { opacity: 1; }
 .super-switch-veil.leaving { opacity: 0; transition-duration: .34s; }
 .super-ambient { will-change: transform; contain: strict; }
+body[data-super-effects="true"] .nav-icon { transform-style: preserve-3d; backface-visibility: visible; }

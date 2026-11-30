@@ -76,6 +76,22 @@ function onClick(event) {
     nav.classList.remove('nav-activated');
     void nav.offsetWidth;
     nav.classList.add('nav-activated');
+    if (nav.dataset.route === 'multiplayer') {
+      const icon = nav.querySelector('.nav-icon');
+      if (icon) {
+        icon.getAnimations().forEach((animation) => animation.cancel());
+        icon.animate([
+          { transform: 'rotateY(0deg) scale(1)', offset: 0 },
+          { transform: 'rotateY(318deg) scale(1.08)', offset: 0.78 },
+          { transform: 'rotateY(352deg) scale(1.035)', offset: 0.9 },
+          { transform: 'rotateY(360deg) scale(1)', offset: 1 },
+        ], {
+          duration: 1250,
+          easing: 'cubic-bezier(.12,.72,.18,1)',
+          fill: 'both',
+        });
+      }
+    }
     setTimeout(() => nav.classList.remove('nav-activated'), 1350);
   }
   const target = event.target.closest('button, a, [role="button"], .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .setting-row, .menu-item, .accent-swatch, .source-option, .manager-row, .manager-action, .ai-suggest-card, .ai-msg-tools button, .instance-card, .version-card, .mod-card');
