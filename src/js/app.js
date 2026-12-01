@@ -169,11 +169,32 @@ function applyBootstrap(data) {
   applyPlayerUi();
 }
 
+function positionNavIndicators() {
+  document.querySelectorAll('.nav-list').forEach((list) => {
+    let indicator = list.querySelector(':scope > .nav-indicator');
+    if (!indicator) {
+      indicator = document.createElement('span');
+      indicator.className = 'nav-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      list.appendChild(indicator);
+    }
+    const active = list.querySelector('.nav-item.active');
+    if (!active) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const top = active.offsetTop + (active.offsetHeight - 24) / 2;
+    indicator.style.opacity = '1';
+    indicator.style.transform = `translateY(${top}px)`;
+  });
+}
+
 function setSidebarActive(route) {
   navItems.forEach((item) => {
     const active = item.dataset.route === route || (route === 'resources' && item.dataset.route === 'resources');
     item.classList.toggle('active', active);
   });
+  positionNavIndicators();
   const pageLabel = document.getElementById('chrome-page');
   if (pageLabel) pageLabel.textContent = PAGE_META[route]?.label || '首页';
   document.title = `TYCL — ${PAGE_META[route]?.title || 'Minecraft Launcher'}`;
@@ -536,6 +557,10 @@ function setupChrome() {
     item.addEventListener('click', () => navigate(item.dataset.route));
   });
   api.onWindowMaximized?.((maximized) => updateWindowIcon(Boolean(maximized)));
+  if (!window.__tyclNavIndicatorResize) {
+    window.__tyclNavIndicatorResize = true;
+    window.addEventListener('resize', positionNavIndicators);
+  }
   window.addEventListener('popstate', () => {
     const route = (location.hash || '#home').slice(1);
     renderRoute(PAGE_LOADERS[route] ? route : 'home', { force: true });
@@ -624,7 +649,7 @@ function updateQueueBadge() {
 }
 
 function queueEngineMarkup() {
-  return `<div class="queue-engine"><span class="queue-engine-mark">TY</span><div><strong>使用 TY 下载加速引擎</strong><small>多连接分片 · 断点续传 · 自动回退</small></div></div>`;
+  return '<div class="queue-engine">使用TY下载加速引擎</div>';
 }
 
 function queueMarkup() {

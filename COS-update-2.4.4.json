@@ -1,10 +1,10 @@
 {
-    "sha256":  "fc36c436ecd272da4e2d30c836183f1f55388c48f20ae331703ee68821526ab9",
+    "sha256":  "39a8b2010155f75e1b5b4d939096af8c249a7b072cd359a8ae1212a85e867fe8",
     "version":  "2.4.4",
-    "publishedAt":  "2026-11-30T13:57:46.5374306Z",
+    "publishedAt":  "2026-12-01T11:39:47.3841800Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "新增 TY 下载加速引擎：大文件自动 6 连接 Range 分片下载，聚合进度，失败自动回退单连接；下载队列底部显示使用 TY 下载加速引擎。"
+    "notes":  "新增 TY 下载加速引擎（6 连接分片、进度聚合、失败回退）；下载队列底部显示加速引擎；新闻卡片打开详情时图片和标题共享元素飞入。"
 }

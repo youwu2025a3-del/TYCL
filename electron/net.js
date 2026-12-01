@@ -109,7 +109,7 @@ async function isValidFile(file, expectedSha1) {
 }
 
 const ACCELERATE_MIN_SIZE = 6 * 1024 * 1024;
-const ACCELERATE_PARTS = 6;
+const ACCELERATE_PARTS = 8;
 
 function cleanParts(parts) {
   for (const file of parts) {
@@ -140,11 +140,17 @@ async function downloadAccelerated(url, destination, options, fetcher) {
   if (!probe) return null;
   const total = probe.total;
   const finalPart = `${destination}.part`;
-  const parts = Array.from({ length: ACCELERATE_PARTS }, (_, index) => `${destination}.typart${index}`);
+  const chunkSize = 2 * 1024 * 1024;
+  const chunks = [];
+  for (let start = 0; start < total; start += chunkSize) {
+    chunks.push({ start, end: Math.min(total, start + chunkSize) - 1 });
+  }
+  const parts = chunks.map((_, index) => `${destination}.typart${index}`);
   cleanParts([finalPart, ...parts]);
   ensureDir(path.dirname(destination));
   let downloaded = 0;
   let lastEmit = 0;
+  let cursor = 0;
   const report = (force = false) => {
     const now = Date.now();
     if (!force && now - lastEmit < 120) return;
@@ -152,36 +158,42 @@ async function downloadAccelerated(url, destination, options, fetcher) {
     options.onProgress?.({ downloaded, total });
   };
   try {
-    await Promise.all(parts.map(async (part, index) => {
-      const start = Math.floor((total * index) / ACCELERATE_PARTS);
-      const end = Math.floor((total * (index + 1)) / ACCELERATE_PARTS) - 1;
-      let lastError;
-      for (let attempt = 0; attempt <= (options.retries || 1); attempt += 1) {
-        if (options.signal?.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });
-        try {
-          const response = await fetcher(url, {
-            headers: { 'User-Agent': USER_AGENT, Range: `bytes=${start}-${end}` },
-            signal: options.signal
-              ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeout || 180000)])
-              : AbortSignal.timeout(options.timeout || 180000),
-          });
-          if (response.status !== 206 || !response.body) throw new Error(`分片 HTTP ${response.status}`);
-          const body = Readable.fromWeb(response.body);
-          body.on('data', (chunk) => {
-            downloaded += chunk.length;
-            report();
-          });
-          await pipeline(body, fs.createWriteStream(part, { flags: 'w' }));
-          report(true);
-          return;
-        } catch (error) {
-          lastError = error;
-          if (error?.cancelled || options.signal?.aborted) throw error;
-          try { fs.rmSync(part, { force: true }); } catch { /* ignore */ }
+    const worker = async () => {
+      while (cursor < chunks.length) {
+        const job = chunks[cursor];
+        const part = parts[cursor];
+        cursor += 1;
+        let lastError;
+        for (let attempt = 0; attempt <= (options.retries || 1); attempt += 1) {
+          if (options.signal?.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });
+          try {
+            const response = await fetcher(url, {
+              headers: { 'User-Agent': USER_AGENT, Range: `bytes=${job.start}-${job.end}` },
+              signal: options.signal
+                ? AbortSignal.any([options.signal, AbortSignal.timeout(options.timeout || 180000)])
+                : AbortSignal.timeout(options.timeout || 180000),
+            });
+            if (response.status !== 206 || !response.body) throw new Error(`分片 HTTP ${response.status}`);
+            const body = Readable.fromWeb(response.body);
+            body.on('data', (chunk) => {
+              downloaded += chunk.length;
+              report();
+            });
+            await pipeline(body, fs.createWriteStream(part, { flags: 'w' }));
+            report(true);
+            lastError = null;
+            break;
+          } catch (error) {
+            lastError = error;
+            if (error?.cancelled || options.signal?.aborted) throw error;
+            try { fs.rmSync(part, { force: true }); } catch { /* ignore */ }
+          }
         }
+        if (lastError) throw lastError;
       }
-      throw lastError || new Error('分片下载失败');
-    }));
+    };
+    const workerCount = Math.min(ACCELERATE_PARTS, chunks.length);
+    await Promise.all(Array.from({ length: workerCount }, worker));
     const output = fs.createWriteStream(finalPart, { flags: 'w' });
     for (const part of parts) {
       await new Promise((resolve, reject) => {
@@ -199,7 +211,7 @@ async function downloadAccelerated(url, destination, options, fetcher) {
       throw new Error('文件校验失败');
     }
     fs.renameSync(finalPart, destination);
-    return { skipped: false, path: destination, size: total, accelerated: true, parts: ACCELERATE_PARTS };
+    return { skipped: false, path: destination, size: total, accelerated: true, parts: chunks.length };
   } catch (error) {
     cleanParts([finalPart, ...parts]);
     if (options.signal?.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });

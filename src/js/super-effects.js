@@ -93,9 +93,9 @@ function runRangeInertia(state) {
   const step = Number(input.step) || 1;
   const clamp = (value) => Math.min(max, Math.max(min, value));
   const current = Number(input.value);
-  const projected = clamp(current + velocity * 85);
+  const projected = clamp(current + Math.max(-step * 4, Math.min(step * 4, velocity * 18)));
   const snap = clamp(Math.round(projected / step) * step);
-  const overshoot = clamp(snap + Math.sign(velocity) * Math.min(step * 2.4, Math.abs(velocity) * 65));
+  const overshoot = clamp(snap + Math.sign(velocity) * Math.min(step * 1.5, Math.abs(velocity) * 6));
   const started = performance.now();
   const duration = 190;
   let phase = 1;
@@ -131,7 +131,7 @@ function runRangeInertia(state) {
 function setupRangeInertia() {
   document.addEventListener('pointerdown', (event) => {
     const input = event.target.closest?.('input[type="range"]');
-    if (!input || !enabled() || input.disabled) return;
+    if (!input || input.disabled) return;
     const state = {
       input,
       lastValue: Number(input.value),
@@ -149,9 +149,20 @@ function setupRangeInertia() {
       state.lastTime = now;
       state.moved = true;
     };
+    const onInput = () => {
+      const now = performance.now();
+      const value = Number(input.value);
+      const dt = Math.max(1, now - state.lastTime);
+      state.velocity = (value - state.lastValue) / dt;
+      state.lastValue = value;
+      state.lastTime = now;
+      state.moved = true;
+    };
+    input.addEventListener('input', onInput);
     const up = () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      input.removeEventListener('input', onInput);
       if (state.moved) runRangeInertia(state);
     };
     window.addEventListener('pointermove', move, { passive: true });
@@ -190,6 +201,44 @@ function scheduleRevealScan() {
   }, 140);
 }
 
+function animateNavIcon(nav) {
+  const icon = nav.querySelector('.nav-icon');
+  if (!icon) return;
+  icon.getAnimations().forEach((animation) => animation.cancel());
+  const route = nav.dataset.route;
+  const base = { duration: 620, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none' };
+  if (route === 'multiplayer') {
+    icon.animate([
+      { transform: 'rotate(0deg) scale(1)', offset: 0 },
+      { transform: 'rotate(310deg) scale(1.14)', offset: 0.72 },
+      { transform: 'rotate(352deg) scale(1.04)', offset: 0.9 },
+      { transform: 'rotate(360deg) scale(1)', offset: 1 },
+    ], { ...base, duration: 1320, easing: 'cubic-bezier(.12,.72,.18,1)' });
+    return;
+  }
+  if (route === 'versions') {
+    const paths = Array.from(icon.querySelectorAll('svg path'));
+    paths.forEach((path, index) => {
+      path.getAnimations().forEach((animation) => animation.cancel());
+      path.animate([
+        { opacity: 0, transform: 'translateX(-9px) scale(.82)' },
+        { opacity: 1, transform: 'translateX(1px) scale(1.03)', offset: 0.72 },
+        { opacity: 1, transform: 'translateX(0) scale(1)' },
+      ], { ...base, duration: 680, delay: index * 70 });
+    });
+    icon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'scale(1)' }], base);
+    return;
+  }
+  const keyframes = route === 'news'
+    ? [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg) scale(1.08)', offset: 0.55 }, { transform: 'rotateY(360deg)' }]
+    : route === 'resources'
+      ? [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg) scale(1.12)', offset: 0.6 }, { transform: 'rotate(360deg)' }]
+      : route === 'settings'
+        ? [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg) scale(1.1)', offset: 0.6 }, { transform: 'rotate(180deg)' }]
+        : [{ transform: 'scale(1)' }, { transform: 'scale(1.22) translateY(-2px)', offset: 0.45 }, { transform: 'scale(1)' }];
+  icon.animate(keyframes, base);
+}
+
 function onClick(event) {
   if (!enabled()) return;
   const burst = document.createElement('span');
@@ -203,22 +252,7 @@ function onClick(event) {
     nav.classList.remove('nav-activated');
     void nav.offsetWidth;
     nav.classList.add('nav-activated');
-    if (nav.dataset.route === 'multiplayer') {
-      const icon = nav.querySelector('.nav-icon');
-      if (icon) {
-        icon.getAnimations().forEach((animation) => animation.cancel());
-        icon.animate([
-          { transform: 'rotate(0deg) scale(1)', offset: 0 },
-          { transform: 'rotate(310deg) scale(1.14)', offset: 0.72 },
-          { transform: 'rotate(352deg) scale(1.04)', offset: 0.9 },
-          { transform: 'rotate(360deg) scale(1)', offset: 1 },
-        ], {
-          duration: 1320,
-          easing: 'cubic-bezier(.12,.72,.18,1)',
-          fill: 'both',
-        });
-      }
-    }
+    animateNavIcon(nav);
     setTimeout(() => nav.classList.remove('nav-activated'), 1350);
   }
   const target = event.target.closest('button, a, [role="button"], .nav-item, .tab, .filter-chip, .resource-card, .news-card, .settings-card, .setting-row, .menu-item, .accent-swatch, .source-option, .manager-row, .manager-action, .ai-suggest-card, .ai-msg-tools button, .instance-card, .version-card, .mod-card');

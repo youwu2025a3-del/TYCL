@@ -315,3 +315,9 @@ body[data-super-effects="true"] [data-hero-play].magnetic-live { transition: tra
 .route-shimmer { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 10003; pointer-events: none; background: linear-gradient(90deg, transparent 0%, var(--accent) 38%, #fff 50%, var(--accent) 62%, transparent 100%); background-size: 220% 100%; animation: routeShimmer 1.1s linear infinite; opacity: .9; }
 .route-shimmer.done { opacity: 0; transition: opacity .24s ease; }
 @keyframes routeShimmer { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+body[data-super-effects="true"] .nav-item.nav-activated .nav-icon,
+body[data-super-effects="true"] .nav-item.nav-activated .nav-icon svg path { animation: none !important; }
+.super-click-burst { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-width: 2px; animation-duration: .66s; }
+@keyframes superClickBurst { from { opacity: .95; transform: scale(.3); } to { opacity: 0; transform: scale(5.2); } }
+body[data-super-effects="true"] .super-clicked { box-shadow: 0 0 0 4px var(--accent-soft), 0 0 22px var(--accent-soft) !important; }
+body[data-super-effects="true"] .nav-icon { perspective: 320px; }
