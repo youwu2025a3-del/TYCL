@@ -131,7 +131,7 @@ function runRangeInertia(state) {
 function setupRangeInertia() {
   document.addEventListener('pointerdown', (event) => {
     const input = event.target.closest?.('input[type="range"]');
-    if (!input || input.disabled) return;
+    if (!input || input.disabled || !enabled()) return;
     const state = {
       input,
       lastValue: Number(input.value),

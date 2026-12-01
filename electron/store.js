@@ -124,7 +124,7 @@ function normalizeSettings(input, previous = {}) {
     liteUi: base.performanceMode === true,
     superEffects: base.superEffects === true,
     superEffectsPrompted: base.superEffectsPrompted === true,
-    discoveredEggs: Array.isArray(base.discoveredEggs) ? [...new Set(base.discoveredEggs.filter((item) => typeof item === 'string'))].slice(0, 20) : [],
+    discoveredEggs: Array.isArray(base.discoveredEggs) ? [...new Set(base.discoveredEggs.filter((item) => typeof item === 'string' && item !== 'matrix'))].slice(0, 20) : [],
     aiLocalBaseUrl: typeof base.aiLocalBaseUrl === 'string' ? base.aiLocalBaseUrl.trim().replace(/\/$/, '') : 'http://127.0.0.1:11434/v1',
     aiLocalModel: typeof base.aiLocalModel === 'string' ? base.aiLocalModel.trim() : 'qwen2.5:3b',
     updateChannel: base.updateChannel === 'beta' ? 'beta' : 'stable',

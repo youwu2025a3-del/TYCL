@@ -47,7 +47,7 @@ export async function render(container, ctx) {
       </div>
       <div class="ai-hero">
         <div class="ai-hero-copy">
-          <span class="ai-hero-badge">${icon('sparkles', 11)} 内置知识库 · 5500 条</span>
+          <span class="ai-hero-badge">${icon('sparkles', 11)} 内置知识库 · 6500 条</span>
           <strong>不用想怎么问，直接说你想玩什么。</strong>
           <p>找整合包、配 Java、看崩溃、排查 Mod 冲突，也可以直接让它规划一个能联机的实例。</p>
         </div>

@@ -25,7 +25,6 @@ const EGGS = [
   { id: 'christmas', name: '冬日礼物', icon: '🎄', hint: '在圣诞主题里，连续点五下首页的圣诞树。', desc: '树下的礼物，是留给你的。' },
   { id: 'supernova', name: '超新星', icon: '🌟', hint: '开启超级动效后，在键盘上敲出 super。', desc: '超级动效不是装饰，是一次超新星。' },
   { id: 'starlight', name: '星光', icon: '✨', hint: '开启超级动效后，连续点五下顶部的实验室。', desc: '实验体也会抬头看星星。' },
-  { id: 'matrix', name: '赤潮', icon: '🚨', hint: '开启超级动效后，输入经典的街机秘技。', desc: '经典秘技拉响了红色警报。' },
 ];
 
 function themePreview(theme) {
@@ -38,7 +37,7 @@ function themePreview(theme) {
 export async function render(container, ctx) {
   const { state } = ctx;
   const settings = state.settings;
-  const discoveredEggs = new Set(settings.discoveredEggs || []);
+  const discoveredEggs = new Set((settings.discoveredEggs || []).filter((id) => id !== 'matrix'));
   const microsoft = state.account?.mode === 'microsoft';
   const displayName = ctx.displayName?.() || state.player.name;
   const totalMemory = state.system?.totalMemoryMb || 16384;

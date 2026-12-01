@@ -4,7 +4,7 @@ const path = require('path');
 const { paths } = require('./paths');
 const topics = require('./knowledge-topics');
 
-const SEED_VERSION = '6';
+const SEED_VERSION = '7';
 let database = null;
 let fallback = null;
 
@@ -88,8 +88,19 @@ function buildIndex() {
 const STOP_WORDS = new Set(['的','了','吗','呢','吧','啊','我','你','他','她','它','是','有','和','与','在','把','被','这','那','个','一下','怎么','如何','怎样','请问','什么','可以','需要','教程','方法','步骤','问题','怎么办','咋办','咋','能','会','要','想','请','教','告诉','帮我']);
 const tokenCache = new Map();
 
+function normalizeText(input) {
+  return String(input || '')
+    .toLowerCase()
+    .replace(/模组|模组包|mods\b/g, 'mod')
+    .replace(/多人游戏|多人|开房/g, '联机')
+    .replace(/运存|ram\b/g, '内存')
+    .replace(/掉帧|卡顿|卡死/g, '卡顿')
+    .replace(/报错|错误|异常/g, '错误')
+    .replace(/世界存档|存档文件/g, '存档');
+}
+
 function tokenize(input) {
-  const text = String(input || '').toLowerCase().replace(/[^\u4e00-\u9fa5a-z0-9]+/g, ' ');
+  const text = normalizeText(input).replace(/[^\u4e00-\u9fa5a-z0-9]+/g, ' ');
   const tokens = new Set();
   for (const word of text.match(/[a-z0-9]+/g) || []) {
     if (word.length >= 2 && !STOP_WORDS.has(word)) tokens.add(word);
@@ -115,10 +126,11 @@ function tokensForPattern(pattern) {
 }
 
 function scorePattern(queryNormalized, queryTokens, pattern) {
-  const key = String(pattern).toLowerCase().replace(/\s+/g, '');
+  const key = normalizeText(pattern).replace(/\s+/g, '');
   if (!key) return 0;
   if (queryNormalized === key) return 200;
   if (key.length >= 3 && queryNormalized.includes(key)) return 60 + key.length;
+  if (queryNormalized.length >= 2 && key.includes(queryNormalized)) return 55 + queryNormalized.length;
   const patternTokens = tokensForPattern(pattern);
   let overlap = 0;
   let weighted = 0;
@@ -127,6 +139,9 @@ function scorePattern(queryNormalized, queryTokens, pattern) {
     overlap += 1;
     weighted += token.length >= 2 ? 3 : 1;
   }
+  if (overlap >= 1 && weighted >= 3 && queryNormalized.length <= 14) {
+    return 18 + weighted * 4 + overlap;
+  }
   if (overlap < 2 || weighted < 6) return 0;
   return weighted * 4 + overlap;
 }
@@ -134,7 +149,7 @@ function scorePattern(queryNormalized, queryTokens, pattern) {
 function answer(text) {
   const raw = String(text || '').trim();
   if (!raw) return null;
-  const normalized = raw.toLowerCase().replace(/\s+/g, '');
+  const normalized = normalizeText(raw).replace(/\s+/g, '');
   const queryTokens = tokenize(raw);
   buildIndex();
   const exact = exactIndex.get(normalized);
