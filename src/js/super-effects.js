@@ -172,7 +172,7 @@ function setupRangeInertia() {
 
 let revealObserver = null;
 let revealScanTimer = 0;
-const revealSelector = '.page-header, .hero, .section, .settings-card, .resource-card, .news-card, .instance-card, .version-card, .version-row, .queue-item, .ai-hero, .ai-suggest-card, .empty-state';
+const revealSelector = '.hero, .section, .instance-card, .version-card, .version-row, .queue-item, .ai-hero, .ai-suggest-card, .empty-state';
 
 export function refreshScrollReveal() {
   if (!enabled() || !('IntersectionObserver' in window)) return;

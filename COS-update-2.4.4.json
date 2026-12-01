@@ -1,10 +1,10 @@
 {
-    "sha256":  "ffd03b944d26d6540146e2066972235c4da1fe72c65ef468a0b3f5875161ee3b",
+    "sha256":  "dd9b2bbd28c55136f1e8c09859e92ff1c832fbf012954836385804cee702d47e",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T12:04:02.1084735Z",
+    "publishedAt":  "2026-12-01T12:08:55.5594100Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "补全 2.4.2/2.4.3 更新公告；游戏库新增愚人节版本筛选（8 个版本）；放慢列表 reveal 动画；删除赤潮彩蛋残留；问答库 6500 条；按钮点击改为柔光涟漪；下载引擎 8 连接 2MB 分片；滑杆惯性在超级动效下生效。"
+    "notes":  "联机页新增复制邀请、最近房间、实时延迟和联机诊断；邀请文本可直接粘贴加入；房间健康每 6 秒刷新；补全 2.4.2/2.4.3 公告；游戏库愚人节版本；6500 条问答库。"
 }

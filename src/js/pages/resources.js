@@ -214,7 +214,7 @@ export async function render(container, ctx) {
   const versions = Array.from(new Set([...installedVersions, '1.21.4', '1.21.1', '1.20.1', '1.20.4', '1.19.2', '1.18.2', '1.16.5']));
 
   container.innerHTML = `
-    <div class="page">
+    <div class="page resources-page">
       <div class="page-header">
         <div>
           <div class="page-eyebrow">DISCOVER</div>

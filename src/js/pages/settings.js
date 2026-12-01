@@ -46,7 +46,7 @@ export async function render(container, ctx) {
   let javaList = [];
 
   container.innerHTML = `
-    <div class="page">
+    <div class="page settings-page">
       <div class="page-header">
         <div>
           <div class="page-eyebrow">PREFERENCES</div>
