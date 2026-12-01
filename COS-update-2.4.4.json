@@ -1,10 +1,10 @@
 {
-    "sha256":  "ff8cecb2906c78f43b9669042b7a09f616555a3a10d81d9152db12107be247f7",
+    "sha256":  "85f72b8b4a3dc56474c04855dcfecfad4ab55761f29baa55fa4585b9a10372a3",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T12:17:46.2366726Z",
+    "publishedAt":  "2026-12-01T12:21:10.1537680Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "新闻、资源中心、设置的内容动画改为不受超级动效开关影响，卡片 1.45 秒、逐项延迟 100ms；联机页新增邀请复制、最近房间、实时延迟和诊断。"
+    "notes":  "新闻、资源中心、设置页面的内容动画不再依赖超级动效或轻量模式，强制 1.45 秒逐项进入；联机页邀请、最近房间、延迟和诊断。"
 }
