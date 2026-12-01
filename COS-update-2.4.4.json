@@ -1,10 +1,10 @@
 {
-    "sha256":  "85f72b8b4a3dc56474c04855dcfecfad4ab55761f29baa55fa4585b9a10372a3",
+    "sha256":  "934b7009b3a44c4948dac5751344d6f9454624bc4786b3590716871f19ed96e3",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T12:21:10.1537680Z",
+    "publishedAt":  "2026-12-01T12:26:58.9204354Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "新闻、资源中心、设置页面的内容动画不再依赖超级动效或轻量模式，强制 1.45 秒逐项进入；联机页邀请、最近房间、延迟和诊断。"
+    "notes":  "修复性能/轻量模式下 body[data-lite-ui] * 动画清零导致首页和页面内容不动的问题；首页 greeting/hero/side 恢复 1.0–1.25 秒动画；新闻、资源、设置强制 1.4–1.45 秒逐项动画。"
 }
