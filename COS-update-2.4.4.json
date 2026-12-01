@@ -1,10 +1,10 @@
 {
-    "sha256":  "dd9b2bbd28c55136f1e8c09859e92ff1c832fbf012954836385804cee702d47e",
+    "sha256":  "0993c5b7cc9dee9a321fe1274028807ae1be0e102687e3790c805f4882a218ed",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T12:08:55.5594100Z",
+    "publishedAt":  "2026-12-01T12:13:49.1499253Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "联机页新增复制邀请、最近房间、实时延迟和联机诊断；邀请文本可直接粘贴加入；房间健康每 6 秒刷新；补全 2.4.2/2.4.3 公告；游戏库愚人节版本；6500 条问答库。"
+    "notes":  "新闻、资源中心、设置页面内容动画放慢到 1.0–1.05 秒，并加入逐项延迟；联机页新增邀请复制、最近房间、实时延迟和诊断。"
 }
