@@ -5293,3 +5293,15 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .news-shared-title { position: fixed; z-index: 10021; pointer-events: none; color: var(--text-strong); font-weight: 800; line-height: 1.18; letter-spacing: -.02em; white-space: normal; overflow: hidden; }
 .news-shared-hidden { opacity: 0 !important; }
 .queue-engine { justify-content: center; color: var(--muted); font-size: 8.5px; letter-spacing: .01em; }
+.room-code-actions { flex-wrap: wrap; }
+.recent-rooms { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.recent-label { color: var(--faint); font-size: 8px; }
+.recent-room { border: 1px solid var(--line); border-radius: 7px; background: var(--surface-subtle); color: var(--muted); padding: 4px 7px; font-size: 8px; cursor: pointer; transition: border-color .2s ease, color .2s ease, transform .2s ease; }
+.recent-room:hover { border-color: var(--accent); color: var(--text-strong); transform: translateY(-1px); }
+.room-diag { display: flex; flex-direction: column; gap: 1px; }
+.room-diag-row { display: flex; justify-content: space-between; gap: 18px; padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: 9px; }
+.room-diag-row span { color: var(--muted); }
+.room-diag-row strong { color: var(--text-strong); font-weight: 600; text-align: right; word-break: break-all; }
+.room-diag-row strong.ok { color: var(--accent-strong); }
+.room-diag-row strong.bad { color: var(--danger, #d24b4b); }
+.room-diag-tip { margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: var(--surface-subtle); color: var(--muted); font-size: 8.5px; line-height: 1.7; }

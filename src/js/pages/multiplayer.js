@@ -54,7 +54,9 @@ export async function render(container, ctx) {
           <strong data-room-code>${room ? room.code : '----'}</strong>
           <div class="room-code-actions">
             <button class="btn btn-secondary btn-sm" data-copy-room ${room ? '' : 'disabled'}>${icon('copy', 12)} 复制房间号</button>
+            <button class="btn btn-secondary btn-sm" data-copy-invite ${room ? '' : 'disabled'}>${icon('share', 12)} 复制邀请</button>
             <button class="btn btn-secondary btn-sm" data-copy-address ${room ? '' : 'disabled'}>${icon('globe', 12)} 复制地址</button>
+            <button class="btn btn-ghost btn-sm" data-room-diagnose ${room ? '' : 'disabled'}>${icon('activity', 12)} 联机诊断</button>
           </div>
         </div>
       </section>
@@ -109,7 +111,7 @@ export async function render(container, ctx) {
           <div class="room-live ${room ? '' : 'hidden'}" data-room-live>
             <div class="room-live-main">
               <span class="status-dot ok"></span>
-              <div><strong>${room ? `${room.mode === 'server' ? '服务端' : '局域网世界'} · 端口 ${room.port}` : ''}</strong><span data-room-status>房间运行中</span><span data-room-players style="margin-left:8px;color:var(--faint)"></span></div>
+              <div><strong>${room ? `${room.mode === 'server' ? '服务端' : '局域网世界'} · 端口 ${room.port}` : ''}</strong><span data-room-status>房间运行中</span><span data-room-players style="margin-left:8px;color:var(--faint)"></span><span data-room-ping style="margin-left:8px;color:var(--accent)"></span></div>
             </div>
             <div class="room-live-actions">
               <button class="btn btn-secondary btn-sm" data-room-time ${room && room.mode === 'server' ? '' : 'disabled'}>${icon('clock', 12)} 时光机</button>
@@ -148,6 +150,7 @@ export async function render(container, ctx) {
               <input class="input" type="password" data-room-password placeholder="房主设置的密码" spellcheck="false">
             </div>
             <div class="join-room-hint">${icon('info', 14)} 支持 5 位房间号，或“游戏端口-服务端口”。</div>
+            <div class="recent-rooms" data-recent-rooms hidden></div>
           </div>
         </section>
       </div>
@@ -180,6 +183,31 @@ export async function render(container, ctx) {
   const body = container.querySelector('.multi-page');
 
   let tunnelProgress = null;
+  let recentRooms = [];
+  try { recentRooms = JSON.parse(localStorage.getItem('tycl-recent-rooms') || '[]'); } catch { recentRooms = []; }
+  if (!Array.isArray(recentRooms)) recentRooms = [];
+
+  const saveRecentRoom = (address, label) => {
+    if (!address) return;
+    recentRooms = [{ address, label: label || address, at: Date.now() }, ...recentRooms.filter((item) => item.address !== address)].slice(0, 4);
+    try { localStorage.setItem('tycl-recent-rooms', JSON.stringify(recentRooms)); } catch { /* ignore */ }
+    renderRecentRooms();
+  };
+
+  const renderRecentRooms = () => {
+    const wrap = body.querySelector('[data-recent-rooms]');
+    if (!wrap) return;
+    wrap.hidden = !recentRooms.length;
+    if (!recentRooms.length) return;
+    wrap.innerHTML = `<span class="recent-label">最近房间</span>${recentRooms.map((item) => `<button class="recent-room" data-recent-room="${escapeHtml(item.address)}" title="${escapeHtml(item.address)}">${escapeHtml(item.label)}</button>`).join('')}`;
+    wrap.querySelectorAll('[data-recent-room]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const input = body.querySelector('[data-room-input]');
+        if (input) input.value = button.dataset.recentRoom;
+        join(button.dataset.recentRoom);
+      });
+    });
+  };
 
   function updateBoreProgress() {
     const progress = body.querySelector('[data-bore-progress]');
@@ -285,7 +313,33 @@ export async function render(container, ctx) {
     if (status && room) status.textContent = room.mode === 'server' ? '服务端与公网隧道运行中' : '公网隧道运行中';
     const players = body.querySelector('[data-room-players]');
     if (players && room) players.textContent = server?.players?.length ? `· 在线 ${server.players.length} 人` : '';
+    if (room && !roomHealthTimer) startRoomHealth();
+    if (!room && roomHealthTimer) {
+      clearInterval(roomHealthTimer);
+      roomHealthTimer = null;
+    }
     renderServer();
+  };
+
+  let roomHealthTimer = null;
+  const refreshRoomHealth = async () => {
+    if (!room) return;
+    try {
+      const status = await ctx.api.pingServer(room.address);
+      const ping = body.querySelector('[data-room-ping]');
+      const players = body.querySelector('[data-room-players]');
+      const stateText = body.querySelector('[data-room-status]');
+      if (ping) ping.textContent = status.online ? `· ${status.latency ?? '?'} ms` : '· 连接中断';
+      if (players) players.textContent = status.players ? `· 在线 ${status.players.online ?? 0}/${status.players.max ?? '?'} 人` : '';
+      if (stateText && room) stateText.textContent = status.online
+        ? (room.mode === 'server' ? '服务端与公网隧道运行中' : '公网隧道运行中')
+        : '房间暂时无法连接，正在重试';
+    } catch { /* ignore transient network errors */ }
+  };
+  const startRoomHealth = () => {
+    if (roomHealthTimer) clearInterval(roomHealthTimer);
+    roomHealthTimer = setInterval(refreshRoomHealth, 6000);
+    refreshRoomHealth();
   };
 
   const renderServer = () => {
@@ -360,12 +414,20 @@ export async function render(container, ctx) {
     let address = String(input || '').trim();
     let serviceAddress = '';
     if (!address) return toast({ title: '请输入房间号或地址', type: 'info' });
-    if (/^\d{4,5}-\d{4,5}$/.test(address)) {
+    const invite = /房间号[:：]?\s*(\d{4,5})(?:-(\d{4,5}))?/i.exec(address);
+    const direct = /地址[:：]?\s*([a-zA-Z0-9.-]+:\d{2,5})/.exec(address);
+    if (invite) {
+      address = `bore.pub:${invite[1]}`;
+      if (invite[2]) serviceAddress = `bore.pub:${invite[2]}`;
+    } else if (direct) {
+      address = direct[1];
+    } else if (/^\d{4,5}-\d{4,5}$/.test(address)) {
       const [gamePort, servicePort] = address.split('-');
       address = `bore.pub:${gamePort}`;
       serviceAddress = `bore.pub:${servicePort}`;
     } else if (/^\d{4,5}$/.test(address)) address = `bore.pub:${address}`;
     else if (!address.includes(':')) address = `${address}:25565`;
+    if (!/^[a-zA-Z0-9.-]+:\d{1,5}$/.test(address)) return toast({ title: '房间号或地址格式不对', message: '示例：40416 或 bore.pub:40416', type: 'error' });
     if (!instanceId) return toast({ title: '没有可用实例', message: '请先安装一个 Minecraft 版本', type: 'error' });
     try {
       if (serviceAddress) {
@@ -398,6 +460,7 @@ export async function render(container, ctx) {
         }
       }
       const task = await ctx.api.startLaunch(instanceId, { serverAddress: address });
+      saveRecentRoom(address, address);
       ctx.showLaunchProgress?.(task.id, ctx.state.instances.find((item) => item.id === instanceId)?.name || '');
       toast({ title: '正在进入房间', message: address, type: 'info' });
     } catch (error) {
@@ -495,7 +558,7 @@ export async function render(container, ctx) {
         serviceAddress = roomInfo.address;
       }
       const code = String(tunnel.address).split(':').pop() + (serviceAddress ? '-' + String(serviceAddress).split(':').pop() : '');
-      room = { code, address: tunnel.address, serviceAddress, port: actualPort, mode: hostMode, fingerprint: server.fingerprint || '', instanceId };
+      room = { code, address: tunnel.address, serviceAddress, port: actualPort, mode: hostMode, fingerprint: server.fingerprint || '', instanceId, password: roomPassword };
       renderRoom();
       toast({ title: '房间已开启', message: `房间号 ${code}`, type: 'success', duration: 6500 });
     } catch (error) {
@@ -611,6 +674,36 @@ export async function render(container, ctx) {
     await renderSnapshots(modal);
   });
 
+  body.querySelector('[data-copy-invite]').addEventListener('click', async () => {
+    if (!room) return;
+    const password = room.password ? `\n房间密码：${room.password}` : '';
+    const text = `加入我的 TYCL 房间\n房间号：${room.code}\n地址：${room.address}${password}\n模式：${room.mode === 'server' ? '服务端' : '局域网世界'}`;
+    await navigator.clipboard.writeText(text);
+    toast({ title: '邀请已复制', message: '把这段发给朋友即可' });
+  });
+  body.querySelector('[data-room-diagnose]').addEventListener('click', async () => {
+    if (!room) return;
+    const status = await ctx.api.pingServer(room.address).catch((error) => ({ online: false, error: error.message }));
+    const modal = openModal({
+      title: '联机诊断',
+      subtitle: '房间、隧道与实例的实时状态',
+      size: 'modal-md',
+      body: `<div class="room-diag">
+        <div class="room-diag-row"><span>房间号</span><strong>${escapeHtml(room.code)}</strong></div>
+        <div class="room-diag-row"><span>游戏地址</span><strong>${escapeHtml(room.address)}</strong></div>
+        <div class="room-diag-row"><span>服务地址</span><strong>${escapeHtml(room.serviceAddress || '未启用')}</strong></div>
+        <div class="room-diag-row"><span>模式</span><strong>${room.mode === 'server' ? '自动开服' : '局域网世界'}</strong></div>
+        <div class="room-diag-row"><span>连接状态</span><strong class="${status.online ? 'ok' : 'bad'}">${status.online ? '在线' : '无法连接'}</strong></div>
+        <div class="room-diag-row"><span>延迟</span><strong>${status.online ? `${status.latency ?? '?'} ms` : '—'}</strong></div>
+        <div class="room-diag-row"><span>玩家</span><strong>${status.players ? `${status.players.online ?? 0} / ${status.players.max ?? '?'}` : '未知'}</strong></div>
+        <div class="room-diag-row"><span>Mod 指纹</span><strong>${escapeHtml(room.fingerprint || '无')}</strong></div>
+        <div class="room-diag-row"><span>密码</span><strong>${room.password ? '已设置' : '无'}</strong></div>
+        <div class="room-diag-tip">${status.online ? '房间至少有一端可访问。朋友连不上时，优先检查防火墙、Mod 版本和房间密码。' : '房主可能已经关闭房间，或公网隧道暂时中断。请让房主重新开房。'}</div>
+      </div>`,
+      footer: `<button class="btn btn-secondary btn-sm" data-modal-close>关闭</button>`,
+    });
+    modal.root.querySelector('[data-modal-close]')?.addEventListener('click', () => modal.close());
+  });
   body.querySelector('[data-copy-room]').addEventListener('click', async () => {
     if (!room) return;
     await navigator.clipboard.writeText(room.code);
@@ -642,6 +735,7 @@ export async function render(container, ctx) {
     }
   });
 
+  renderRecentRooms();
   await ctx.api.startLanDiscovery().catch(() => {});
   await Promise.all([loadServers(), refreshLan()]);
   try {
@@ -668,5 +762,6 @@ export async function render(container, ctx) {
     offServerProgress?.();
     if (lanTimer) clearInterval(lanTimer);
     if (serverTimer) clearInterval(serverTimer);
+    if (roomHealthTimer) clearInterval(roomHealthTimer);
   };
 }
