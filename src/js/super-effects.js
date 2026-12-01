@@ -172,7 +172,7 @@ function setupRangeInertia() {
 
 let revealObserver = null;
 let revealScanTimer = 0;
-const revealSelector = '.page-header, .hero, .section, .settings-card, .resource-card, .news-card, .instance-card, .version-card, .ai-hero, .ai-suggest-card, .empty-state';
+const revealSelector = '.page-header, .hero, .section, .settings-card, .resource-card, .news-card, .instance-card, .version-card, .version-row, .queue-item, .ai-hero, .ai-suggest-card, .empty-state';
 
 export function refreshScrollReveal() {
   if (!enabled() || !('IntersectionObserver' in window)) return;
@@ -188,7 +188,7 @@ export function refreshScrollReveal() {
   const nodes = Array.from(document.querySelectorAll(revealSelector)).filter((node) => !node.classList.contains('super-reveal'));
   nodes.forEach((node, index) => {
     node.classList.add('super-reveal');
-    node.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 28}ms`);
+    node.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 42}ms`);
     revealObserver.observe(node);
   });
 }

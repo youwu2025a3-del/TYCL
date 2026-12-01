@@ -3,6 +3,11 @@ import { escapeHtml, formatDate, relativeTime, formatPlayTime, debounce } from '
 import { openMenu, confirmDialog, toast, emptyState, openModal } from '../components.js';
 import { openInstallModal, openLatestInstall, launchInstance, openLogsModal } from '../flows.js';
 
+const APRIL_FOOLS = new Set([
+  '25w14craftmine', '24w14potato', '23w13a_or_b', '22w13oneblockatatime',
+  '21w13a', '20w14infinite', '3D Shareware v1.34', '15w14a',
+]);
+
 const TYPE_LABEL = {
   release: '正式版',
   snapshot: '快照',
@@ -306,6 +311,7 @@ export async function render(container, ctx) {
     if (!listEl) return;
     const all = state.versionCache?.versions || [];
     const filtered = all.filter((item) => {
+      if (libState.type === 'april') return APRIL_FOOLS.has(item.id);
       if (libState.type === 'snapshot' && item.type !== 'snapshot') return false;
       if (libState.type === 'release' && item.type !== 'release') return false;
       if (libState.query && !item.id.toLowerCase().includes(libState.query.toLowerCase())) return false;
@@ -327,7 +333,7 @@ export async function render(container, ctx) {
             <span class="version-date">${formatDate(version.releaseTime)}</span>
           </div>
           <div class="version-type">${typeBadge(version.type)}</div>
-          <div class="version-desc">${version.type === 'release' ? 'Minecraft Java Edition · 稳定版本' : '开发中的快照版本'}${
+          <div class="version-desc">${APRIL_FOOLS.has(version.id) ? '愚人节特别版 · 内容整活，可能不稳定' : version.type === 'release' ? 'Minecraft Java Edition · 稳定版本' : '开发中的快照版本'}${
             baseVersions.has(version.id) ? ' · 已在本地实例中使用' : ''
           }</div>
           <div class="version-actions">
@@ -364,6 +370,7 @@ export async function render(container, ctx) {
           <div class="segmented">
             <button data-filter-type="release" class="${libState.type === 'release' ? 'active' : ''}">正式版</button>
             <button data-filter-type="snapshot" class="${libState.type === 'snapshot' ? 'active' : ''}">快照</button>
+            <button data-filter-type="april" class="${libState.type === 'april' ? 'active' : ''}">愚人节</button>
             <button data-filter-type="all" class="${libState.type === 'all' ? 'active' : ''}">全部</button>
           </div>
         </div>
@@ -393,6 +400,7 @@ export async function render(container, ctx) {
           <div class="segmented">
             <button data-filter-type="release" class="${libState.type === 'release' ? 'active' : ''}">正式版</button>
             <button data-filter-type="snapshot" class="${libState.type === 'snapshot' ? 'active' : ''}">快照</button>
+            <button data-filter-type="april" class="${libState.type === 'april' ? 'active' : ''}">愚人节</button>
             <button data-filter-type="all" class="${libState.type === 'all' ? 'active' : ''}">全部</button>
           </div>
           <div class="toolbar-spacer"></div>

@@ -1,10 +1,10 @@
 {
-    "sha256":  "88f5b8b4bb59d43c02a33caa9b4ddc913a4097aec0caa6dc801fbd7c6002369d",
+    "sha256":  "8333a4307fc8fdc49107c27e0dfe876447029a39d0142f241a794f1274e21439",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T11:49:49.3200093Z",
+    "publishedAt":  "2026-12-01T11:56:09.8026132Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "左侧导航滑动选中指示器；导航图标统一 Web Animations 修复卡住/冲突；强化全界面点击反馈；下载队列只保留「使用TY下载加速引擎」；引擎改为 8 连接 2MB 动态分片；设置内存滑杆支持松手惯性和刻度吸附；新闻共享元素。"
+    "notes":  "删除赤潮/矩阵彩蛋残留；问答库扩充到 6500 条并加入同义词归一化、短查询匹配；重做按钮点击为轻量柔光涟漪；左侧导航滑动指示器；导航图标统一 Web Animations；下载引擎 8 连接 2MB 动态分片；滑杆惯性仅超级动效下生效。"
 }

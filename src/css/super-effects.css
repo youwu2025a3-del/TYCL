@@ -327,3 +327,5 @@ body[data-super-effects="true"] .nav-icon { perspective: 320px; }
 @keyframes superRipple { to { transform: translate(-50%, -50%) scale(6.5); opacity: 0; } }
 body[data-super-effects="true"] .super-clicked { box-shadow: none !important; animation: superPressed .26s cubic-bezier(.16,1,.3,1) both; }
 body[data-super-effects="true"] button:active, body[data-super-effects="true"] a:active, body[data-super-effects="true"] .tab:active, body[data-super-effects="true"] .filter-chip:active { transform: scale(.985) !important; transition-duration: .08s !important; }
+body[data-super-effects="true"] .super-reveal { transition-duration: .72s, .72s; }
+body[data-super-effects="true"] .version-row.super-reveal, body[data-super-effects="true"] .queue-item.super-reveal { transition-duration: .82s, .82s; }
