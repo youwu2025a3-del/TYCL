@@ -195,7 +195,7 @@ export async function render(container, ctx) {
       const entry = entries[index];
       const activate = () => {
         if (!entry) return;
-        if (typeof ctx.openNews === 'function') ctx.openNews(entry);
+        if (typeof ctx.openNews === 'function') ctx.openNews(entry, card);
         else if (entry.link) ctx.api.openExternal(entry.link);
       };
       card.addEventListener('click', activate);

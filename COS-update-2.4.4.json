@@ -1,0 +1,10 @@
+{
+    "sha256":  "fc36c436ecd272da4e2d30c836183f1f55388c48f20ae331703ee68821526ab9",
+    "version":  "2.4.4",
+    "publishedAt":  "2026-11-30T13:57:46.5374306Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
+                     ],
+    "notes":  "新增 TY 下载加速引擎：大文件自动 6 连接 Range 分片下载，聚合进度，失败自动回退单连接；下载队列底部显示使用 TY 下载加速引擎。"
+}

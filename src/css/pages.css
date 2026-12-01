@@ -5288,3 +5288,7 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .queue-engine div { display: flex; flex-direction: column; gap: 2px; }
 .queue-engine strong { color: var(--text-strong); font-size: 9.5px; }
 .queue-engine small { color: var(--faint); font-size: 8px; }
+.news-shared-cover { position: fixed; z-index: 10020; overflow: hidden; pointer-events: none; box-shadow: 0 24px 70px rgba(0,0,0,.28); background: var(--surface-sunken); }
+.news-shared-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.news-shared-title { position: fixed; z-index: 10021; pointer-events: none; color: var(--text-strong); font-weight: 800; line-height: 1.18; letter-spacing: -.02em; white-space: normal; overflow: hidden; }
+.news-shared-hidden { opacity: 0 !important; }

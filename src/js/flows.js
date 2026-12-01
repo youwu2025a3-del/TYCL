@@ -610,6 +610,7 @@ export function openUpdatesModal(ctx) {
       items: [
         '新增 TY 下载加速引擎：大文件自动 6 连接分片下载，支持断点续传和失败回退。',
         '下载队列底部显示 TY 下载加速引擎状态。',
+        '新闻卡片打开详情时，图片和标题使用共享元素飞入。',
         '修复中文用户名或中文游戏目录导致 lwjgl.dll 访问冲突（0xc0000005）的问题。',
         'LWJGL 原生库改为解压到纯英文临时目录，1.20.1 已实测启动。',
         '修复 1.20.1 等旧版本被过高 Java 版本拉起后闪退的问题。',
@@ -1465,7 +1466,64 @@ export async function launchInstance(ctx, instance, button = null) {
   }
 }
 
-export async function openNewsDetail(ctx, entry) {
+function runNewsSharedTransition(trigger, modal) {
+  if (!trigger || document.body.dataset.superEffects !== 'true') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const sourceMedia = trigger.querySelector('.news-card-media, .news-hero-media');
+  const targetMedia = modal.body.querySelector('.news-detail-cover');
+  const sourceTitle = trigger.querySelector('h2, h3');
+  const targetTitle = modal.body.querySelector('.news-detail-title');
+  if (!sourceMedia || !targetMedia) return;
+  const sourceRect = sourceMedia.getBoundingClientRect();
+  const targetRect = targetMedia.getBoundingClientRect();
+  const sourceImage = sourceMedia.querySelector('img');
+  const cover = document.createElement('div');
+  cover.className = 'news-shared-cover';
+  cover.style.left = `${sourceRect.left}px`;
+  cover.style.top = `${sourceRect.top}px`;
+  cover.style.width = `${sourceRect.width}px`;
+  cover.style.height = `${sourceRect.height}px`;
+  if (sourceImage?.src) {
+    const image = document.createElement('img');
+    image.src = sourceImage.src;
+    image.alt = '';
+    cover.appendChild(image);
+  }
+  document.body.appendChild(cover);
+  targetMedia.classList.add('news-shared-hidden');
+  const coverAnimation = cover.animate([
+    { left: `${sourceRect.left}px`, top: `${sourceRect.top}px`, width: `${sourceRect.width}px`, height: `${sourceRect.height}px`, borderRadius: '14px' },
+    { left: `${targetRect.left}px`, top: `${targetRect.top}px`, width: `${targetRect.width}px`, height: `${targetRect.height}px`, borderRadius: '16px' },
+  ], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+  let titleClone = null;
+  let titleAnimation = null;
+  if (sourceTitle && targetTitle) {
+    const sourceTitleRect = sourceTitle.getBoundingClientRect();
+    const targetTitleRect = targetTitle.getBoundingClientRect();
+    titleClone = document.createElement('div');
+    titleClone.className = 'news-shared-title';
+    titleClone.textContent = sourceTitle.textContent || '';
+    titleClone.style.left = `${sourceTitleRect.left}px`;
+    titleClone.style.top = `${sourceTitleRect.top}px`;
+    titleClone.style.width = `${sourceTitleRect.width}px`;
+    document.body.appendChild(titleClone);
+    targetTitle.classList.add('news-shared-hidden');
+    titleAnimation = titleClone.animate([
+      { left: `${sourceTitleRect.left}px`, top: `${sourceTitleRect.top}px`, width: `${sourceTitleRect.width}px`, fontSize: `${getComputedStyle(sourceTitle).fontSize}`, opacity: 0.85 },
+      { left: `${targetTitleRect.left}px`, top: `${targetTitleRect.top}px`, width: `${targetTitleRect.width}px`, fontSize: `${getComputedStyle(targetTitle).fontSize}`, opacity: 1 },
+    ], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+  }
+  const cleanup = () => {
+    cover.remove();
+    titleClone?.remove();
+    targetMedia.classList.remove('news-shared-hidden');
+    targetTitle?.classList.remove('news-shared-hidden');
+  };
+  Promise.allSettled([coverAnimation.finished, titleAnimation?.finished].filter(Boolean)).then(cleanup);
+  setTimeout(cleanup, 900);
+}
+
+export async function openNewsDetail(ctx, entry, trigger = null) {
   if (!entry) return;
   let title = entry.title || 'Minecraft 新闻';
   let body = entry.text || '这条新闻暂时没有简介，可以点击下方“阅读原文”查看完整内容。';
@@ -1502,6 +1560,8 @@ export async function openNewsDetail(ctx, entry) {
     `,
     footer: `<button class="btn btn-secondary btn-sm" data-modal-close>关闭</button>`,
   });
+
+  runNewsSharedTransition(trigger, modal);
 
   const translateButton = modal.body.querySelector('[data-news-translate]');
   const originalButton = modal.body.querySelector('[data-news-original]');
