@@ -1,10 +1,10 @@
 {
-    "sha256":  "f39ff5077b1c853be4abce62a3501dd3143b14e610eebdbec1c11131bbb1774f",
+    "sha256":  "ed93921953802a5d6b5bbe0347bad4e3d335cafae4290e4b5e9258395b4411fe",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T05:43:30.7332681Z",
+    "publishedAt":  "2026-12-06T05:48:36.7291566Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "删除侧栏顶部折叠箭头；底部仅保留“发现新的世界”紧凑箭头；导航图标统一对齐。"
+    "notes":  "取消侧栏收缩，固定完整列表；功能中心五个工具增加输入提示、校验、投影尺寸预览与更清晰的操作状态；底部只保留发现新的世界箭头。"
 }

@@ -5356,3 +5356,7 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .tool-row [data-seed-value] { flex: 1 1 55%; min-width: 0; }
 .tool-row [data-seed-version] { flex: 0 0 112px; }
 .tool-card { align-self: start; }
+/* Seed row: keep native/custom select compact so the seed input is editable. */
+.tool-row > [data-seed-value] { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
+.tool-row .super-select-trigger[class*="select"],
+.tool-row > .super-select-trigger { flex: 0 0 112px !important; width: 112px !important; min-width: 112px !important; }
