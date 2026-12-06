@@ -122,7 +122,8 @@ export async function render(container, ctx) {
             <span class="tool-badge">生存</span>
           </div>
           <div class="tool-body">
-            <div class="tool-row"><input class="input" data-seed-value placeholder="例如 -737191217028293" spellcheck="false"><select class="select" data-seed-version><option value="java_1_21">Java 1.21</option><option value="java_1_20">Java 1.20</option><option value="java_1_19">Java 1.19</option><option value="java_1_18">Java 1.18</option><option value="java_1_16">Java 1.16</option></select></div>
+            <div class="tool-row"><input class="input" data-seed-value placeholder="数字或文字种子，例如 -737191217028293" spellcheck="false"><select class="select" data-seed-version><option value="java_1_21">Java 1.21</option><option value="java_1_20">Java 1.20</option><option value="java_1_19">Java 1.19</option><option value="java_1_18">Java 1.18</option><option value="java_1_16">Java 1.16</option></select></div>
+            <div class="tool-hint">支持数字或文字种子。打开 Chunkbase 后可叠加结构、群系、要塞和出生点图层。</div>
             <div class="tool-actions"><button class="btn btn-primary btn-sm" data-seed-go>${icon('search', 13)} 查找结构与群系</button><button class="btn btn-secondary btn-sm" data-seed-copy>${icon('copy', 12)} 复制种子</button></div>
             <div class="tool-result" data-seed-result><span class="tool-muted">会在 Chunkbase 种子地图中打开，可查看结构、群系和出生点。</span></div>
           </div>
@@ -136,6 +137,8 @@ export async function render(container, ctx) {
           </div>
           <div class="tool-body">
             <div class="tool-drop" data-proj-drop tabindex="0"><input type="file" accept=".litematic,.schematic,.schem,.nbt" data-proj-file hidden>${icon('upload', 16)}<strong>拖入投影文件</strong><span>或点击选择</span></div>
+            <div class="tool-hint">读取 NBT 尺寸，不会修改投影本体。偏移与旋转只用于生成放置参数摘要。</div>
+            <div class="proj-preview" data-proj-preview><span>选择文件后显示尺寸与放置预览</span></div>
             <div class="tool-grid-3">
               <label class="tool-field"><span>X 偏移</span><input class="input" type="number" value="0" data-proj-x></label>
               <label class="tool-field"><span>Z 偏移</span><input class="input" type="number" value="0" data-proj-z></label>
@@ -156,6 +159,7 @@ export async function render(container, ctx) {
             <div class="recipe-toolbar"><label class="tool-check"><input type="checkbox" data-recipe-shapeless> 无序合成</label><span class="tool-muted">留空表示空槽位</span></div>
             <div class="recipe-grid">${Array.from({ length: 9 }, (_, index) => `<input class="input recipe-cell" data-recipe-cell="${index}" placeholder="${index === 4 ? '中心' : ''}" spellcheck="false">`).join('')}</div>
             <div class="tool-row"><input class="input" data-recipe-output placeholder="输出物品，例如 minecraft:diamond_sword"><input class="input recipe-count" data-recipe-count type="number" min="1" max="64" value="1"></div>
+            <div class="tool-hint">材料与输出使用完整 ID（minecraft:...）。空格子会保留为空槽位，无序配方会忽略位置。</div>
             <div class="tool-actions"><button class="btn btn-primary btn-sm" data-recipe-generate>${icon('sparkles', 13)} 生成配方 JSON</button><button class="btn btn-secondary btn-sm" data-recipe-copy>${icon('copy', 12)} 复制</button></div>
             <pre class="tool-code" data-recipe-result>等待生成…</pre>
           </div>
@@ -169,6 +173,7 @@ export async function render(container, ctx) {
           </div>
           <div class="tool-body">
             <input class="input" data-gradient-text placeholder="输入要渐变的文字" maxlength="120">
+            <div class="tool-hint">输入 1–120 个字符，生成 §x 十六进制颜色代码，支持大多数服务端聊天颜色插件。</div>
             <div class="tool-row"><label class="tool-field"><span>起点</span><input class="input color-input" type="color" value="#67e8f9" data-gradient-from></label><label class="tool-field"><span>终点</span><input class="input color-input" type="color" value="#a78bfa" data-gradient-to></label><button class="btn btn-primary btn-sm" data-gradient-generate>${icon('sparkles', 13)} 生成</button></div>
             <div class="gradient-preview" data-gradient-preview>渐变色预览</div>
             <div class="tool-actions"><button class="btn btn-secondary btn-sm" data-gradient-copy>${icon('copy', 12)} 复制颜色代码</button></div>
@@ -185,6 +190,7 @@ export async function render(container, ctx) {
           <div class="tool-body">
             <div class="tool-drop" data-lang-drop tabindex="0"><input type="file" accept=".json" data-lang-file hidden>${icon('upload', 16)}<strong>拖入 en_us.json</strong><span>或直接粘贴 JSON</span></div>
             <textarea class="input tool-textarea" data-lang-input placeholder='粘贴语言文件 JSON，例如 {"item.mod.example":"Example Item"}' spellcheck="false"></textarea>
+            <div class="tool-hint">文件通常位于 mod.jar/assets/&lt;modid&gt;/lang/en_us.json。翻译只处理字符串值，不修改原 jar。</div>
             <div class="tool-actions"><button class="btn btn-primary btn-sm" data-lang-translate>${icon('languages', 13)} 翻译前 40 条</button><button class="btn btn-secondary btn-sm" data-lang-download>${icon('download', 12)} 导出 zh_cn.json</button></div>
             <div class="tool-result" data-lang-result><span class="tool-muted">只翻译 en_us.json 中的文本值，不修改原始 Mod 文件。</span></div>
           </div>
@@ -268,6 +274,9 @@ export async function render(container, ctx) {
     await navigator.clipboard.writeText(seed);
     toast({ title: '种子已复制', message: seed });
   });
+  q('[data-seed-value]')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') q('[data-seed-go]')?.click();
+  });
 
   /* Projection preview */
   let projectionFile = null;
@@ -283,6 +292,13 @@ export async function render(container, ctx) {
       projectionInfo = { size };
       result.hidden = false;
       result.innerHTML = `<strong>${escapeHtml(file.name)}</strong><br><span class="tool-muted">${(file.size / 1024).toFixed(1)} KB${size ? ` · 尺寸 ${size.join(' × ')}` : ''}</span>`;
+      const preview = q('[data-proj-preview]');
+      if (preview && size && size[0] && size[2]) {
+        const scale = Math.min(160 / size[0], 120 / size[2], 1);
+        preview.innerHTML = `<div class="proj-shape" style="width:${Math.max(32, size[0] * scale)}px;height:${Math.max(32, size[2] * scale)}px"><span>${size[0]} × ${size[2]}</span></div>`;
+      } else if (preview) {
+        preview.innerHTML = '<span>已读取文件，但未找到尺寸字段</span>';
+      }
     } catch (error) {
       result.hidden = false;
       result.innerHTML = `<span class="tool-error">${escapeHtml(error.message || '无法读取投影')}</span>`;
@@ -313,6 +329,7 @@ export async function render(container, ctx) {
     const output = q('[data-recipe-output]')?.value.trim() || '';
     const count = Math.max(1, Math.min(64, Number(q('[data-recipe-count]')?.value) || 1));
     if (!output) throw new Error('请填写输出物品');
+    if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/i.test(output)) throw new Error('输出物品需要完整 ID，例如 minecraft:diamond_sword');
     if (!cells.some(Boolean)) throw new Error('至少放一个材料');
     if (q('[data-recipe-shapeless]')?.checked) {
       return { type: 'minecraft:crafting_shapeless', ingredients: cells.filter(Boolean).map((item) => ({ item })), result: { id: output, count } };

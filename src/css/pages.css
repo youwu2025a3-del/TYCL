@@ -5341,3 +5341,18 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .lab-maintenance-head h2 { margin: 0; color: var(--text-strong); font-size: 12px; }
 .lab-maintenance-head span { color: var(--faint); font-size: 8.5px; }
 @media (max-width: 920px) { .tool-grid { grid-template-columns: 1fr; } }
+.tool-hint { color: var(--faint); font-size: 8px; line-height: 1.6; }
+.proj-preview { min-height: 86px; display: grid; place-items: center; padding: 8px; border-radius: 10px; background: var(--surface-subtle); color: var(--faint); font-size: 8px; }
+.proj-shape { display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 4px; background: repeating-linear-gradient(45deg, var(--accent-soft) 0 4px, transparent 4px 8px); color: var(--accent-strong); font-size: 8px; font-weight: 700; }
+.tool-card { position: relative; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.tool-card::before { content: ''; position: absolute; left: 16px; right: 16px; top: 0; height: 2px; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: .7; }
+.tool-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.tool-head h3 { font-size: 11.5px; }
+.tool-head p { max-width: 330px; }
+.tool-body { gap: 10px; }
+.tool-input-hint { color: var(--faint); font-size: 8px; }
+@media (max-width: 700px) { .tool-grid-3 { grid-template-columns: 1fr; } .tool-row { flex-wrap: wrap; } }
+.tool-grid { align-items: start; }
+.tool-row [data-seed-value] { flex: 1 1 55%; min-width: 0; }
+.tool-row [data-seed-version] { flex: 0 0 112px; }
+.tool-card { align-self: start; }

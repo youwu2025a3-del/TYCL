@@ -532,30 +532,8 @@ async function openAiDrawer() {
   await aiPage.render(root.querySelector('.ai-drawer-content'), drawerCtx);
 }
 
-function applySidebarCollapsed(collapsed, persist = true) {
-  document.body.classList.toggle('sidebar-collapsed', Boolean(collapsed));
-  const toggle = document.getElementById('sidebar-toggle');
-  if (toggle) {
-    toggle.innerHTML = icon(collapsed ? 'chevron-right' : 'chevron-left', 14);
-    toggle.title = collapsed ? '展开侧栏' : '收起侧栏';
-    toggle.setAttribute('aria-label', toggle.title);
-  }
-  if (persist) {
-    try { localStorage.setItem('tycl.sidebarCollapsed', collapsed ? '1' : '0'); } catch { /* ignore */ }
-  }
-}
-
 function setupChrome() {
   setupCommandPalette();
-  try { applySidebarCollapsed(localStorage.getItem('tycl.sidebarCollapsed') === '1', false); } catch { applySidebarCollapsed(false, false); }
-  if (!window.__tyclSidebarHotkey) {
-    window.__tyclSidebarHotkey = true;
-    window.addEventListener('keydown', (event) => {
-      if (!(event.ctrlKey || event.metaKey) || String(event.key).toLowerCase() !== 'b') return;
-      event.preventDefault();
-      applySidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
-    });
-  }
   document.getElementById('chrome-ai')?.addEventListener('click', () => openAiDrawer());
   const messagesButton = document.getElementById('chrome-messages');
   if (messagesButton) messagesButton.onclick = () => openMessageCenter(ctx);

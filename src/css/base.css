@@ -915,25 +915,6 @@ html.theme-circular-reveal::view-transition-old(root) { animation: none; }
 .nav-list { position: relative; }
 .nav-indicator { position: absolute; left: -1px; top: 0; width: 3px; height: 24px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 10px var(--accent-soft), 0 0 22px var(--accent-soft); pointer-events: none; opacity: 0; transition: transform .46s cubic-bezier(.16,1,.3,1), height .3s ease, opacity .2s ease; }
 .nav-item.active::before { display: none; }
-/* Collapsible sidebar: width animates, workspace flexes without reflow jumps. */
-.sidebar { transition: width .4s cubic-bezier(.16,1,.3,1), flex-basis .4s cubic-bezier(.16,1,.3,1), padding .4s cubic-bezier(.16,1,.3,1); overflow: hidden; }
-.sidebar-toggle { align-self: flex-end; display: grid; place-items: center; width: 24px; height: 24px; margin: 0 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); color: var(--muted); cursor: pointer; transition: color .2s ease, background .2s ease, transform .4s cubic-bezier(.16,1,.3,1); }
-.sidebar-toggle:hover { color: var(--text-strong); background: var(--surface-hover); }
-body.sidebar-collapsed { --sidebar-width: 76px; }
-body.sidebar-collapsed .sidebar { padding-left: 8px; padding-right: 8px; }
-body.sidebar-collapsed .sidebar-toggle { align-self: center; }
-body.sidebar-collapsed .nav-text,
-body.sidebar-collapsed .nav-caption,
-body.sidebar-collapsed .nav-badge,
-body.sidebar-collapsed .player-meta,
-body.sidebar-collapsed .player-more { opacity: 0; width: 0; overflow: hidden; white-space: nowrap; pointer-events: none; }
-body.sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
-body.sidebar-collapsed .nav-icon { margin-right: 0; }
-body.sidebar-collapsed .nav-section { margin-bottom: 4px; }
-body.sidebar-collapsed .player-card { justify-content: center; padding: 7px; }
-body.sidebar-collapsed .player-avatar { margin: 0; }
-body.sidebar-collapsed .sidebar-footer { padding: 6px 0; }
-body[data-lite-ui="true"] .sidebar { transition-duration: .2s; }
 /* Apple HIG-inspired refresh for the three built-in themes. Accent colors stay user-controlled. */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
@@ -1021,4 +1002,3 @@ body[data-theme="dark"] .select { border-radius: 12px; }
 .sidebar-discovery-arrow { width: 32px; height: 32px; flex: 0 0 32px; margin: 6px auto 4px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-subtle); color: var(--accent); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease, color .2s ease; }
 .sidebar-discovery-arrow:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); transform: translateY(-2px); }
 .sidebar-discovery-arrow svg { width: 15px; height: 15px; display: block; }
-body.sidebar-collapsed .sidebar-discovery-arrow { margin-left: auto; margin-right: auto; }

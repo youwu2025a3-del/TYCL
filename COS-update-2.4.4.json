@@ -1,10 +1,10 @@
 {
-    "sha256":  "0160d075443ecaa6f86929e1e15af2aab934fcccc2d912f1a1e2d63e9cad715d",
+    "sha256":  "f39ff5077b1c853be4abce62a3501dd3143b14e610eebdbec1c11131bbb1774f",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T05:29:20.0705782Z",
+    "publishedAt":  "2026-12-06T05:43:30.7332681Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "侧栏底部大卡片替换为紧凑箭头按钮；游戏库等导航图标统一光学对齐；左侧栏收缩、功能中心与 HIG 主题保留。"
+    "notes":  "删除侧栏顶部折叠箭头；底部仅保留“发现新的世界”紧凑箭头；导航图标统一对齐。"
 }
