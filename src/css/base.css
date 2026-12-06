@@ -915,3 +915,101 @@ html.theme-circular-reveal::view-transition-old(root) { animation: none; }
 .nav-list { position: relative; }
 .nav-indicator { position: absolute; left: -1px; top: 0; width: 3px; height: 24px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 10px var(--accent-soft), 0 0 22px var(--accent-soft); pointer-events: none; opacity: 0; transition: transform .46s cubic-bezier(.16,1,.3,1), height .3s ease, opacity .2s ease; }
 .nav-item.active::before { display: none; }
+/* Collapsible sidebar: width animates, workspace flexes without reflow jumps. */
+.sidebar { transition: width .4s cubic-bezier(.16,1,.3,1), flex-basis .4s cubic-bezier(.16,1,.3,1), padding .4s cubic-bezier(.16,1,.3,1); overflow: hidden; }
+.sidebar-toggle { align-self: flex-end; display: grid; place-items: center; width: 24px; height: 24px; margin: 0 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-subtle); color: var(--muted); cursor: pointer; transition: color .2s ease, background .2s ease, transform .4s cubic-bezier(.16,1,.3,1); }
+.sidebar-toggle:hover { color: var(--text-strong); background: var(--surface-hover); }
+body.sidebar-collapsed { --sidebar-width: 76px; }
+body.sidebar-collapsed .sidebar { padding-left: 8px; padding-right: 8px; }
+body.sidebar-collapsed .sidebar-toggle { align-self: center; }
+body.sidebar-collapsed .nav-text,
+body.sidebar-collapsed .nav-caption,
+body.sidebar-collapsed .nav-badge,
+body.sidebar-collapsed .player-meta,
+body.sidebar-collapsed .player-more { opacity: 0; width: 0; overflow: hidden; white-space: nowrap; pointer-events: none; }
+body.sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+body.sidebar-collapsed .nav-icon { margin-right: 0; }
+body.sidebar-collapsed .nav-section { margin-bottom: 4px; }
+body.sidebar-collapsed .player-card { justify-content: center; padding: 7px; }
+body.sidebar-collapsed .player-avatar { margin: 0; }
+body.sidebar-collapsed .sidebar-footer { padding: 6px 0; }
+body[data-lite-ui="true"] .sidebar { transition-duration: .2s; }
+/* Apple HIG-inspired refresh for the three built-in themes. Accent colors stay user-controlled. */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+body[data-theme="light"] {
+  --bg: #f2f2f7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-subtle: #f7f7fa;
+  --surface-hover: #efeff4;
+  --surface-sunken: #e8e8ed;
+  --sidebar: rgba(255, 255, 255, .82);
+  --chrome: rgba(255, 255, 255, .72);
+  --text: #1c1c1e;
+  --text-strong: #000000;
+  --muted: rgba(60, 60, 67, .6);
+  --muted-strong: rgba(60, 60, 67, .78);
+  --faint: rgba(60, 60, 67, .3);
+  --line: rgba(60, 60, 67, .18);
+  --line-strong: rgba(60, 60, 67, .29);
+  --line-dark: rgba(60, 60, 67, .38);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .08);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, .10), 0 2px 4px rgba(0, 0, 0, .08);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, .12), 0 6px 6px rgba(0, 0, 0, .08);
+  --glass: rgba(255, 255, 255, .72);
+  --overlay: rgba(0, 0, 0, .32);
+  --skeleton: linear-gradient(90deg, #e8e8ed 25%, #f5f5f8 37%, #e8e8ed 63%);
+}
+body[data-theme="dark"] {
+  --bg: #000000;
+  --bg-elevated: #1c1c1e;
+  --surface: #1c1c1e;
+  --surface-raised: #2c2c2e;
+  --surface-subtle: #161618;
+  --surface-hover: #2c2c2e;
+  --surface-sunken: #0c0c0e;
+  --sidebar: rgba(28, 28, 30, .82);
+  --chrome: rgba(28, 28, 30, .72);
+  --text: #f2f2f7;
+  --text-strong: #ffffff;
+  --muted: rgba(235, 235, 245, .6);
+  --muted-strong: rgba(235, 235, 245, .78);
+  --faint: rgba(235, 235, 245, .3);
+  --line: rgba(84, 84, 88, .65);
+  --line-strong: rgba(120, 120, 128, .5);
+  --line-dark: rgba(120, 120, 128, .7);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .4), 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, .4), 0 2px 4px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, .5), 0 6px 6px rgba(0, 0, 0, .35);
+  --glass: rgba(28, 28, 30, .72);
+  --overlay: rgba(0, 0, 0, .66);
+  --skeleton: linear-gradient(90deg, #1c1c1e 25%, #2c2c2e 37%, #1c1c1e 63%);
+}
+body[data-theme="light"] .sidebar,
+body[data-theme="light"] .chrome,
+body[data-theme="dark"] .sidebar,
+body[data-theme="dark"] .chrome {
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+body[data-theme="light"] .settings-card,
+body[data-theme="light"] .resource-card,
+body[data-theme="light"] .news-card,
+body[data-theme="dark"] .settings-card,
+body[data-theme="dark"] .resource-card,
+body[data-theme="dark"] .news-card { border-radius: 16px; }
+body[data-theme="light"] .btn,
+body[data-theme="light"] .input,
+body[data-theme="light"] .select,
+body[data-theme="dark"] .btn,
+body[data-theme="dark"] .input,
+body[data-theme="dark"] .select { border-radius: 12px; }

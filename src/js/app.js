@@ -33,7 +33,7 @@ const PAGE_META = {
   resources: { label: '资源中心', title: '资源中心' },
   skins: { label: '皮肤工坊', title: '皮肤工坊' },
   settings: { label: '设置', title: '设置' },
-  lab: { label: '实验室', title: '实验室' },
+  lab: { label: '功能中心', title: '功能中心' },
 };
 
 const PAGE_LOADERS = {
@@ -532,8 +532,25 @@ async function openAiDrawer() {
   await aiPage.render(root.querySelector('.ai-drawer-content'), drawerCtx);
 }
 
+function applySidebarCollapsed(collapsed, persist = true) {
+  document.body.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+  const toggle = document.getElementById('sidebar-toggle');
+  if (toggle) {
+    toggle.innerHTML = icon(collapsed ? 'chevron-right' : 'chevron-left', 14);
+    toggle.title = collapsed ? '展开侧栏' : '收起侧栏';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  if (persist) {
+    try { localStorage.setItem('tycl.sidebarCollapsed', collapsed ? '1' : '0'); } catch { /* ignore */ }
+  }
+}
+
 function setupChrome() {
   setupCommandPalette();
+  try { applySidebarCollapsed(localStorage.getItem('tycl.sidebarCollapsed') === '1', false); } catch { applySidebarCollapsed(false, false); }
+  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+    applySidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
+  });
   document.getElementById('chrome-ai')?.addEventListener('click', () => openAiDrawer());
   const messagesButton = document.getElementById('chrome-messages');
   if (messagesButton) messagesButton.onclick = () => openMessageCenter(ctx);

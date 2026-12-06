@@ -1,10 +1,10 @@
 {
-    "sha256":  "b3342260d3a9e1646824b25ba1a0aa75f61b6de8612d05475dd6207af3baa4e7",
+    "sha256":  "84f173e2ae71d782222cb999f5238c78ccebe9728f6aa3d0fd74ad7d2216c698",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T04:53:34.1810270Z",
+    "publishedAt":  "2026-12-06T05:03:28.1324313Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "恢复 2.4.4 旧版 reveal 动画引擎；修复资源/设置卡片被 0.22 秒悬停 transition 覆盖，现在 reveal 为 1.4 秒；主题只保留浅色/深色/圣诞。"
+    "notes":  "资源中心左侧导航图标旋转放慢到 2 秒并带减速回弹；恢复旧 reveal 引擎；主题只保留浅色/深色/圣诞。"
 }

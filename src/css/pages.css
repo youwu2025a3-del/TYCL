@@ -5305,3 +5305,39 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .room-diag-row strong.ok { color: var(--accent-strong); }
 .room-diag-row strong.bad { color: var(--danger, #d24b4b); }
 .room-diag-tip { margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: var(--surface-subtle); color: var(--muted); font-size: 8.5px; line-height: 1.7; }
+/* 功能中心 */
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tool-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.tool-head { display: flex; align-items: flex-start; gap: 10px; padding: 15px 16px 12px; border-bottom: 1px solid var(--line); }
+.tool-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 10px; color: var(--accent); background: var(--accent-soft); }
+.tool-head h3 { margin: 1px 0 3px; color: var(--text-strong); font-size: 11px; }
+.tool-head p { margin: 0; color: var(--muted); font-size: 8.5px; line-height: 1.5; }
+.tool-badge { margin-left: auto; padding: 3px 7px; border-radius: 999px; color: var(--accent-strong); background: var(--accent-soft); font-size: 7.5px; white-space: nowrap; }
+.tool-body { padding: 13px 16px 15px; display: flex; flex-direction: column; gap: 9px; }
+.tool-row { display: flex; align-items: center; gap: 7px; }
+.tool-row > .input:first-child { flex: 1; min-width: 0; }
+.tool-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.tool-result { min-height: 18px; color: var(--muted); font-size: 8.5px; line-height: 1.7; }
+.tool-muted { color: var(--faint); font-size: 8.5px; }
+.tool-error { color: var(--danger, #d24b4b); font-size: 8.5px; }
+.tool-ok { color: var(--accent-strong); font-size: 8.5px; }
+.tool-drop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 11px 12px; border: 1px dashed var(--line-strong); border-radius: 11px; color: var(--muted); cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.tool-drop:hover, .tool-drop.dragging { border-color: var(--accent); background: var(--accent-soft); }
+.tool-drop strong { color: var(--text-strong); font-size: 9px; }
+.tool-drop span { color: var(--faint); font-size: 8px; }
+.tool-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.tool-field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 8px; }
+.tool-field .input { width: 100%; }
+.color-input { height: 30px; padding: 2px; }
+.tool-textarea { min-height: 90px; resize: vertical; font-family: var(--mono); font-size: 8.5px; line-height: 1.5; }
+.tool-code { margin: 0; padding: 9px 10px; border-radius: 9px; background: var(--surface-sunken); color: var(--text); font-family: var(--mono); font-size: 8px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow: auto; }
+.recipe-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tool-check { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 8.5px; }
+.recipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.recipe-cell { text-align: center; padding: 7px 5px; font-size: 8.5px; }
+.recipe-count { width: 58px; flex: 0 0 58px; text-align: center; }
+.gradient-preview { min-height: 42px; display: flex; align-items: center; justify-content: center; padding: 8px 10px; border-radius: 10px; background: var(--surface-subtle); color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .04em; word-break: break-all; }
+.lab-maintenance-head { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 10px; }
+.lab-maintenance-head h2 { margin: 0; color: var(--text-strong); font-size: 12px; }
+.lab-maintenance-head span { color: var(--faint); font-size: 8.5px; }
+@media (max-width: 920px) { .tool-grid { grid-template-columns: 1fr; } }
