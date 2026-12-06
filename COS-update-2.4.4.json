@@ -1,10 +1,10 @@
 {
-    "sha256":  "84f173e2ae71d782222cb999f5238c78ccebe9728f6aa3d0fd74ad7d2216c698",
+    "sha256":  "aceff232fd50d5040f6e5ba9a24cf79aa75892c653e55080303f9ad1055d35c1",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T05:03:28.1324313Z",
+    "publishedAt":  "2026-12-06T05:16:57.8102218Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "资源中心左侧导航图标旋转放慢到 2 秒并带减速回弹；恢复旧 reveal 引擎；主题只保留浅色/深色/圣诞。"
+    "notes":  "实验室更名功能中心，新增种子地图、投影预览、配方生成器、渐变文字、Mod 翻译；左侧栏可收缩为图标并平滑扩展；浅色/深色主题按 Apple HIG 重做。"
 }

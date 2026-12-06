@@ -1013,3 +1013,12 @@ body[data-theme="light"] .select,
 body[data-theme="dark"] .btn,
 body[data-theme="dark"] .input,
 body[data-theme="dark"] .select { border-radius: 12px; }
+/* Sidebar polish: keep all nav icons optically centered and replace the promo box with a compact arrow. */
+.nav-item { line-height: 1; }
+.nav-icon { align-self: center; line-height: 0; }
+.nav-icon svg { display: block; }
+.nav-badge[hidden] { display: none !important; }
+.sidebar-discovery-arrow { width: 32px; height: 32px; flex: 0 0 32px; margin: 6px auto 4px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-subtle); color: var(--accent); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease, color .2s ease; }
+.sidebar-discovery-arrow:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); transform: translateY(-2px); }
+.sidebar-discovery-arrow svg { width: 15px; height: 15px; display: block; }
+body.sidebar-collapsed .sidebar-discovery-arrow { margin-left: auto; margin-right: auto; }
