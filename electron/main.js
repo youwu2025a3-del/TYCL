@@ -380,7 +380,7 @@ function registerIpc() {
       next.player = { ...current.player, ...next.player };
     }
     const settings = store.saveSettings(next);
-    nativeTheme.themeSource = (settings.theme === 'dark' || settings.theme === 'apple-dark') ? 'dark' : settings.theme === 'system' ? 'system' : 'light';
+    nativeTheme.themeSource = settings.theme === 'dark' ? 'dark' : settings.theme === 'system' ? 'system' : 'light';
     return { settings, ...getSkinState(), instances: listInstances() };
   });
 
@@ -777,7 +777,7 @@ function registerIpc() {
   });
   ipcMain.handle('window:is-maximized', async () => (mainWindow ? mainWindow.isMaximized() : false));
   ipcMain.handle('theme:native', async (_, source) => {
-    nativeTheme.themeSource = (source === 'dark' || source === 'apple-dark') ? 'dark' : source === 'system' ? 'system' : 'light';
+    nativeTheme.themeSource = source === 'dark' ? 'dark' : source === 'system' ? 'system' : 'light';
     return nativeTheme.shouldUseDarkColors;
   });
 }
@@ -826,7 +826,7 @@ if (!gotLock) {
   });
   app.whenReady().then(async () => {
     app.setAppUserModelId('com.tycl.launcher');
-    nativeTheme.themeSource = (store.getSettings().theme === 'dark' || store.getSettings().theme === 'apple-dark') ? 'dark' : store.getSettings().theme === 'system' ? 'system' : 'light';
+    nativeTheme.themeSource = store.getSettings().theme === 'dark' ? 'dark' : store.getSettings().theme === 'system' ? 'system' : 'light';
     registerIpc();
     const skipSplash = process.argv.includes('--no-splash') || consumeUpdateRestartFlag() || consumeLegacyUpdateRestart();
     if (!skipSplash) createSplashWindow();

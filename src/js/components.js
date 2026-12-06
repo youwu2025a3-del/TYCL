@@ -224,28 +224,22 @@ let themeTransitionTimer = null;
 let themeRevealTimer = null;
 
 export function applyThemeDom(theme, accent, origin = null) {
-  const style = theme === 'apple' || theme === 'apple-dark' ? theme : '';
-  const actual = theme === 'apple'
-    ? 'light'
-    : theme === 'apple-dark'
-      ? 'dark'
-      : theme === 'system'
-        ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        : theme;
+  const actual = theme === 'system'
+    ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : theme;
   const previous = document.body.dataset.theme;
-  const previousStyle = document.body.dataset.themeStyle || '';
-  const changed = previous !== actual || previousStyle !== style;
+  const changed = previous !== actual;
   const update = () => {
     document.body.dataset.theme = actual;
-    document.body.dataset.themeStyle = style;
+    document.body.removeAttribute('data-theme-style');
     document.body.dataset.themeMode = theme;
     document.body.dataset.accent = accent || 'mint';
     document.body.classList.add('theme-switching');
     clearTimeout(themeTransitionTimer);
     themeTransitionTimer = setTimeout(() => document.body.classList.remove('theme-switching'), 320);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', style === 'apple-dark' ? '#000000' : actual === 'dark' ? '#0b1015' : actual === 'christmas' ? '#143127' : '#f4f6f8');
-    document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual, themeStyle: style } }));
+    if (meta) meta.setAttribute('content', actual === 'dark' ? '#0b1015' : actual === 'christmas' ? '#143127' : '#f4f6f8');
+    document.dispatchEvent(new CustomEvent('tycl:theme-changed', { detail: { theme: actual } }));
   };
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const superEffects = document.body.dataset.superEffects === 'true';

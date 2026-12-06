@@ -5305,13 +5305,3 @@ body[data-lite-ui="true"] .settings-flash { animation: settingsFlash .42s ease 3
 .room-diag-row strong.ok { color: var(--accent-strong); }
 .room-diag-row strong.bad { color: var(--danger, #d24b4b); }
 .room-diag-tip { margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: var(--surface-subtle); color: var(--muted); font-size: 8.5px; line-height: 1.7; }
-.theme-preview.apple { background: #f2f2f7; border-color: rgba(60,60,67,.2); }
-.theme-preview.apple .tp-side { background: rgba(255,255,255,.86); border-right-color: rgba(60,60,67,.12); }
-.theme-preview.apple .tp-line { background: rgba(60,60,67,.22); }
-.theme-preview.apple .tp-line.short { background: #007aff; }
-.theme-preview.apple .tp-box { background: #ffffff; border-color: rgba(60,60,67,.12); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-.theme-preview.apple-dark { background: #000000; border-color: rgba(84,84,88,.65); }
-.theme-preview.apple-dark .tp-side { background: #1c1c1e; border-right-color: rgba(84,84,88,.65); }
-.theme-preview.apple-dark .tp-line { background: rgba(235,235,245,.22); }
-.theme-preview.apple-dark .tp-line.short { background: #0a84ff; }
-.theme-preview.apple-dark .tp-box { background: #2c2c2e; border-color: rgba(84,84,88,.6); }

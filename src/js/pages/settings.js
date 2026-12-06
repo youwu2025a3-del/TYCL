@@ -6,10 +6,7 @@ import { showSuperVeil } from '../super-effects.js';
 const THEMES = [
   { value: 'light', label: '浅色', icon: 'sun' },
   { value: 'dark', label: '深色', icon: 'moon' },
-  { value: 'apple', label: 'Apple 光', icon: 'sparkles' },
-  { value: 'apple-dark', label: 'Apple 暗', icon: 'moon' },
   { value: 'christmas', label: '圣诞', icon: 'gift' },
-  { value: 'system', label: '跟随系统', icon: 'monitor' },
 ];
 
 const ACCENTS = [

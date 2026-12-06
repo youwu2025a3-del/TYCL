@@ -1,10 +1,10 @@
 {
-    "sha256":  "d8a273fa19b461dba34bac0f6146c51d68f3e144900eeb29a848fd46f6ee364d",
+    "sha256":  "0b53129d2cf31845103e7d876417186155261811a5db2810002f123379ddf177",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-01T12:54:09.0074965Z",
+    "publishedAt":  "2026-12-06T04:33:19.6942369Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "修复超级动效规则覆盖导致资源中心/设置仍用旧短时长的问题；现在资源卡片 1.45s、设置卡片 1.4s、首页 hero 1.25s、home-side 1.15s，且不受轻量模式清零影响。"
+    "notes":  "新增 Apple 光 / Apple 暗主题：SF Pro 字体栈、Apple 系统蓝、玻璃毛玻璃材质、HIG 圆角与阴影、深浅双模式；主题切换保留圆形揭示。"
 }
