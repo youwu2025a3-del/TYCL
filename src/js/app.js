@@ -548,9 +548,14 @@ function applySidebarCollapsed(collapsed, persist = true) {
 function setupChrome() {
   setupCommandPalette();
   try { applySidebarCollapsed(localStorage.getItem('tycl.sidebarCollapsed') === '1', false); } catch { applySidebarCollapsed(false, false); }
-  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
-    applySidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
-  });
+  if (!window.__tyclSidebarHotkey) {
+    window.__tyclSidebarHotkey = true;
+    window.addEventListener('keydown', (event) => {
+      if (!(event.ctrlKey || event.metaKey) || String(event.key).toLowerCase() !== 'b') return;
+      event.preventDefault();
+      applySidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
+    });
+  }
   document.getElementById('chrome-ai')?.addEventListener('click', () => openAiDrawer());
   const messagesButton = document.getElementById('chrome-messages');
   if (messagesButton) messagesButton.onclick = () => openMessageCenter(ctx);
