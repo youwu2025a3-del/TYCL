@@ -206,7 +206,7 @@ function animateNavIcon(nav) {
   if (!icon) return;
   icon.getAnimations().forEach((animation) => animation.cancel());
   const route = nav.dataset.route;
-  const base = { duration: 620, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none' };
+  const base = { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none' };
   if (route === 'multiplayer') {
     icon.animate([
       { transform: 'rotate(0deg) scale(1)', offset: 0 },
@@ -229,13 +229,21 @@ function animateNavIcon(nav) {
     icon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)', offset: 0.45 }, { transform: 'scale(1)' }], base);
     return;
   }
+  if (route === 'resources') {
+    icon.animate([
+      { transform: 'rotate(0deg) scale(1)', offset: 0 },
+      { transform: 'rotate(285deg) scale(1.18)', offset: 0.58 },
+      { transform: 'rotate(342deg) scale(1.07)', offset: 0.8 },
+      { transform: 'rotate(354deg) scale(1.03)', offset: 0.92 },
+      { transform: 'rotate(360deg) scale(1)', offset: 1 },
+    ], { duration: 2000, easing: 'cubic-bezier(.12,.68,.16,1)', fill: 'none' });
+    return;
+  }
   const keyframes = route === 'news'
     ? [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg) scale(1.08)', offset: 0.55 }, { transform: 'rotateY(360deg)' }]
-    : route === 'resources'
-      ? [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg) scale(1.12)', offset: 0.6 }, { transform: 'rotate(360deg)' }]
-      : route === 'settings'
-        ? [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg) scale(1.1)', offset: 0.6 }, { transform: 'rotate(180deg)' }]
-        : [{ transform: 'scale(1)' }, { transform: 'scale(1.22) translateY(-2px)', offset: 0.45 }, { transform: 'scale(1)' }];
+    : route === 'settings'
+      ? [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg) scale(1.1)', offset: 0.6 }, { transform: 'rotate(180deg)' }]
+      : [{ transform: 'scale(1)' }, { transform: 'scale(1.22) translateY(-2px)', offset: 0.45 }, { transform: 'scale(1)' }];
   icon.animate(keyframes, base);
 }
 
