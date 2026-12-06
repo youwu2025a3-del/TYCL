@@ -1,10 +1,10 @@
 {
-    "sha256":  "0b53129d2cf31845103e7d876417186155261811a5db2810002f123379ddf177",
+    "sha256":  "62b46aa102a9cff33aa404022646d43407874e947c4b25efc37c27a3557d3b56",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T04:33:19.6942369Z",
+    "publishedAt":  "2026-12-06T04:48:15.3357758Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "新增 Apple 光 / Apple 暗主题：SF Pro 字体栈、Apple 系统蓝、玻璃毛玻璃材质、HIG 圆角与阴影、深浅双模式；主题切换保留圆形揭示。"
+    "notes":  "主题合并为浅色、深色、圣诞三套，移除系统/Apple 光/Apple 暗；资源中心卡片动画放慢到 2.2 秒并加大错峰延迟。"
 }

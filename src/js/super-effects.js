@@ -54,6 +54,11 @@ function animateCursor() {
 }
 
 function onMove(event) {
+  if (!enabled()) return;
+  targetX = event.clientX;
+  targetY = event.clientY;
+  cursor?.classList.add('visible');
+  if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
   const button = event.target.closest?.('[data-hero-play]');
   if (button) {
     const rect = button.getBoundingClientRect();
@@ -69,11 +74,6 @@ function onMove(event) {
     magneticButton.classList.remove('magnetic-live');
     magneticButton = null;
   }
-  if (!enabled()) return;
-  targetX = event.clientX;
-  targetY = event.clientY;
-  cursor?.classList.add('visible');
-  if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
 }
 
 function onLeave() {
@@ -172,7 +172,7 @@ function setupRangeInertia() {
 
 let revealObserver = null;
 let revealScanTimer = 0;
-const revealSelector = '.section, .instance-card, .version-card, .version-row, .queue-item, .ai-hero, .ai-suggest-card, .empty-state';
+const revealSelector = '.page-header, .hero, .section, .settings-card, .resource-card, .news-card, .instance-card, .version-card, .version-row, .queue-item, .ai-hero, .ai-suggest-card, .empty-state';
 
 export function refreshScrollReveal() {
   if (!enabled() || !('IntersectionObserver' in window)) return;
