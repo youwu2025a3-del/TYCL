@@ -109,6 +109,8 @@ function saveUi() {
 }
 
 function resolveTheme(theme) {
+  if (theme === 'apple-dark') return 'dark';
+  if (theme === 'apple') return 'light';
   if (theme !== 'system') return theme;
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
