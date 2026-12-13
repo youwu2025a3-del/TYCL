@@ -174,7 +174,7 @@ export async function render(container, ctx) {
                 <span>${microsoft ? '正版账户已连接。' : ''}支持检查更新、导入本地更新包并在后台替换应用资源。</span>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn btn-secondary btn-sm" data-rollback-update>${icon('rotate-ccw', 12)} 恢复上一版本</button>
+                <button class="btn btn-secondary btn-sm" data-rollback-update>${icon('refresh', 12)} 恢复上一版本</button>
                 <button class="btn btn-primary btn-sm" data-open-updates>${icon('megaphone', 12)} 更新公告</button>
               </div>
             </div>
