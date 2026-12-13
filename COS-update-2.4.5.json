@@ -1,10 +1,10 @@
 {
-    "sha256":  "20f0873686e0f1dc27b2ca135a2145ed7fc497fbca3be4b6c1ac2360bd98c3e9",
+    "sha256":  "c2cafa025f1c5302311156cb1ced66b45fe946a4f9e0461984095a1bb5cadf46",
     "version":  "2.4.5",
-    "publishedAt":  "2026-12-13T10:18:19.8246449Z",
+    "publishedAt":  "2026-12-13T11:22:51.5431201Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip"
                      ],
-    "notes":  "联机优化、Java 25 与 JNI/ENOSPC 修复；全量代码审计。"
+    "notes":  "安装器改用 LZMA2 压缩至 98.6MB；资源搜索防抖、IME 保护和结果缓存优化。"
 }

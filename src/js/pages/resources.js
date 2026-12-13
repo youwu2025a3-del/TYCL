@@ -315,7 +315,7 @@ export async function render(container, ctx) {
         category: view.category,
         sort: view.sort,
         offset: view.offset,
-        limit: 24,
+        limit: 18,
       });
       if (token !== view.token || ctx.signal?.aborted) return;
       view.total = result.total;
@@ -353,25 +353,26 @@ export async function render(container, ctx) {
     }
   }
 
+  let cardsBound = false;
   function bindCards() {
-    grid.querySelectorAll('.resource-icon img').forEach((img) => {
-      img.addEventListener('error', () => {
-        img.style.display = 'none';
-        const fallback = img.nextElementSibling;
-        if (fallback) fallback.style.display = 'grid';
-      });
-    });
-    grid.querySelectorAll('[data-project]').forEach((card) => {
-      card.addEventListener('click', (event) => {
-        if (event.target.closest('[data-open-project]')) return;
-        openProjectModal(ctx, card.dataset.project);
-      });
-    });
-    grid.querySelectorAll('[data-open-project]').forEach((button) => {
-      button.addEventListener('click', (event) => {
+    if (cardsBound) return;
+    cardsBound = true;
+    grid.addEventListener('error', (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      img.style.display = 'none';
+      const fallback = img.nextElementSibling;
+      if (fallback) fallback.style.display = 'grid';
+    }, true);
+    grid.addEventListener('click', (event) => {
+      const install = event.target.closest('[data-open-project]');
+      if (install) {
         event.stopPropagation();
-        openProjectModal(ctx, button.dataset.openProject);
-      });
+        openProjectModal(ctx, install.dataset.openProject);
+        return;
+      }
+      const card = event.target.closest('[data-project]');
+      if (card) openProjectModal(ctx, card.dataset.project);
     });
   }
 
@@ -382,11 +383,17 @@ export async function render(container, ctx) {
     searchInput.placeholder = `搜索${view.type === 'modpack' ? '整合包' : ' Mod'}…`;
   }
 
+  let composing = false;
   const onSearchInput = debounce(() => {
-    view.query = searchInput.value.trim();
+    if (composing) return;
+    const next = searchInput.value.trim();
+    if (next.length === 1) return;
+    view.query = next;
     clearButton.classList.toggle('hidden', !view.query);
     load();
-  }, 360);
+  }, 620);
+  searchInput.addEventListener('compositionstart', () => { composing = true; });
+  searchInput.addEventListener('compositionend', () => { composing = false; onSearchInput(); });
   searchInput.addEventListener('input', onSearchInput);
   clearButton.addEventListener('click', () => {
     searchInput.value = '';

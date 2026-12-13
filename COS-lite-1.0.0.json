@@ -1,9 +1,9 @@
 {
-    "sha256":  "47cd2265bff3acce6674a7df9e3333d697600e0fc49babc7696d6583179423d0",
+    "sha256":  "7fafec565d3b4bdbcdcc873d87b79021525cc4fdac2b4002d9443cfd5fc53869",
     "version":  "1.0.0",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-Lite-Setup-1.0.0.exe",
-    "publishedAt":  "2026-12-13T10:18:19.9604634Z",
+    "publishedAt":  "2026-12-13T11:22:51.6768339Z",
     "edition":  "lite",
     "frozen":  true,
-    "notes":  "TYCL Lite 精简冻结版，仅游戏库、Mod/整合包下载与启动；独立安装、独立数据目录、无自动更新。"
+    "notes":  "Lite 安装器 LZMA2 压缩至 98.6MB；顶部双标签低内存布局；资源搜索优化。"
 }

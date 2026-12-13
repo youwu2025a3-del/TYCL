@@ -174,12 +174,12 @@ async function translateQuery(query) {
     let translated;
     try {
       const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=zh-CN&tl=en&q=${encodeURIComponent(source)}`;
-      const data = await fetchJson(url, { timeout: 15000, preferElectron: true });
+      const data = await fetchJson(url, { timeout: 3500, preferElectron: true });
       if (!Array.isArray(data)) throw new Error('Google 搜索翻译失败');
       translated = data.map((part) => (Array.isArray(part) ? part[0] || '' : String(part || ''))).join('');
     } catch {
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(source)}&langpair=zh-CN|en`;
-      const data = await fetchJson(url, { timeout: 15000, preferElectron: true });
+      const data = await fetchJson(url, { timeout: 3000, preferElectron: true });
       translated = data?.responseData?.translatedText;
       if (data?.responseStatus !== 200 || !translated || /MYMEMORY WARNING/i.test(translated)) throw new Error('MyMemory 搜索翻译失败');
     }
