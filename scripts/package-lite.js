@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs');
 
 const root = path.join(__dirname, '..');
 const version = '1.0.0';
@@ -45,6 +46,12 @@ const version = '1.0.0';
         /^\/release-notes.*\.md$/,
       ],
     });
+    const localesDir = path.join(appPaths[0], 'locales');
+    if (fs.existsSync(localesDir)) {
+      for (const name of fs.readdirSync(localesDir)) {
+        if (!/^(en-US|zh-CN|zh-TW)\.pak$/.test(name)) fs.rmSync(path.join(localesDir, name), { force: true });
+      }
+    }
     console.log('PACKAGED LITE', appPaths.join(', '));
   } catch (error) {
     console.error(error);
