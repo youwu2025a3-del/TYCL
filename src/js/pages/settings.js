@@ -268,7 +268,7 @@ export async function render(container, ctx) {
             </div>
             <div class="divider"></div>
             <div class="field">
-              <div class="field-label">Java 路径 <button class="section-link" data-java-refresh>${icon('refresh', 11)} 重新检测</button> <button class="section-link" data-java-install>${icon('download', 11)} 自动安装 Java 21</button></div>
+              <div class="field-label">Java 路径 <button class="section-link" data-java-refresh>${icon('refresh', 11)} 重新检测</button> <select class="select java-install-version" data-java-install-version aria-label="选择要安装的 Java 版本"><option value="8">8</option><option value="11">11</option><option value="16">16</option><option value="17">17</option><option value="21" selected>21</option><option value="25">25</option></select> <button class="section-link" data-java-install>${icon('download', 11)} 自动安装 Java</button></div>
               <div class="path-field">
                 <input class="input input-sm" readonly value="${escapeHtml(settings.javaPath || '自动选择最合适的 Java')}" data-java-path>
                 <button class="btn btn-secondary btn-sm" data-java-browse>${icon('folder', 12)} 浏览</button>
@@ -882,16 +882,17 @@ export async function render(container, ctx) {
   container.querySelector('[data-java-refresh]').addEventListener('click', refreshJavaList);
   container.querySelector('[data-java-install]')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
+    const major = Number(container.querySelector('[data-java-install-version]')?.value) || 21;
     button.disabled = true;
     button.innerHTML = '<span class="spinner" style="width:11px;height:11px"></span> 下载中';
     try {
-      const result = await ctx.api.installJava(21);
+      const result = await ctx.api.installJava(major);
       await ctx.saveSettings({ javaPath: result.path });
-      toast({ title: 'Java 已安装', message: result.path, duration: 6000 });
+      toast({ title: `Java ${major} 已安装`, message: result.path, duration: 6000 });
       ctx.rerender();
     } catch (error) {
       button.disabled = false;
-      button.innerHTML = `${icon('download', 11)} 自动安装 Java 21`;
+      button.innerHTML = `${icon('download', 11)} 自动安装 Java`;
       toast({ title: 'Java 安装失败', message: error.message, type: 'error', duration: 7000 });
     }
   });

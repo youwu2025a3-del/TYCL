@@ -604,10 +604,14 @@ export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
     {
-      version: '2.4.4',
-      date: '2026.12.06',
-      title: '功能中心 · 超级动效 · TY 下载加速',
+      version: '2.4.5',
+      date: '2026.12.13',
+      title: '联机优化 · Java 25 · 2.4.5',
       items: [
+        '联机页每次打开弹出房主建议，提供「哈哈我是」和「好的我去让我朋友开」。',
+        '修复一键开房 JNI 错误：服务端安装 Java 不兼容时自动切换可用 Java。',
+        '修复 Java 下载 ENOSPC：下载前检查磁盘，空间不足时改用游戏目录所在磁盘。',
+        '自动下载 Java 8/11/16/17/21/25，设置中可选版本安装。',
         '主题合并为浅色、深色、圣诞三套，移除系统、Apple 光、Apple 暗。',
         '恢复旧版 reveal 动画，修复资源/设置卡片被 0.22 秒过渡覆盖的问题。',
         '资源中心左侧图标旋转放慢到 2 秒，并带明显减速回弹。',

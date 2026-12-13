@@ -292,6 +292,27 @@ export async function render(container, ctx) {
     select.innerHTML = '<option value="">不导入，使用服务端世界</option>' + worlds.map((world) => '<option value="' + escapeHtml(world.name) + '"' + (world.name === selected ? ' selected' : '') + '>' + escapeHtml(world.name) + '</option>').join('');
   };
   refreshWorlds();
+  const showHostRecommendation = () => {
+    const modal = openModal({
+      title: '谁来开房？',
+      subtitle: '联机小建议',
+      size: 'modal-sm',
+      body: `<div class="host-recommend">
+        <div class="host-recommend-icon">${icon('cpu', 22)}</div>
+        <p>建议由<strong>电脑配置最好、网络最稳定</strong>的人开房。房主要运行服务端或保持世界开放，其他玩家再加入会更稳定。</p>
+        <div class="host-recommend-points"><span>${icon('wifi', 12)} 网络稳定</span><span>${icon('server', 12)} 配置更好</span><span>${icon('globe', 12)} 房主在线</span></div>
+      </div>`,
+      footer: `<button class="btn btn-secondary btn-sm" data-host-recommend-friend>好的我去让我朋友开</button><button class="btn btn-primary btn-sm" data-host-recommend-me>哈哈我是</button>`,
+    });
+    modal.root.querySelector('[data-host-recommend-me]')?.addEventListener('click', () => {
+      modal.close();
+      body.querySelector('[data-room-start]')?.focus();
+    });
+    modal.root.querySelector('[data-host-recommend-friend]')?.addEventListener('click', () => {
+      modal.close();
+      body.querySelector('[data-room-input]')?.focus();
+    });
+  };
   const renderRoom = () => {
     const banner = body.querySelector('[data-room-banner]');
     const code = body.querySelector('[data-room-code]');
@@ -755,6 +776,7 @@ export async function render(container, ctx) {
   }
   renderRoom();
   renderServer();
+  setTimeout(showHostRecommendation, 320);
   lanTimer = setInterval(refreshLan, 4000);
   serverTimer = setInterval(refreshServer, 3000);
 

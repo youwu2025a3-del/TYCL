@@ -209,8 +209,11 @@ async function javaDownloadUrls(major) {
     } catch { /* ignore */ }
   } else {
     const known = {
+      11: 'https://aka.ms/download-jdk/microsoft-jdk-11-windows-x64.zip',
+      16: 'https://aka.ms/download-jdk/microsoft-jdk-16-windows-x64.zip',
       17: 'https://aka.ms/download-jdk/microsoft-jdk-17-windows-x64.zip',
       21: 'https://aka.ms/download-jdk/microsoft-jdk-21-windows-x64.zip',
+      25: 'https://aka.ms/download-jdk/microsoft-jdk-25-windows-x64.zip',
     };
     if (known[major]) urls.push(known[major]);
   }
@@ -236,17 +239,44 @@ function findJavaExe(root, depth = 4) {
   return null;
 }
 
+function freeBytes(dir) {
+  try {
+    const stat = fs.statfsSync(dir);
+    return Number(stat.bavail) * Number(stat.bsize);
+  } catch {
+    return null;
+  }
+}
+
+function runtimeRootForDownload() {
+  const settings = store.getSettings();
+  const primary = paths.runtimes();
+  const alternate = settings.gameDir ? path.join(settings.gameDir, '.tycl-runtimes') : '';
+  const primaryFree = freeBytes(primary);
+  const alternateFree = alternate ? freeBytes(path.dirname(alternate)) : null;
+  if (primaryFree == null) return primary;
+  const need = 800 * 1024 * 1024;
+  if (primaryFree >= need) return primary;
+  if (alternate && alternateFree != null && alternateFree > primaryFree) return ensureDir(alternate);
+  return primary;
+}
+
 async function downloadJavaRuntime(major, { signal, onProgress } = {}) {
   if (process.platform !== 'win32' || process.arch !== 'x64') {
     throw new Error('当前平台暂不支持自动下载 Java，请手动安装 Java ' + major);
   }
   const urls = await javaDownloadUrls(major);
   if (!urls.length) throw new Error(`暂不支持自动下载 Java ${major}，请手动安装后到设置中选择 java.exe`);
-  const cacheDir = paths.cache();
+  const runtimeRoot = runtimeRootForDownload();
+  const cacheDir = ensureDir(path.join(runtimeRoot, '.downloads'));
   const zipFile = path.join(cacheDir, `microsoft-jdk-${major}-windows-x64.zip`);
-  const destRoot = ensureDir(path.join(paths.runtimes(), `jdk-${major}`));
+  const destRoot = ensureDir(path.join(runtimeRoot, `jdk-${major}`));
   const existing = findJavaExe(destRoot);
   if (existing) return { path: existing, major };
+  const free = freeBytes(runtimeRoot);
+  if (free != null && free < 800 * 1024 * 1024) {
+    throw new Error(`磁盘空间不足：Java ${major} 至少需要 800 MB 可用空间，当前 ${(free / 1024 / 1024).toFixed(0)} MB。请清理磁盘或把游戏目录换到空间更大的盘。`);
+  }
   if (onProgress) onProgress({ stage: '下载 Java 运行时', percent: 0, detail: `Java ${major} · 首次启动需要一次下载` });
   await downloadToFile(urls, zipFile, {
     signal,
@@ -289,6 +319,9 @@ async function downloadJavaRuntime(major, { signal, onProgress } = {}) {
       fs.rmSync(zipFile, { force: true });
     } catch {
       // ignore
+    }
+    if (error?.code === 'ENOSPC' || /no space left|磁盘空间/i.test(error?.message || '')) {
+      throw new Error(`磁盘空间不足，无法安装 Java ${major}。请清理 ${runtimeRoot} 所在磁盘，或把游戏目录换到空间更大的盘后重试。`);
     }
     throw error;
   } finally {

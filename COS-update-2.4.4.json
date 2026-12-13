@@ -1,10 +1,10 @@
 {
-    "sha256":  "ed93921953802a5d6b5bbe0347bad4e3d335cafae4290e4b5e9258395b4411fe",
+    "sha256":  "1d8c9c9c99038bcd2fad8b27a84975597ee92b3712c11de4af680d01203652d0",
     "version":  "2.4.4",
-    "publishedAt":  "2026-12-06T05:48:36.7291566Z",
+    "publishedAt":  "2026-12-06T08:39:13.6660868Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.4.zip"
                      ],
-    "notes":  "取消侧栏收缩，固定完整列表；功能中心五个工具增加输入提示、校验、投影尺寸预览与更清晰的操作状态；底部只保留发现新的世界箭头。"
+    "notes":  "功能中心新增种子地图、投影预览、配方生成器、渐变文字、Mod 翻译；侧栏固定不再收缩；主题按 Apple HIG 重做；资源图标减速 2 秒；联机邀请/最近房间/诊断；TY 下载加速 8 连接；愚人节版本；6500 条问答。"
 }

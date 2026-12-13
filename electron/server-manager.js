@@ -218,10 +218,25 @@ async function startDedicatedServer(instanceId, { port = 25565, motd = 'TYCL Roo
   let actualPort = Number(port) || 25565;
   for (let attempt = 0; attempt < 20 && !(await isPortFree(actualPort)); attempt += 1) actualPort += 1;
   report(5, '检查 Java', '自动匹配 Java 运行时');
-  const java = await resolveJava({ mcVersion: instance.baseVersion, explicitPath: instance.javaPath || '', autoDownload: true, onProgress });
+  let java = await resolveJava({ mcVersion: instance.baseVersion, explicitPath: instance.javaPath || '', autoDownload: true, onProgress });
   if (java.major < java.required) throw new Error(`Java ${java.major} 低于服务端需要的 Java ${java.required}`);
   report(18, '准备服务端', '检查服务端文件');
-  const jar = await ensureServerJar(instance, root, java.path, (value, stage, detail) => report(value, stage, detail));
+  let jar;
+  try {
+    jar = await ensureServerJar(instance, root, java.path, (value, stage, detail) => report(value, stage, detail));
+  } catch (error) {
+    if (!/JNI error|UnsupportedClassVersion|class file version|A JNI error/i.test(error.message || '')) throw error;
+    const fallback = await resolveJava({
+      mcVersion: instance.baseVersion,
+      autoDownload: false,
+      anyVersion: true,
+      onProgress,
+    }).catch(() => null);
+    if (!fallback || fallback.path === java.path) throw error;
+    report(18, '准备服务端', `Java ${java.major} 不兼容，改用 Java ${fallback.major}`);
+    java = fallback;
+    jar = await ensureServerJar(instance, root, java.path, (value, stage, detail) => report(value, stage, detail));
+  }
   report(55, '同步 Mod', '只复制服务端需要的 Mod');
   const mods = syncServerMods(instance, root, (value) => report(55 + value * 0.15, '同步 Mod', ''));
   const fingerprint = modFingerprint(mods.kept);
