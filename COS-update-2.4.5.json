@@ -1,10 +1,10 @@
 {
-    "sha256":  "c2cafa025f1c5302311156cb1ced66b45fe946a4f9e0461984095a1bb5cadf46",
+    "sha256":  "40705ff789934216b79c83a5fc0456d1dbeecd29bad28b08c225542f77b558c3",
     "version":  "2.4.5",
-    "publishedAt":  "2026-12-13T11:22:51.5431201Z",
+    "publishedAt":  "2026-12-13T11:38:38.4054564Z",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip",
     "downloadUrls":  [
                          "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip"
                      ],
-    "notes":  "安装器改用 LZMA2 压缩至 98.6MB；资源搜索防抖、IME 保护和结果缓存优化。"
+    "notes":  "游戏下载进度改为 8 次/秒节流，降低 IPC 与渲染卡顿；安装包 LZMA2 压至 98.6MB；资源搜索优化。"
 }

@@ -173,6 +173,18 @@ async function downloadLibraries(task, versionJson, libraries, start, end, stage
   let done = 0;
   let downloadedBytes = 0;
   const startedAt = Date.now();
+  let lastReportAt = 0;
+  const reportProgress = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastReportAt < 120) return;
+    lastReportAt = now;
+    const speed = downloadedBytes / Math.max(1, now - startedAt) / 1024;
+    task.report({
+      percent: start + ((end - start) * done) / Math.max(1, unique.length),
+      stage: stageName,
+      detail: `${done} / ${unique.length}${speed > 0.05 ? ` · ${speed.toFixed(1)} MB/s` : ''}`,
+    });
+  };
   const root = store.getSettings().gameDir;
   task.report({ percent: start, stage: stageName, detail: `0 / ${unique.length}` });
   await mapLimit(unique, 12, async (item) => {
@@ -187,13 +199,9 @@ async function downloadLibraries(task, versionJson, libraries, start, end, stage
     });
     try { downloadedBytes += fs.statSync(destination).size; } catch {}
     done += 1;
-    const speed = downloadedBytes / Math.max(1, Date.now() - startedAt) / 1024;
-    task.report({
-      percent: start + ((end - start) * done) / Math.max(1, unique.length),
-      stage: stageName,
-      detail: `${done} / ${unique.length}${speed > 0.05 ? ` · ${speed.toFixed(1)} MB/s` : ''}`,
-    });
+    reportProgress();
   });
+  reportProgress(true);
   const nativeJars = natives
     .filter((item) => fs.existsSync(path.join(root, 'libraries', item.relativePath)))
     .map((item) => ({ file: path.join(root, 'libraries', item.relativePath), extract: item.extract }));
@@ -221,6 +229,18 @@ async function downloadAssets(task, versionJson, start, end) {
   let done = 0;
   let downloadedBytes = 0;
   const startedAt = Date.now();
+  let lastReportAt = 0;
+  const reportProgress = (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastReportAt < 120) return;
+    lastReportAt = now;
+    const speed = downloadedBytes / Math.max(1, now - startedAt) / 1024;
+    task.report({
+      percent: start + ((end - start) * done) / Math.max(1, objects.length),
+      stage: '游戏资源',
+      detail: `${done} / ${objects.length}${speed > 0.05 ? ` · ${speed.toFixed(1)} MB/s` : ''}`,
+    });
+  };
   task.report({ percent: start, stage: '游戏资源', detail: `0 / ${objects.length}` });
   await mapLimit(objects, 20, async (object) => {
     if (task.signal.aborted) throw Object.assign(new Error('已取消'), { cancelled: true });
@@ -229,12 +249,7 @@ async function downloadAssets(task, versionJson, start, end) {
     if (fs.existsSync(destination) && fs.statSync(destination).size === object.size) {
       done += 1;
       downloadedBytes += object.size || 0;
-      const speed = downloadedBytes / Math.max(1, Date.now() - startedAt) / 1024;
-      task.report({
-        percent: start + ((end - start) * done) / Math.max(1, objects.length),
-        stage: '游戏资源',
-        detail: `${done} / ${objects.length}${speed > 0.05 ? ` · ${speed.toFixed(1)} MB/s` : ''}`,
-      });
+      reportProgress();
       return;
     }
     const url = `https://resources.download.minecraft.net/${hash.slice(0, 2)}/${hash}`;
@@ -246,13 +261,9 @@ async function downloadAssets(task, versionJson, start, end) {
     });
     done += 1;
     downloadedBytes += object.size || 0;
-    const speed = downloadedBytes / Math.max(1, Date.now() - startedAt) / 1024;
-    task.report({
-      percent: start + ((end - start) * done) / Math.max(1, objects.length),
-      stage: '游戏资源',
-      detail: `${done} / ${objects.length}${speed > 0.05 ? ` · ${speed.toFixed(1)} MB/s` : ''}`,
-    });
+    reportProgress();
   });
+  reportProgress(true);
   return { assets: objects.length };
 }
 

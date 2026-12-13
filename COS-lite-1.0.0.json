@@ -1,9 +1,9 @@
 {
-    "sha256":  "7fafec565d3b4bdbcdcc873d87b79021525cc4fdac2b4002d9443cfd5fc53869",
+    "sha256":  "c28f1fbecadbc4539560ad08f7a3473bc4cdcfbd98f03fe79abd1140bd0b1e00",
     "version":  "1.0.0",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-Lite-Setup-1.0.0.exe",
-    "publishedAt":  "2026-12-13T11:22:51.6768339Z",
+    "publishedAt":  "2026-12-13T11:38:38.5403161Z",
     "edition":  "lite",
     "frozen":  true,
-    "notes":  "Lite 安装器 LZMA2 压缩至 98.6MB；顶部双标签低内存布局；资源搜索优化。"
+    "notes":  "Lite 安装包 98.6MB；游戏下载进度节流；资源搜索防抖；顶部双标签低内存界面。"
 }
