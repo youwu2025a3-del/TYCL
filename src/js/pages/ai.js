@@ -65,9 +65,9 @@ export async function render(container, ctx) {
         </div>
         <div class="ai-input-wrap">
           <textarea data-ai-input rows="1" placeholder="问点什么，或者直接说你想玩什么…" spellcheck="false"></textarea>
-          <button class="btn btn-primary ai-send" data-ai-send title="发送">${icon('arrow-up', 15)}</button>
+          <button class="btn btn-primary ai-send" data-ai-send title="发送">${icon('arrow-up-right', 15)}</button>
         </div>
-        <div class="ai-foot"><span>${icon('enter', 11)} Enter 发送 · Shift+Enter 换行</span><span>AI 可能会出错，安装前请确认</span><span data-ai-kb>内置知识库</span></div>
+        <div class="ai-foot"><span>${icon('arrow-right', 11)} Enter 发送 · Shift+Enter 换行</span><span>AI 可能会出错，安装前请确认</span><span data-ai-kb>内置知识库</span></div>
       </div>
     </div>
   `;
