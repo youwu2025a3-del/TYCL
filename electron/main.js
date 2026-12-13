@@ -42,7 +42,7 @@ const roomService = require('./room-service');
 const messages = require('./messages');
 const lab = require('./lab');
 
-const lowMemoryMode = store.getSettings().lowMemoryMode !== false;
+const lowMemoryMode = IS_LITE || store.getSettings().lowMemoryMode !== false;
 if (lowMemoryMode) {
   app.disableHardwareAcceleration();
   app.commandLine.appendSwitch('disable-gpu');
@@ -55,7 +55,7 @@ if (lowMemoryMode) {
   app.commandLine.appendSwitch('disable-back-forward-cache');
   app.commandLine.appendSwitch('no-first-run');
   app.commandLine.appendSwitch('disable-breakpad');
-  app.commandLine.appendSwitch('js-flags', '--max-old-space-size=192');
+  app.commandLine.appendSwitch('js-flags', IS_LITE ? '--max-old-space-size=128' : '--max-old-space-size=192');
 }
 
 const crashLogFile = path.join(app.getPath('userData'), 'crash.log');

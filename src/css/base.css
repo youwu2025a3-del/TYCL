@@ -889,7 +889,7 @@ body.theme-switching { --theme-transition: 1; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
-body[data-lite-ui="true"] * { animation: none !important; transition: none !important; }
+body[data-lite-ui="true"] .super-cursor, body[data-lite-ui="true"] .super-click-burst, body[data-lite-ui="true"] .egg-star-rain, body[data-lite-ui="true"] .route-shimmer { display: none !important; }
 body[data-lite-ui="true"] .hero-art,
 body[data-lite-ui="true"] .christmas-hero,
 body[data-lite-ui="true"] .hero-float-card,

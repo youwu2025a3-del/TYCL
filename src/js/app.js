@@ -171,8 +171,8 @@ function applyBootstrap(data) {
     state.ui.selectedInstanceId = state.instances[0]?.id || '';
   }
   applyThemeDom(state.settings.theme, state.settings.accent);
-  document.body.dataset.liteUi = state.settings.liteUi !== false ? 'true' : 'false';
-  document.body.dataset.superEffects = state.settings.superEffects === true ? 'true' : 'false';
+  document.body.dataset.liteUi = LITE || state.settings.liteUi !== false ? 'true' : 'false';
+  document.body.dataset.superEffects = !LITE && state.settings.superEffects === true ? 'true' : 'false';
   document.documentElement.dataset.superEffects = document.body.dataset.superEffects;
   updateQuickThemeIcon();
   applyPlayerUi();
@@ -200,9 +200,17 @@ function positionNavIndicators() {
 
 function setSidebarActive(route) {
   navItems.forEach((item) => {
-    const active = item.dataset.route === route || (route === 'resources' && item.dataset.route === 'resources');
-    item.classList.toggle('active', active);
+    item.classList.toggle('active', item.dataset.route === route);
   });
+  document.querySelectorAll('.lite-tab').forEach((item) => {
+    item.classList.toggle('active', item.dataset.route === route);
+  });
+  const count = document.querySelector('[data-lite-count]');
+  if (count) count.textContent = String(state.instances.length);
+  const name = document.querySelector('[data-lite-name]');
+  if (name) name.textContent = state.player?.name || 'Steve';
+  const avatar = document.querySelector('[data-lite-avatar]');
+  if (avatar) avatar.textContent = String(state.player?.name || 'ST').slice(0, 2).toUpperCase();
   positionNavIndicators();
   const pageLabel = document.getElementById('chrome-page');
   if (pageLabel) pageLabel.textContent = PAGE_META[route]?.label || '首页';
@@ -543,6 +551,7 @@ async function openAiDrawer() {
 
 function setupLiteUi() {
   document.body.classList.add('lite-edition');
+  document.body.dataset.liteUi = 'true';
   const brand = document.querySelector('.chrome-name');
   if (brand) brand.innerHTML = 'TYCL <span>LITE</span>';
   document.querySelectorAll('.nav-item').forEach((item) => {
@@ -551,8 +560,33 @@ function setupLiteUi() {
   document.querySelectorAll('.nav-section').forEach((section) => {
     if (!section.querySelector('.nav-item')) section.remove();
   });
-  for (const id of ['chrome-ai', 'chrome-lab', 'chrome-messages', 'chrome-updates', 'chrome-help', 'command-trigger', 'quick-theme', 'command-palette']) {
+  for (const id of ['chrome-ai', 'chrome-lab', 'chrome-messages', 'chrome-updates', 'chrome-help', 'command-trigger', 'quick-theme', 'command-palette', 'chrome-page']) {
     document.getElementById(id)?.remove();
+  }
+
+  const sidebar = document.querySelector('.sidebar');
+  const workspace = document.querySelector('.workspace');
+  const scroll = document.getElementById('app');
+  sidebar?.remove();
+  if (workspace && scroll) {
+    const nav = document.createElement('nav');
+    nav.className = 'lite-nav';
+    nav.innerHTML = `
+      <div class="lite-nav-copy">
+        <span>TYCL LITE</span>
+        <strong>游戏与模组</strong>
+      </div>
+      <div class="lite-tabs" role="tablist" aria-label="主导航">
+        <button class="lite-tab" data-route="versions" role="tab">${icon('layers', 15)}<span>游戏库</span><em data-lite-count>0</em></button>
+        <button class="lite-tab" data-route="resources" role="tab">${icon('compass', 15)}<span>资源中心</span></button>
+      </div>
+      <button class="lite-account" data-lite-account>
+        <span class="lite-account-avatar" data-lite-avatar>ST</span>
+        <span><strong data-lite-name>Steve</strong><small>离线账户</small></span>
+      </button>
+    `;
+    workspace.insertBefore(nav, scroll);
+    nav.querySelector('[data-lite-account]')?.addEventListener('click', () => ctx.openAccount());
   }
 }
 
@@ -1283,7 +1317,7 @@ function showSuperEffectsOffer() {
 
 async function init() {
   ensureThemeColorMeta();
-  setupSuperEffects();
+  if (!LITE) setupSuperEffects();
   appEl.innerHTML = `<div class="app-boot"><div class="app-boot-logo"><img src="./assets/icon-128.png" alt=""></div><span>正在准备你的世界…</span></div>`;
   hydrateIcons();
   if (LITE) setupLiteUi();
