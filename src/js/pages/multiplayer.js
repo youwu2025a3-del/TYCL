@@ -54,7 +54,7 @@ export async function render(container, ctx) {
           <strong data-room-code>${room ? room.code : '----'}</strong>
           <div class="room-code-actions">
             <button class="btn btn-secondary btn-sm" data-copy-room ${room ? '' : 'disabled'}>${icon('copy', 12)} 复制房间号</button>
-            <button class="btn btn-secondary btn-sm" data-copy-invite ${room ? '' : 'disabled'}>${icon('share', 12)} 复制邀请</button>
+            <button class="btn btn-secondary btn-sm" data-copy-invite ${room ? '' : 'disabled'}>${icon('external-link', 12)} 复制邀请</button>
             <button class="btn btn-secondary btn-sm" data-copy-address ${room ? '' : 'disabled'}>${icon('globe', 12)} 复制地址</button>
             <button class="btn btn-ghost btn-sm" data-room-diagnose ${room ? '' : 'disabled'}>${icon('activity', 12)} 联机诊断</button>
           </div>
@@ -680,7 +680,7 @@ export async function render(container, ctx) {
       title: '房间时光机',
       subtitle: '炸服、坏档、误删 Mod 时，回到之前的房间状态',
       size: 'modal-md',
-      body: `<div class="manager-toolbar"><span>最多保留 3 份开房快照</span><button class="btn btn-secondary btn-sm" data-snapshot-create>${icon('camera', 12)} 现在拍快照</button></div><div class="manager-list" data-snapshot-list><div class="loading-block"><span class="spinner"></span> 读取快照…</div></div>`,
+      body: `<div class="manager-toolbar"><span>最多保留 3 份开房快照</span><button class="btn btn-secondary btn-sm" data-snapshot-create>${icon('image', 12)} 现在拍快照</button></div><div class="manager-list" data-snapshot-list><div class="loading-block"><span class="spinner"></span> 读取快照…</div></div>`,
       footer: `<button class="btn btn-secondary btn-sm" data-modal-close>关闭</button>`,
     });
     modal.body.querySelector('[data-snapshot-create]').addEventListener('click', async () => {
