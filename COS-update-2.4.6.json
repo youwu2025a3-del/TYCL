@@ -1,0 +1,10 @@
+{
+    "sha256":  "16ae61588fd51dd3870d51f8c2dc88b3c292bb371ab27bc18f9ae809db238c5b",
+    "version":  "2.4.6",
+    "publishedAt":  "2026-12-13T11:52:20.1661223Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.6.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.6.zip"
+                     ],
+    "notes":  "TY 下载引擎 2.0：小文件按需分片、下载进度节流、滚动速度；安装包 98.6MB。"
+}

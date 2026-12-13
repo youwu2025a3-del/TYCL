@@ -604,10 +604,14 @@ export function openUpdatesModal(ctx) {
   const version = ctx.state.system?.appVersion || '1.5.0';
   const releases = [
     {
-      version: '2.4.5',
+      version: '2.4.6',
       date: '2026.12.13',
-      title: '联机优化 · Java 25 · 2.4.5',
+      title: 'TY 下载引擎 2.0 · 2.4.6',
       items: [
+        'TY 下载引擎 2.0：大文件分片改为按需启用，小文件不再逐个发 Range 探测请求。',
+        '下载进度限制约 8 次/秒，避免几千个资源文件刷爆渲染层。',
+        '下载速度改为最近 4 秒滚动值，不再用累计平均值导致越下越慢的错觉。',
+        '安装包 LZMA2 压缩到 98.6 MB。',
         '联机页每次打开弹出房主建议，提供「哈哈我是」和「好的我去让我朋友开」。',
         '修复一键开房 JNI 错误：服务端安装 Java 不兼容时自动切换可用 Java。',
         '修复 Java 下载 ENOSPC：下载前检查磁盘，空间不足时改用游戏目录所在磁盘。',

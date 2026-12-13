@@ -233,7 +233,9 @@ async function downloadToFile(urls, destination, options = {}) {
 
   const part = `${destination}.part`;
   const accelerateFetcher = preferElectronFetch ? preferredFetch : smartFetch;
-  if (options.accelerate !== false) {
+  const sizeHint = Number(options.size) || 0;
+  const shouldAccelerate = options.accelerate !== false && (!sizeHint || sizeHint >= ACCELERATE_MIN_SIZE);
+  if (shouldAccelerate) {
     try {
       const accelerated = await downloadAccelerated(urlList[0], destination, { ...options, signal, onProgress }, accelerateFetcher);
       if (accelerated) return accelerated;

@@ -1,9 +1,9 @@
 {
-    "sha256":  "c28f1fbecadbc4539560ad08f7a3473bc4cdcfbd98f03fe79abd1140bd0b1e00",
+    "sha256":  "f0a5a5a5cd7c0483a3896a5fe7cc7f6744a455d33d8bd2f734bb8847236bd13a",
     "version":  "1.0.0",
     "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-Lite-Setup-1.0.0.exe",
-    "publishedAt":  "2026-12-13T11:38:38.5403161Z",
+    "publishedAt":  "2026-12-13T11:52:20.3000914Z",
     "edition":  "lite",
     "frozen":  true,
-    "notes":  "Lite 安装包 98.6MB；游戏下载进度节流；资源搜索防抖；顶部双标签低内存界面。"
+    "notes":  "Lite 98.6MB；TY 下载引擎 2.0；顶部双标签低内存界面；搜索防抖。"
 }

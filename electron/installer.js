@@ -174,11 +174,17 @@ async function downloadLibraries(task, versionJson, libraries, start, end, stage
   let downloadedBytes = 0;
   const startedAt = Date.now();
   let lastReportAt = 0;
+  const speedSamples = [];
   const reportProgress = (force = false) => {
     const now = Date.now();
     if (!force && now - lastReportAt < 120) return;
     lastReportAt = now;
-    const speed = downloadedBytes / Math.max(1, now - startedAt) / 1024;
+    speedSamples.push({ at: now, bytes: downloadedBytes });
+    while (speedSamples.length > 2 && now - speedSamples[0].at > 4000) speedSamples.shift();
+    const first = speedSamples[0];
+    const speed = first && now > first.at
+      ? (downloadedBytes - first.bytes) / (now - first.at) / 1024
+      : downloadedBytes / Math.max(1, now - startedAt) / 1024;
     task.report({
       percent: start + ((end - start) * done) / Math.max(1, unique.length),
       stage: stageName,
@@ -230,11 +236,17 @@ async function downloadAssets(task, versionJson, start, end) {
   let downloadedBytes = 0;
   const startedAt = Date.now();
   let lastReportAt = 0;
+  const speedSamples = [];
   const reportProgress = (force = false) => {
     const now = Date.now();
     if (!force && now - lastReportAt < 120) return;
     lastReportAt = now;
-    const speed = downloadedBytes / Math.max(1, now - startedAt) / 1024;
+    speedSamples.push({ at: now, bytes: downloadedBytes });
+    while (speedSamples.length > 2 && now - speedSamples[0].at > 4000) speedSamples.shift();
+    const first = speedSamples[0];
+    const speed = first && now > first.at
+      ? (downloadedBytes - first.bytes) / (now - first.at) / 1024
+      : downloadedBytes / Math.max(1, now - startedAt) / 1024;
     task.report({
       percent: start + ((end - start) * done) / Math.max(1, objects.length),
       stage: '游戏资源',

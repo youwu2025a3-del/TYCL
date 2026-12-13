@@ -710,7 +710,7 @@ function updateQueueBadge() {
 }
 
 function queueEngineMarkup() {
-  return '<div class="queue-engine">使用TY下载加速引擎</div>';
+  return '<div class="queue-engine">使用 TY 下载引擎 2.0</div>';
 }
 
 function queueMarkup() {
