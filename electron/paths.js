@@ -11,6 +11,9 @@ function ensureDir(dir) {
 
 function appRoot() {
   if (process.env.TYCL_DATA_DIR) return path.resolve(process.env.TYCL_DATA_DIR);
+  if (process.env.TYCL_EDITION === 'lite' || /tycl[- ]?lite/i.test(path.basename(process.execPath))) {
+    return path.join(app.getPath('appData'), 'TYCL Lite');
+  }
   return path.join(app.getPath('appData'), 'TYCL');
 }
 

@@ -10,6 +10,7 @@ const subscribe = (channel) => (callback) => {
 
 contextBridge.exposeInMainWorld('tycl', {
   isElectron: true,
+  isLite: /tycl[- ]?lite/i.test(String(process.execPath || '').split(/[\\/]/).pop() || '') || process.env.TYCL_EDITION === 'lite',
   getPathForFile: (file) => { try { return webUtils.getPathForFile(file) || file?.path || ''; } catch { return file?.path || ''; } },
   getBootstrap: () => invoke('app:bootstrap'),
   discoverEgg: (kind) => invoke('app:discover-egg', kind),

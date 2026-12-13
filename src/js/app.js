@@ -23,6 +23,8 @@ import { setupSuperEffects, showSuperVeil, refreshScrollReveal } from './super-e
 const appEl = document.getElementById('app');
 const taskRoot = document.getElementById('task-root');
 const navItems = Array.from(document.querySelectorAll('.nav-item[data-route]'));
+const LITE = Boolean(window.tycl?.isLite);
+const LITE_ROUTES = new Set(['versions', 'resources']);
 
 const PAGE_META = {
   home: { label: '首页', title: '首页' },
@@ -47,6 +49,11 @@ const PAGE_LOADERS = {
   settings: () => import('./pages/settings.js'),
   lab: () => import('./pages/lab.js'),
 };
+if (LITE) {
+  for (const route of Object.keys(PAGE_LOADERS)) {
+    if (!LITE_ROUTES.has(route)) delete PAGE_LOADERS[route];
+  }
+}
 const pageCache = new Map();
 async function getPage(route) {
   if (!pageCache.has(route)) pageCache.set(route, await PAGE_LOADERS[route]());
@@ -199,11 +206,12 @@ function setSidebarActive(route) {
   positionNavIndicators();
   const pageLabel = document.getElementById('chrome-page');
   if (pageLabel) pageLabel.textContent = PAGE_META[route]?.label || '首页';
-  document.title = `TYCL — ${PAGE_META[route]?.title || 'Minecraft Launcher'}`;
+  document.title = `${LITE ? 'TYCL Lite' : 'TYCL'} — ${PAGE_META[route]?.title || 'Minecraft Launcher'}`;
 }
 
 async function renderRoute(route, { force = false } = {}) {
-  if (!PAGE_LOADERS[route]) route = 'home';
+  if (!PAGE_LOADERS[route]) route = LITE ? 'versions' : 'home';
+  if (LITE && !LITE_ROUTES.has(route)) route = 'versions';
   if (!force && route === currentRoute && appEl.dataset.rendered === 'true') return;
   closeMenu();
   if (currentAbort) currentAbort.abort();
@@ -260,6 +268,7 @@ async function renderRoute(route, { force = false } = {}) {
 
 function navigate(route, options = {}) {
   if (!PAGE_LOADERS[route]) return;
+  if (LITE && !LITE_ROUTES.has(route)) return;
   if (route === 'resources' && options.type) {
     state.ui.resourceType = options.type;
     saveUi();
@@ -532,8 +541,23 @@ async function openAiDrawer() {
   await aiPage.render(root.querySelector('.ai-drawer-content'), drawerCtx);
 }
 
+function setupLiteUi() {
+  document.body.classList.add('lite-edition');
+  const brand = document.querySelector('.chrome-name');
+  if (brand) brand.innerHTML = 'TYCL <span>LITE</span>';
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    if (!LITE_ROUTES.has(item.dataset.route)) item.remove();
+  });
+  document.querySelectorAll('.nav-section').forEach((section) => {
+    if (!section.querySelector('.nav-item')) section.remove();
+  });
+  for (const id of ['chrome-ai', 'chrome-lab', 'chrome-messages', 'chrome-updates', 'chrome-help', 'command-trigger', 'quick-theme', 'command-palette']) {
+    document.getElementById(id)?.remove();
+  }
+}
+
 function setupChrome() {
-  setupCommandPalette();
+  if (!LITE) setupCommandPalette();
   document.getElementById('chrome-ai')?.addEventListener('click', () => openAiDrawer());
   const messagesButton = document.getElementById('chrome-messages');
   if (messagesButton) messagesButton.onclick = () => openMessageCenter(ctx);
@@ -564,11 +588,12 @@ function setupChrome() {
     window.addEventListener('resize', positionNavIndicators);
   }
   window.addEventListener('popstate', () => {
-    const route = (location.hash || '#home').slice(1);
-    renderRoute(PAGE_LOADERS[route] ? route : 'home', { force: true });
+    const route = (location.hash || (LITE ? '#versions' : '#home')).slice(1);
+    renderRoute(PAGE_LOADERS[route] ? route : (LITE ? 'versions' : 'home'), { force: true });
   });
 
   window.addEventListener('keydown', (event) => {
+    if (LITE) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       const root = document.getElementById('command-palette');
@@ -978,12 +1003,12 @@ async function enforceDisclaimer() {
     appEl.innerHTML = `
       <div class="disclaimer-gate">
         <div class="disclaimer-card">
-          <div class="disclaimer-brand">${icon('shield', 22)}<strong>TYCL · 使用前请阅读</strong></div>
+          <div class="disclaimer-brand">${icon('shield', 22)}<strong>${LITE ? 'TYCL Lite' : 'TYCL'} · 使用前请阅读</strong></div>
           <h1>免责声明</h1>
           <div class="disclaimer-text">
-            <p>TYCL 是非官方 Minecraft 启动器，与 Mojang、Microsoft、Modrinth、CurseForge 无隶属关系。</p>
-            <p>AI 只负责解析需求、检索公开来源和给出建议，不保证第三方 Mod、整合包、资源包、光影、服务器文件的完整性、合法性或安全性。</p>
-            <p>自动检索、下载、更新和安装可能修改实例文件。请先备份存档；因使用第三方资源、自动更新或误操作造成的存档损坏、账号问题、版权纠纷或其他损失，由用户自行承担。</p>
+            <p>${LITE ? 'TYCL Lite' : 'TYCL'} 是非官方 Minecraft 启动器，与 Mojang、Microsoft、Modrinth、CurseForge 无隶属关系。</p>
+            <p>${LITE ? 'TYCL Lite 只提供 Minecraft、Mod 和整合包下载与启动，不包含 AI、新闻、联机等附加功能。' : 'AI 只负责解析需求、检索公开来源和给出建议，不保证第三方 Mod、整合包、资源包、光影、服务器文件的完整性、合法性或安全性。'}</p>
+            <p>下载和安装可能修改实例文件。请先备份存档；因使用第三方资源或误操作造成的存档损坏、账号问题、版权纠纷或其他损失，由用户自行承担。</p>
             <p>TYCL 不绕过正版验证，不重新分发付费内容，不提供盗版资源。请支持正版 Minecraft 和支持作者。</p>
             <p>继续使用即表示你已理解并同意以上内容。</p>
           </div>
@@ -1261,6 +1286,7 @@ async function init() {
   setupSuperEffects();
   appEl.innerHTML = `<div class="app-boot"><div class="app-boot-logo"><img src="./assets/icon-128.png" alt=""></div><span>正在准备你的世界…</span></div>`;
   hydrateIcons();
+  if (LITE) setupLiteUi();
   setupChrome();
   if (!window.__tyclSoftRefreshBound) {
     window.__tyclSoftRefreshBound = true;
@@ -1271,7 +1297,7 @@ async function init() {
       if (currentRoute) renderRoute(currentRoute, { force: true });
     });
   }
-  setupEasterEggs();
+  if (!LITE) setupEasterEggs();
   setupThemeWatcher();
   setupTaskEvents();
   setupGameEvents();
@@ -1280,26 +1306,28 @@ async function init() {
     const data = await api.getBootstrap();
     applyBootstrap(data);
     if (data.system?.lastAbnormalExit) {
-      toast({ title: '上次异常退出', message: '已记录启动日志，可在设置中生成诊断报告。', type: 'info', duration: 7000 });
+      toast({ title: '上次异常退出', message: '已记录启动日志。', type: 'info', duration: 7000 });
     }
     if (!state.settings.disclaimerAccepted) {
       const accepted = await enforceDisclaimer();
       if (!accepted) return;
     }
-    if (!state.settings.onboardingDone) {
+    if (!LITE && !state.settings.onboardingDone) {
       await showOnboarding();
     }
-    const initialRoute = (location.hash || '#home').slice(1);
+    const initialRoute = (location.hash || (LITE ? '#versions' : '#home')).slice(1);
     currentRoute = '';
-    await renderRoute(PAGE_LOADERS[initialRoute] ? initialRoute : 'home', { force: true });
-    showVersionWelcome();
-    scheduleSuperEffectsOffer();
-    refreshMessages(api)
-      .then(() => refreshMessages(api, { notify: true, remote: true }))
-      .catch(() => { /* 消息中心不影响启动 */ });
+    await renderRoute(PAGE_LOADERS[initialRoute] ? initialRoute : (LITE ? 'versions' : 'home'), { force: true });
+    if (!LITE) {
+      showVersionWelcome();
+      scheduleSuperEffectsOffer();
+      refreshMessages(api)
+        .then(() => refreshMessages(api, { notify: true, remote: true }))
+        .catch(() => { /* 消息中心不影响启动 */ });
+    }
   } catch (error) {
     console.error(error);
-    appEl.innerHTML = `<div class="page"><div class="page-error">${icon('alert-triangle', 32)}<strong>TYCL 启动失败</strong><span>${escapeHtml(error.message)}</span><button class="btn btn-secondary btn-sm" data-retry style="margin-top:10px">重新尝试</button></div></div>`;
+    appEl.innerHTML = `<div class="page"><div class="page-error">${icon('alert-triangle', 32)}<strong>${LITE ? 'TYCL Lite' : 'TYCL'} 启动失败</strong><span>${escapeHtml(error.message)}</span><button class="btn btn-secondary btn-sm" data-retry style="margin-top:10px">重新尝试</button></div></div>`;
     appEl.querySelector('[data-retry]')?.addEventListener('click', () => init());
   }
 }

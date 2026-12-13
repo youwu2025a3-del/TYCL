@@ -4,6 +4,17 @@ const { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme, Menu } = requir
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+
+const IS_LITE = /tycl[- ]?lite/i.test(path.basename(process.execPath)) || process.env.TYCL_EDITION === 'lite';
+if (IS_LITE) {
+  app.setName('TYCL Lite');
+  try {
+    const liteRoot = path.join(app.getPath('appData'), 'TYCL Lite');
+    fs.mkdirSync(liteRoot, { recursive: true });
+    app.setPath('userData', liteRoot);
+  } catch { /* 使用 Electron 默认目录 */ }
+}
+
 const { store } = require('./store');
 const { TaskManager } = require('./tasks');
 const { getSkinState, setActiveSkin, setPlayerProfile, uploadSkin } = require('./skin');
@@ -145,7 +156,7 @@ function createWindow(options = {}) {
     mainReady = true;
     revealMainWindow();
     const settings = store.getSettings();
-    if (settings.autoCheckUpdates && settings.updateFeedUrl) {
+    if (!IS_LITE && settings.autoCheckUpdates && settings.updateFeedUrl) {
       setTimeout(async () => {
         try {
           const result = await updater.checkForUpdates();
@@ -256,6 +267,7 @@ function bootstrap() {
       gameDir: settings.gameDir,
       isMaximized: mainWindow ? mainWindow.isMaximized() : false,
       dev: isDev,
+      edition: IS_LITE ? 'lite' : 'full',
     },
   };
 }
@@ -825,7 +837,7 @@ if (!gotLock) {
     }
   });
   app.whenReady().then(async () => {
-    app.setAppUserModelId('com.tycl.launcher');
+    app.setAppUserModelId(IS_LITE ? 'com.tycl.lite' : 'com.tycl.launcher');
     nativeTheme.themeSource = store.getSettings().theme === 'dark' ? 'dark' : store.getSettings().theme === 'system' ? 'system' : 'light';
     registerIpc();
     const skipSplash = process.argv.includes('--no-splash') || consumeUpdateRestartFlag() || consumeLegacyUpdateRestart();

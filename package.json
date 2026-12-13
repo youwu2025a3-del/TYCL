@@ -15,7 +15,9 @@
     "package:win": "node scripts/package.js",
     "installer:pack": "node scripts/installer.js",
     "update:pack": "node scripts/make-update.js",
-    "pages:pack": "node scripts/make-pages.js"
+    "pages:pack": "node scripts/make-pages.js",
+    "package:lite": "node scripts/package-lite.js",
+    "installer:lite": "node scripts/installer-lite.js"
   },
   "dependencies": {
     "adm-zip": "^0.5.16",

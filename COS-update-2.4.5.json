@@ -1,0 +1,10 @@
+{
+    "sha256":  "20f0873686e0f1dc27b2ca135a2145ed7fc497fbca3be4b6c1ac2360bd98c3e9",
+    "version":  "2.4.5",
+    "publishedAt":  "2026-12-13T10:18:19.8246449Z",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip",
+    "downloadUrls":  [
+                         "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-update-2.4.5.zip"
+                     ],
+    "notes":  "联机优化、Java 25 与 JNI/ENOSPC 修复；全量代码审计。"
+}

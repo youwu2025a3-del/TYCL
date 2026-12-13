@@ -31,6 +31,7 @@ const root = path.join(__dirname, '..');
       },
       ignore: [
         /^\/dist($|\/)/,
+        /^\/dist-lite($|\/)/,
         /^\/screenshots($|\/)/,
         /^\/server($|\/)/,
         /^\/third_party($|\/)/,

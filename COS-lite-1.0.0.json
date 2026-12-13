@@ -1,0 +1,9 @@
+{
+    "sha256":  "47cd2265bff3acce6674a7df9e3333d697600e0fc49babc7696d6583179423d0",
+    "version":  "1.0.0",
+    "downloadUrl":  "https://tycl-1327923012.cos.ap-shanghai.myqcloud.com/tycl/TYCL-Lite-Setup-1.0.0.exe",
+    "publishedAt":  "2026-12-13T10:18:19.9604634Z",
+    "edition":  "lite",
+    "frozen":  true,
+    "notes":  "TYCL Lite 精简冻结版，仅游戏库、Mod/整合包下载与启动；独立安装、独立数据目录、无自动更新。"
+}
