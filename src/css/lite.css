@@ -127,3 +127,4 @@ body.lite-edition .resource-card {
   .lite-account > span:last-child { display: none; }
   body.lite-edition .page { padding: 20px 16px 40px; }
 }
+body.lite-edition .resources-page .page-actions { display: none; }
